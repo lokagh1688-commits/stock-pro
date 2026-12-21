@@ -507,7 +507,7 @@ def markdown_to_email_html(md_text: str, title: str, subtitle: str, sources: lis
 def send_gmail_html(subject: str, html_body: str, md_body: str) -> bool:
     gmail_user = os.environ.get("GMAIL_USER", "").strip()
     gmail_pass = os.environ.get("GMAIL_APP_PASSWORD", "").strip().replace(" ", "")
-    gmail_to = os.environ.get("GMAIL_TO", gmail_user).strip()
+    gmail_to = os.environ.get("GMAIL_TO", "").strip() or gmail_user
 
     if not gmail_user or not gmail_pass:
         print("[WARN] GMAIL_USER or GMAIL_APP_PASSWORD not set — skipping email delivery.")
