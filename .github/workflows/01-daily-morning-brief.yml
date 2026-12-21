@@ -35,7 +35,7 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GMAIL_TO: ${{ secrets.GMAIL_TO }}
-        run: python3 scripts/cloud_ai_brief.py --mode morning
+        run: python3 -u scripts/cloud_ai_brief.py --mode morning
 
       - name: Optional Google Drive sync
         env:

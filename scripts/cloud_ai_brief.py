@@ -257,30 +257,26 @@ def try_gemini(prompt: str, api_key: str, preferred_model: str) -> tuple[str, li
     if not api_key:
         return None
     models: list[str] = []
-    for m in [preferred_model, "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash"]:
+    for m in [preferred_model, "gemini-2.5-flash-lite"]:
         if m and m not in models:
             models.append(m)
-    for dm in discover_gemini_models(api_key):
-        if dm not in models:
-            models.append(dm)
 
     for cur_model in models:
-        # Try with google_search first only for gemini-* models, then without tools if grounding hits quota/unsupported
-        tool_modes = [True, False] if cur_model.startswith("gemini-") else [False]
-        for use_search in tool_modes:
+        for use_search in (True, False):
             payload: dict = {
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.35, "maxOutputTokens": 8192},
+                "generationConfig": {"temperature": 0.35, "maxOutputTokens": 4096},
             }
             if use_search:
                 payload["tools"] = [{"google_search": {}}]
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{cur_model}:generateContent?key={api_key}"
             data = json.dumps(payload).encode("utf-8")
+            print(f"[INFO] Trying Gemini {cur_model} (search={use_search})...", flush=True)
             try:
                 req = urllib.request.Request(
                     url, data=data, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST"
                 )
-                with urllib.request.urlopen(req, timeout=90) as resp:
+                with urllib.request.urlopen(req, timeout=30) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
                 candidates = body.get("candidates") or []
                 if not candidates:
@@ -302,18 +298,15 @@ def try_gemini(prompt: str, api_key: str, preferred_model: str) -> tuple[str, li
                 tag = f"{cur_model} (+Google Search)" if use_search else cur_model
                 return md_text, sources, tag
             except urllib.error.HTTPError as exc:
-                err_body = exc.read().decode("utf-8", errors="replace")[:300]
-                print(f"[WARN] Gemini {cur_model} (search={use_search}) HTTP {exc.code}: {err_body}")
+                err_body = exc.read().decode("utf-8", errors="replace")[:260]
+                print(f"[WARN] Gemini {cur_model} (search={use_search}) HTTP {exc.code}: {err_body}", flush=True)
                 if exc.code == 404:
-                    break  # Try next model
-                if exc.code == 429:
-                    # If grounding hit quota, still try use_search=False once; otherwise move to next model
-                    continue
-                if exc.code == 400 and use_search:
-                    continue
-                break
+                    break
+                if exc.code == 429 and "limit: 0" in err_body:
+                    break
+                continue
             except Exception as exc:
-                print(f"[WARN] Gemini {cur_model} (search={use_search}) error: {exc}")
+                print(f"[WARN] Gemini {cur_model} (search={use_search}) error: {exc}", flush=True)
                 break
     return None
 
@@ -321,9 +314,10 @@ def try_gemini(prompt: str, api_key: str, preferred_model: str) -> tuple[str, li
 def try_github_models(prompt: str, gh_token: str) -> tuple[str, list[tuple[str, str]], str] | None:
     if not gh_token:
         return None
-    gh_models = ["openai/gpt-4.1-mini", "openai/gpt-4o-mini", "meta/llama-4-scout-17b-16e-instruct"]
+    gh_models = ["openai/gpt-4.1-mini", "openai/gpt-4o-mini"]
     url = "https://models.github.ai/inference/chat/completions"
     for m in gh_models:
+        print(f"[INFO] Trying GitHub Models {m}...", flush=True)
         payload = {
             "model": m,
             "messages": [
@@ -345,7 +339,7 @@ def try_github_models(prompt: str, gh_token: str) -> tuple[str, list[tuple[str, 
                 },
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
             choices = body.get("choices") or []
             if choices:
@@ -353,10 +347,10 @@ def try_github_models(prompt: str, gh_token: str) -> tuple[str, list[tuple[str, 
                 if md_text:
                     return md_text, [], f"GitHub Models ({m})"
         except urllib.error.HTTPError as exc:
-            err_body = exc.read().decode("utf-8", errors="replace")[:300]
-            print(f"[WARN] GitHub Models {m} HTTP {exc.code}: {err_body}")
+            err_body = exc.read().decode("utf-8", errors="replace")[:260]
+            print(f"[WARN] GitHub Models {m} HTTP {exc.code}: {err_body}", flush=True)
         except Exception as exc:
-            print(f"[WARN] GitHub Models {m} error: {exc}")
+            print(f"[WARN] GitHub Models {m} error: {exc}", flush=True)
     return None
 
 
