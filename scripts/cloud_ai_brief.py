@@ -261,8 +261,11 @@ def try_gemini(prompt: str, api_key: str, preferred_model: str) -> tuple[str, li
         if m and m not in models:
             models.append(m)
 
+    use_grounding = os.environ.get("GEMINI_USE_SEARCH", "").strip().lower() in ("1", "true", "yes")
+    tool_modes = (True, False) if use_grounding else (False,)
+
     for cur_model in models:
-        for use_search in (True, False):
+        for use_search in tool_modes:
             payload: dict = {
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": 0.35, "maxOutputTokens": 4096},
@@ -450,9 +453,13 @@ def markdown_to_email_html(md_text: str, title: str, subtitle: str, sources: lis
         para_lines = []
         while i < n:
             cur = lines[i].strip()
-            if not cur or cur.startswith(("#", ">", "-", "*", "+")) or re.match(r"^\d+\.\s+", cur):
+            if not cur:
                 break
-            if "|" in cur and i + 1 < n and re.match(r"^\|?[\s:|-]+\|[\s:|-]*$", lines[i + 1].strip()):
+            if para_lines and (
+                re.match(r"^(#{1,4}\s+|[-*+]\s+|\d+\.\s+|[-*_]{3,}$)", cur)
+                or cur.startswith(">")
+                or ("|" in cur and i + 1 < n and re.match(r"^\|?[\s:|-]+\|[\s:|-]*$", lines[i + 1].strip()))
+            ):
                 break
             para_lines.append(_inline_md_to_html(cur))
             i += 1
