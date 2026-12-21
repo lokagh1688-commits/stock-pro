@@ -2,7 +2,10 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b101b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>台股 CCL 供應鏈專業選股與四維診斷儀表板</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
@@ -366,24 +369,401 @@
       font-size: 0.78rem;
       padding: 14px 0 6px;
     }
+
+    /* Sticky Top Quick-Jump Bar (Desktop & Tablet) */
+    .top-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      background: rgba(15, 22, 36, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .top-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top-nav-links::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .nav-pill:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-pill.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .top-nav-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .mobile-mode-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    /* Desktop vs Mobile Card Switch */
+    .desktop-table-only { display: block; }
+    .mobile-card-list { display: none; }
+
+    /* Mobile Financial Cards */
+    .m-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .m-card.clickable { cursor: pointer; }
+    .m-card.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .m-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .m-card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .m-rank {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255,255,255,0.06);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .m-card-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .m-big-val {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .m-sub-val {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .m-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 10px;
+      padding: 8px 0;
+      border-top: 1px dashed rgba(35, 48, 74, 0.85);
+      border-bottom: 1px dashed rgba(35, 48, 74, 0.85);
+    }
+    .m-kv-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .m-kv-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+    .m-kv .k { font-size: 0.69rem; color: var(--muted); }
+    .m-kv .v { font-size: 0.84rem; font-weight: 700; margin-top: 1px; }
+    .m-card-foot {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .m-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .m-broker-row {
+      margin-top: 7px;
+      font-size: 0.74rem;
+      line-height: 1.5;
+    }
+    .m-broker-label {
+      color: var(--muted);
+      font-size: 0.7rem;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    /* Mobile Bottom App Navigation Bar */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* Tablet adjustments (769px ~ 1100px) */
+    @media (max-width: 1100px) and (min-width: 769px) {
+      body { padding: 14px; }
+      .top-nav-hint { display: none; }
+      .header { padding: 16px 18px; }
+    }
+
+    /* Mobile-First Glanceable Layout (<= 768px) */
+    @media (max-width: 768px) {
+      html { scroll-behavior: smooth; }
+      body {
+        padding: 10px 10px calc(76px + env(safe-area-inset-bottom));
+        font-size: 14px;
+      }
+      .top-nav { display: none; }
+      .mobile-mode-btn { display: inline-flex; }
+
+      .header {
+        padding: 13px 14px;
+        gap: 10px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+      }
+      .header-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+        width: 100%;
+      }
+      .header h1 {
+        font-size: 1.06rem;
+        flex-wrap: wrap;
+        gap: 6px;
+        line-height: 1.35;
+      }
+      .badge-live {
+        font-size: 0.68rem;
+        padding: 2px 8px;
+      }
+      .header-sub { display: none; }
+      .macro-box {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        width: 100%;
+      }
+      .macro-pill {
+        min-width: 0;
+        padding: 7px 8px;
+        border-radius: 9px;
+      }
+      .macro-pill .label { font-size: 0.66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .macro-pill .val { font-size: 0.86rem; line-height: 1.25; }
+      .macro-pill .val span { display: inline-block; font-size: 0.72rem !important; }
+
+      .card {
+        padding: 13px 12px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+      }
+      .card-header { margin-bottom: 10px; gap: 6px; }
+      .card-title { font-size: 0.96rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .card-note { font-size: 0.73rem; line-height: 1.4; }
+
+      /* Swipeable single-row tab bars on mobile */
+      #sectorTabs, #instTabs, #warrantTabs, #whaleTabs, #tierFilters, #presetFilters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        padding-bottom: 2px;
+      }
+      #sectorTabs::-webkit-scrollbar,
+      #instTabs::-webkit-scrollbar,
+      #warrantTabs::-webkit-scrollbar,
+      #whaleTabs::-webkit-scrollbar,
+      #tierFilters::-webkit-scrollbar,
+      #presetFilters::-webkit-scrollbar { display: none; }
+      .btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 7px 11px;
+        font-size: 0.79rem;
+        min-height: 34px;
+      }
+
+      .controls {
+        padding: 11px 12px;
+        gap: 9px;
+        margin-bottom: 12px;
+      }
+      .controls-search-row {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .input, .select {
+        width: 100%;
+        min-width: 0;
+        padding: 8px 10px;
+        font-size: 0.82rem;
+      }
+
+      .breadth-bar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .breadth-pill {
+        padding: 6px 9px;
+        font-size: 0.75rem;
+        text-align: center;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .kpi-card { padding: 12px 13px; }
+      .kpi-m .v { font-size: 0.9rem; }
+
+      .theme-cards {
+        grid-template-columns: 1fr;
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+      }
+      #sectorTabThemes .chart-box { height: 280px !important; }
+      .chart-box { height: 230px !important; padding: 11px; }
+      .chart-box h4 { font-size: 0.8rem; margin-bottom: 6px; }
+      .scatter-wrap { height: 260px; }
+
+      .metric-grid { gap: 8px; }
+      .metric-item { padding: 8px 10px; }
+      .metric-item .ml { font-size: 0.69rem; }
+      .metric-item .mv { font-size: 0.88rem; }
+
+      /* Switch wide tables to clean mobile cards */
+      .desktop-table-only { display: none; }
+      .mobile-card-list { display: flex; flex-direction: column; gap: 9px; }
+
+      /* Mobile App-style Tabbed Sections (default on mobile) */
+      body.mobile-tabbed .m-sec { display: none; }
+      body.mobile-tabbed .m-sec.m-sec-active { display: block; }
+      body.mobile-tabbed .kpi-grid.m-sec.m-sec-active { display: grid; }
+      body.mobile-tabbed .controls.m-sec.m-sec-active { display: flex; }
+
+      /* Fixed Bottom Navigation Bar */
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        background: rgba(11, 16, 27, 0.94);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
+      }
+      .m-nav-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 4px 2px;
+        border-radius: 8px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .m-nav-btn .m-ic { font-size: 1.1rem; line-height: 1; }
+      .m-nav-btn.active {
+        color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+      }
+    }
   </style>
 </head>
-<body>
+<body class="mobile-tabbed">
 <div class="container">
   <!-- Header -->
   <div class="header">
-    <div>
-      <h1>
-        台股 CCL 供應鏈專業選股與四維診斷儀表板
-        <span class="badge-live" id="dataDateBadge">載入中...</span>
-      </h1>
+    <div style="flex:1;min-width:240px;">
+      <div class="header-title-row">
+        <h1>
+          台股 CCL 供應鏈與籌碼儀表板
+          <span class="badge-live" id="dataDateBadge">載入中...</span>
+        </h1>
+        <button class="mobile-mode-btn" id="mobileModeToggle" type="button" title="切換手機單頁分頁或全部展開">📑 分頁中</button>
+      </div>
       <div class="header-sub" id="metaSub">基本面(35) ＋ 估值安全邊際(20) ＋ 籌碼力道(25) ＋ 技術動能(20) ｜ 紅漲綠跌（台股慣例）</div>
     </div>
     <div class="macro-box" id="macroBox"></div>
   </div>
 
+  <!-- Sticky Top Quick-Jump Bar (Desktop & Tablet) -->
+  <nav class="top-nav" id="topNav" aria-label="區塊快速導覽">
+    <div class="top-nav-links">
+      <button class="nav-pill active" data-jump="sectors">🔥 強勢族群</button>
+      <button class="nav-pill" data-jump="ccl">📋 CCL 選股</button>
+      <button class="nav-pill" data-jump="detail">🔍 個股診斷</button>
+      <button class="nav-pill" data-jump="inst">🏦 外資投信</button>
+      <button class="nav-pill" data-jump="warrants">⚡ 權證分點</button>
+      <button class="nav-pill" data-jump="whales">🐋 集保大戶</button>
+    </div>
+    <div class="top-nav-hint">點擊快速跳轉各模組</div>
+  </nav>
+
   <!-- Daily Strong Sectors Radar (Updated 16:30) -->
-  <div class="card" id="strongSectorsCard">
+  <div class="card m-sec m-sec-active" id="strongSectorsCard" data-section="sectors">
     <div class="card-header">
       <div>
         <div class="card-title">🔥 每日盤後強勢族群雷達 <span class="badge-live" id="sectorDateBadge">每日 16:30 自動更新</span></div>
@@ -408,10 +788,10 @@
   </div>
 
   <!-- Tier Summary Cards -->
-  <div class="kpi-grid" id="tierCards"></div>
+  <div class="kpi-grid m-sec" id="tierCards" data-section="ccl"></div>
 
   <!-- Screener Controls -->
-  <div class="controls">
+  <div class="controls m-sec" data-section="ccl">
     <div class="btn-group" id="tierFilters">
       <button class="btn active" data-tier="ALL">全部標的</button>
       <button class="btn" data-tier="CCL核心">CCL核心</button>
@@ -425,7 +805,7 @@
       <button class="btn" data-preset="VALUE">年化PE &lt; 22x</button>
       <button class="btn" data-preset="PULLBACK">超跌回檔(&gt;15%)</button>
     </div>
-    <div class="btn-group">
+    <div class="btn-group controls-search-row">
       <input class="input" id="searchInput" type="text" placeholder="搜尋代號或名稱..." />
       <select class="select" id="sortSelect">
         <option value="total">排序：四維總分</option>
@@ -441,12 +821,12 @@
   </div>
 
   <!-- Screening Matrix Table -->
-  <div class="card">
+  <div class="card m-sec" id="cclTableCard" data-section="ccl">
     <div class="card-header">
       <div class="card-title">📋 CCL 全供應鏈量化篩選總表 <span class="card-note" id="tableCountNote"></span></div>
-      <div class="card-note">點擊任一列即可於下方展開「個股四維深度診斷」</div>
+      <div class="card-note">點擊任一標的即可展開「個股四維深度診斷」</div>
     </div>
-    <div class="table-wrap">
+    <div class="table-wrap desktop-table-only">
       <table>
         <thead>
           <tr>
@@ -467,10 +847,11 @@
         <tbody id="stockTableBody"></tbody>
       </table>
     </div>
+    <div class="mobile-card-list" id="stockMobileCards"></div>
   </div>
 
   <!-- Deep-Dive Inspector -->
-  <div class="card" id="detailSection">
+  <div class="card m-sec" id="detailSection" data-section="detail">
     <div class="card-header">
       <div>
         <div class="card-title" id="detailTitle">請從上方表格點選標的</div>
@@ -520,7 +901,7 @@
   </div>
 
   <!-- Daily Foreign & Investment Trust Flows + 3-Day Streaks (Updated 17:00) -->
-  <div class="card" id="instFlowCard">
+  <div class="card m-sec" id="instFlowCard" data-section="inst">
     <div class="card-header">
       <div>
         <div class="card-title">🏦 外資與投信當日買賣超 ＋ 連三日連買／連賣前 10 名 <span class="badge-live" id="instDateBadge">每日 17:00 自動更新</span></div>
@@ -547,7 +928,7 @@
   </div>
 
   <!-- Daily Warrants Top 10 + 3D/5D Streaks + Broker Branches (Updated 18:30) -->
-  <div class="card" id="warrantsCard">
+  <div class="card m-sec" id="warrantsCard" data-section="warrants">
     <div class="card-header">
       <div>
         <div class="card-title">⚡ 每日權證買賣前 10 名 ＋ 連三日／連五日買賣追蹤 <span class="badge-live" id="warrantDateBadge">每日 18:30 自動更新</span></div>
@@ -571,7 +952,7 @@
   </div>
 
   <!-- Weekly TDCC Whales Top 10 (Updated Sat 10:00) -->
-  <div class="card" id="whalesCard">
+  <div class="card m-sec" id="whalesCard" data-section="whales">
     <div class="card-header">
       <div>
         <div class="card-title">🐋 每週集保大戶增減前 10 名 <span class="badge-live" id="whaleDateBadge">每週六 10:00 自動更新</span></div>
@@ -593,7 +974,7 @@
   </div>
 
   <!-- Sector Valuation vs Growth Quadrant -->
-  <div class="card">
+  <div class="card m-sec" id="scatterCard" data-section="ccl">
     <div class="card-header">
       <div class="card-title">🎯 成長性 vs 估值象限圖（月營收 YoY% vs 年化本益比）</div>
       <div class="card-note">左上角（高成長＋低年化PE）代表性價比最優的黃金象限；點擊圓點可切換個股診斷</div>
@@ -604,9 +985,19 @@
   </div>
 
   <div class="footer">
-    資料來源：臺灣證券交易所、櫃買中心、FinMind 開放資料 API ｜ 本儀表板僅供投資研究與數據分析參考，不構成個別投資買賣建議。
+    資料來源：臺灣證券交易所、櫃買中心、集保結算所、FinMind 開放資料 API ｜ 本儀表板僅供投資研究與數據分析參考，不構成個別投資買賣建議。
   </div>
 </div>
+
+<!-- Mobile Fixed Bottom Navigation Bar -->
+<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="手機版主導覽">
+  <button class="m-nav-btn active" data-msec="sectors"><span class="m-ic">🔥</span><span>族群</span></button>
+  <button class="m-nav-btn" data-msec="ccl"><span class="m-ic">📋</span><span>CCL</span></button>
+  <button class="m-nav-btn" data-msec="detail"><span class="m-ic">🔍</span><span>診斷</span></button>
+  <button class="m-nav-btn" data-msec="inst"><span class="m-ic">🏦</span><span>法人</span></button>
+  <button class="m-nav-btn" data-msec="warrants"><span class="m-ic">⚡</span><span>權證</span></button>
+  <button class="m-nav-btn" data-msec="whales"><span class="m-ic">🐋</span><span>大戶</span></button>
+</nav>
 
 <!-- Load pipeline outputs directly (works seamlessly on file:// without CORS errors) -->
 <script src="../data/ccl_dashboard_data.js"></script>
@@ -723,8 +1114,10 @@
     const list = getFilteredStocks();
     document.getElementById('tableCountNote').textContent = `（顯示 ${list.length} / ${DATA.stocks.length} 檔）`;
     const tbody = document.getElementById('stockTableBody');
+    const mobileWrap = document.getElementById('stockMobileCards');
     if (list.length === 0) {
       tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--muted);">目前篩選條件下無符合標的，請放寬條件。</td></tr>';
+      if (mobileWrap) mobileWrap.innerHTML = '<div class="m-card" style="text-align:center;color:var(--muted);">目前篩選條件下無符合標的，請放寬條件。</div>';
       return;
     }
     tbody.innerHTML = list.map((s, idx) => {
@@ -790,6 +1183,63 @@
       `;
     }).join('');
 
+    if (mobileWrap) {
+      mobileWrap.innerHTML = list.map(s => {
+        const fPct = Math.round((s.scores.fundamental / 35) * 100);
+        const vPct = Math.round((s.scores.valuation / 20) * 100);
+        const cPct = Math.round((s.scores.chips / 25) * 100);
+        const tPct = Math.round((s.scores.technical / 20) * 100);
+        const tagsHtml = (s.tags || []).slice(0, 3).map(t => `<span class="tag ${tagClass(t)}">${t}</span>`).join('');
+        return `
+          <div class="m-card clickable ${s.id === selectedId ? 'selected' : ''}" data-id="${s.id}">
+            <div class="m-card-head">
+              <div>
+                <div class="m-card-title">
+                  <span class="m-rank">#${s.rank}</span>
+                  <span>${s.id} ${s.name}</span>
+                  <span class="tier-badge ${tierClass(s.tier)}" style="margin-left:0;">${s.tier}</span>
+                </div>
+                <div class="m-sub-val">${s.market} ｜ 成交 ${fmt(s.price.val_bn, 1, '億')} ｜ 總分 <strong style="color:var(--text);">${fmt(s.scores.total, 1)}</strong> (${s.scores.grade})</div>
+              </div>
+              <div class="m-card-right">
+                <div class="m-big-val">${fmt(s.price.close, 2)}</div>
+                <div class="${clsVal(s.price.change_pct)}" style="font-size:0.8rem;">${s.price.change_pct > 0 ? '+' : ''}${fmt(s.price.change_pct, 2, '%')}</div>
+              </div>
+            </div>
+            <div class="m-kv-grid cols-4">
+              <div class="m-kv">
+                <div class="k">月營收 YoY</div>
+                <div class="v ${clsVal(s.revenue.yoy_pct)}">${s.revenue.yoy_pct > 0 ? '+' : ''}${fmt(s.revenue.yoy_pct, 1, '%')}</div>
+              </div>
+              <div class="m-kv">
+                <div class="k">單季毛利率 (季變)</div>
+                <div class="v">${fmt(s.financials.gm_pct, 1, '%')} <span class="${clsVal(s.financials.gm_qoq_pp)}" style="font-size:0.74rem;">(${s.financials.gm_qoq_pp > 0 ? '+' : ''}${fmt(s.financials.gm_qoq_pp, 1)}pp)</span></div>
+              </div>
+              <div class="m-kv">
+                <div class="k">年化PE / 單季EPS</div>
+                <div class="v"><span style="color:var(--gold);">${s.valuation.annualized_pe ? fmt(s.valuation.annualized_pe, 1, 'x') : '—'}</span> / ${fmt(s.financials.q_eps, 2)}</div>
+              </div>
+              <div class="m-kv">
+                <div class="k">5D 外資 / 投信(張)</div>
+                <div class="v" style="font-size:0.78rem;">外<span class="${clsVal(s.chips.foreign_5d)}">${fmtInt(s.chips.foreign_5d)}</span> 投<span class="${clsVal(s.chips.trust_5d)}">${fmtInt(s.chips.trust_5d)}</span></div>
+              </div>
+            </div>
+            ${tagsHtml ? `<div class="m-tags-row">${tagsHtml}</div>` : ''}
+            <div class="m-card-foot">
+              <div class="mini-bars" style="justify-content:flex-start;">
+                <div class="mini-bar"><span style="width:${fPct}%;background:#38bdf8;"></span></div>
+                <div class="mini-bar"><span style="width:${vPct}%;background:#f59e0b;"></span></div>
+                <div class="mini-bar"><span style="width:${cPct}%;background:#a78bfa;"></span></div>
+                <div class="mini-bar"><span style="width:${tPct}%;background:#ef4444;"></span></div>
+                <span style="margin-left:4px;font-size:0.7rem;">${s.scores.fundamental}/${s.scores.valuation}/${s.scores.chips}/${s.scores.technical}</span>
+              </div>
+              <span style="color:var(--accent);font-weight:600;">四維診斷 ›</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     tbody.querySelectorAll('tr[data-id]').forEach(tr => {
       tr.addEventListener('click', () => {
         selectedId = tr.dataset.id;
@@ -797,6 +1247,20 @@
         renderDetail(selectedId);
       });
     });
+    if (mobileWrap) {
+      mobileWrap.querySelectorAll('.m-card[data-id]').forEach(card => {
+        card.addEventListener('click', () => {
+          selectedId = card.dataset.id;
+          renderTable();
+          renderDetail(selectedId);
+          if (window.innerWidth <= 768 && document.body.classList.contains('mobile-tabbed')) {
+            switchMobileSection('detail');
+          } else {
+            document.getElementById('detailSection').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    }
   }
 
   function destroyChart(key) {
@@ -987,7 +1451,11 @@
               selectedId = pt.stock.id;
               renderTable();
               renderDetail(selectedId);
-              document.getElementById('detailSection').scrollIntoView({ behavior: 'smooth' });
+              if (window.innerWidth <= 768 && document.body.classList.contains('mobile-tabbed')) {
+                switchMobileSection('detail');
+              } else {
+                document.getElementById('detailSection').scrollIntoView({ behavior: 'smooth' });
+              }
             }
           }
         },
@@ -1090,49 +1558,87 @@
     // 2. Official Industries Top 12
     const inds = ss.top_industries || [];
     document.getElementById('sectorTabIndustries').innerHTML = `
-      <table>
-        <thead>
-          <tr><th>#</th><th>官方產業別</th><th>家數</th><th>平均漲跌幅%</th><th>上漲家數(比例)</th><th>漲停</th><th>總成交額(億)</th><th>領漲指標股</th></tr>
-        </thead>
-        <tbody>
-          ${inds.map((ind, i) => `
-            <tr>
-              <td style="font-weight:700;color:var(--muted);">#${i+1}</td>
-              <td style="font-weight:700;">${ind.industry}</td>
-              <td>${ind.count}</td>
-              <td class="${clsVal(ind.avg_chg_pct)}">${ind.avg_chg_pct > 0 ? '+' : ''}${fmt(ind.avg_chg_pct, 2, '%')}</td>
-              <td>${ind.advancers} (${ind.adv_ratio}%)</td>
-              <td class="up">${ind.limit_up || 0}</td>
-              <td>${fmt(ind.turnover_bn, 1, ' 億')}</td>
-              <td style="white-space:normal;">${(ind.leaders || []).map(l => `${l.id} ${l.name} <span class="${clsVal(l.chg_pct)}">(${l.chg_pct > 0 ? '+' : ''}${fmt(l.chg_pct, 1, '%')})</span>`).join('、')}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
+      <div class="desktop-table-only">
+        <table>
+          <thead>
+            <tr><th>#</th><th>官方產業別</th><th>家數</th><th>平均漲跌幅%</th><th>上漲家數(比例)</th><th>漲停</th><th>總成交額(億)</th><th>領漲指標股</th></tr>
+          </thead>
+          <tbody>
+            ${inds.map((ind, i) => `
+              <tr>
+                <td style="font-weight:700;color:var(--muted);">#${i+1}</td>
+                <td style="font-weight:700;">${ind.industry}</td>
+                <td>${ind.count}</td>
+                <td class="${clsVal(ind.avg_chg_pct)}">${ind.avg_chg_pct > 0 ? '+' : ''}${fmt(ind.avg_chg_pct, 2, '%')}</td>
+                <td>${ind.advancers} (${ind.adv_ratio}%)</td>
+                <td class="up">${ind.limit_up || 0}</td>
+                <td>${fmt(ind.turnover_bn, 1, ' 億')}</td>
+                <td style="white-space:normal;">${(ind.leaders || []).map(l => `${l.id} ${l.name} <span class="${clsVal(l.chg_pct)}">(${l.chg_pct > 0 ? '+' : ''}${fmt(l.chg_pct, 1, '%')})</span>`).join('、')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="mobile-card-list">
+        ${inds.map((ind, i) => `
+          <div class="m-card">
+            <div class="m-card-head">
+              <div class="m-card-title"><span class="m-rank">#${i+1}</span><span>${ind.industry}</span></div>
+              <div class="m-card-right">
+                <div class="m-big-val ${clsVal(ind.avg_chg_pct)}">${ind.avg_chg_pct > 0 ? '+' : ''}${fmt(ind.avg_chg_pct, 2, '%')}</div>
+                <div class="m-sub-val">成交 ${fmt(ind.turnover_bn, 1, '億')}</div>
+              </div>
+            </div>
+            <div class="m-card-foot" style="margin-top:0;padding-top:6px;border-top:1px dashed rgba(35,48,74,0.8);">
+              <span>上漲 ${ind.advancers}/${ind.count} (${ind.adv_ratio}%)${ind.limit_up > 0 ? ` ｜ <strong class="up">漲停 ${ind.limit_up}</strong>` : ''}</span>
+            </div>
+            <div class="theme-leaders" style="margin-top:5px;">${(ind.leaders || []).map(l => `${l.id} ${l.name} <span class="${clsVal(l.chg_pct)}">${l.chg_pct > 0 ? '+' : ''}${fmt(l.chg_pct, 1, '%')}</span>`).join(' ／ ')}</div>
+          </div>
+        `).join('')}
+      </div>
     `;
 
     // 3. Top Movers (Turnover >= 5億)
     const movers = ss.top_movers || [];
     document.getElementById('sectorTabMovers').innerHTML = `
-      <table>
-        <thead>
-          <tr><th>#</th><th>代號 / 名稱</th><th>市場</th><th>產業別</th><th>收盤價</th><th>當日漲跌幅%</th><th>成交金額(億)</th><th>狀態</th></tr>
-        </thead>
-        <tbody>
-          ${movers.map((m, i) => `
-            <tr>
-              <td style="font-weight:700;color:var(--muted);">#${i+1}</td>
-              <td style="font-weight:700;">${m.id} ${m.name}</td>
-              <td>${m.market}</td>
-              <td>${m.industry}</td>
-              <td style="font-weight:700;">${fmt(m.close, 2)}</td>
-              <td class="up">+${fmt(m.chg_pct, 2, '%')}</td>
-              <td>${fmt(m.val_bn, 1, ' 億')}</td>
-              <td>${m.chg_pct >= 9.5 ? '<span class="tag hot">🔥 漲停</span>' : '<span class="tag buy">強勢放量</span>'}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
+      <div class="desktop-table-only">
+        <table>
+          <thead>
+            <tr><th>#</th><th>代號 / 名稱</th><th>市場</th><th>產業別</th><th>收盤價</th><th>當日漲跌幅%</th><th>成交金額(億)</th><th>狀態</th></tr>
+          </thead>
+          <tbody>
+            ${movers.map((m, i) => `
+              <tr>
+                <td style="font-weight:700;color:var(--muted);">#${i+1}</td>
+                <td style="font-weight:700;">${m.id} ${m.name}</td>
+                <td>${m.market}</td>
+                <td>${m.industry}</td>
+                <td style="font-weight:700;">${fmt(m.close, 2)}</td>
+                <td class="up">+${fmt(m.chg_pct, 2, '%')}</td>
+                <td>${fmt(m.val_bn, 1, ' 億')}</td>
+                <td>${m.chg_pct >= 9.5 ? '<span class="tag hot">🔥 漲停</span>' : '<span class="tag buy">強勢放量</span>'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="mobile-card-list">
+        ${movers.map((m, i) => `
+          <div class="m-card">
+            <div class="m-card-head" style="margin-bottom:4px;">
+              <div>
+                <div class="m-card-title"><span class="m-rank">#${i+1}</span><span>${m.id} ${m.name}</span></div>
+                <div class="m-sub-val">${m.market} ｜ ${m.industry} ｜ 成交 ${fmt(m.val_bn, 1, '億')}</div>
+              </div>
+              <div class="m-card-right">
+                <div class="m-big-val">${fmt(m.close, 2)}</div>
+                <div class="up" style="font-size:0.82rem;">+${fmt(m.chg_pct, 2, '%')}</div>
+              </div>
+            </div>
+            <div>${m.chg_pct >= 9.5 ? '<span class="tag hot">🔥 漲停</span>' : '<span class="tag buy">強勢放量</span>'}</div>
+          </div>
+        `).join('')}
+      </div>
     `;
 
     document.querySelectorAll('#sectorTabs .btn').forEach(btn => {
@@ -1247,42 +1753,77 @@
 
       if (cfg.mode === 'today') {
         document.getElementById('warrantTableWrap').innerHTML = `
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>標的 / 市場</th>
-                <th>收盤 (漲跌%)</th>
-                <th>權證避險淨額</th>
-                <th>淨張數</th>
-                <th>前 3 大買超券商分點 (張 / 佔比)</th>
-                <th>前 3 大賣超券商分點 (張 / 佔比)</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${list.map(x => {
-                const bHtml = ((x.brokers && x.brokers.top_buyers) || []).map(b =>
-                  `<span class="tag hot">${b.broker} +${b.net_lots}張 (${b.pct})</span>`
-                ).join(' ');
-                const sHtml = ((x.brokers && x.brokers.top_sellers) || []).map(s =>
-                  `<span class="tag" style="background:var(--down-soft);border-color:rgba(34,197,94,0.4);color:#86efac;">${s.broker} ${s.net_lots}張 (${s.pct})</span>`
-                ).join(' ');
-                const amtStr = fmtWarrantAmt(x.net_amt_yi, x.net_amt_wan);
-                const stBadge = Math.abs(x.streak || 0) >= 2 ? ` ${renderStreakTag(x.streak)}` : '';
-                return `
-                  <tr>
-                    <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
-                    <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span>${stBadge}</div></td>
-                    <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
-                    <td class="${clsVal(x.net_amt_wan)}" style="font-size:0.95rem;">${amtStr}<div class="neutral" style="font-size:0.72rem;">${x.net_amt_wan > 0 ? '+' : ''}${fmt(x.net_amt_wan, 0, ' 萬')}</div></td>
-                    <td class="${clsVal(x.net_lots)}">${x.net_lots > 0 ? '+' : ''}${fmt(x.net_lots, 1, ' 張')}</td>
-                    <td style="white-space:normal;max-width:340px;">${bHtml || '—'}</td>
-                    <td style="white-space:normal;max-width:340px;">${sHtml || '—'}</td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
+          <div class="desktop-table-only">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>標的 / 市場</th>
+                  <th>收盤 (漲跌%)</th>
+                  <th>權證避險淨額</th>
+                  <th>淨張數</th>
+                  <th>前 3 大買超券商分點 (張 / 佔比)</th>
+                  <th>前 3 大賣超券商分點 (張 / 佔比)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(x => {
+                  const bHtml = ((x.brokers && x.brokers.top_buyers) || []).map(b =>
+                    `<span class="tag hot">${b.broker} +${b.net_lots}張 (${b.pct})</span>`
+                  ).join(' ');
+                  const sHtml = ((x.brokers && x.brokers.top_sellers) || []).map(s =>
+                    `<span class="tag" style="background:var(--down-soft);border-color:rgba(34,197,94,0.4);color:#86efac;">${s.broker} ${s.net_lots}張 (${s.pct})</span>`
+                  ).join(' ');
+                  const amtStr = fmtWarrantAmt(x.net_amt_yi, x.net_amt_wan);
+                  const stBadge = Math.abs(x.streak || 0) >= 2 ? ` ${renderStreakTag(x.streak)}` : '';
+                  return `
+                    <tr>
+                      <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
+                      <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span>${stBadge}</div></td>
+                      <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
+                      <td class="${clsVal(x.net_amt_wan)}" style="font-size:0.95rem;">${amtStr}<div class="neutral" style="font-size:0.72rem;">${x.net_amt_wan > 0 ? '+' : ''}${fmt(x.net_amt_wan, 0, ' 萬')}</div></td>
+                      <td class="${clsVal(x.net_lots)}">${x.net_lots > 0 ? '+' : ''}${fmt(x.net_lots, 1, ' 張')}</td>
+                      <td style="white-space:normal;max-width:340px;">${bHtml || '—'}</td>
+                      <td style="white-space:normal;max-width:340px;">${sHtml || '—'}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-card-list">
+            ${list.map(x => {
+              const bHtml = ((x.brokers && x.brokers.top_buyers) || []).map(b =>
+                `<span class="tag hot">${b.broker} +${b.net_lots}張 (${b.pct})</span>`
+              ).join('');
+              const sHtml = ((x.brokers && x.brokers.top_sellers) || []).map(s =>
+                `<span class="tag" style="background:var(--down-soft);border-color:rgba(34,197,94,0.4);color:#86efac;">${s.broker} ${s.net_lots}張 (${s.pct})</span>`
+              ).join('');
+              const amtStr = fmtWarrantAmt(x.net_amt_yi, x.net_amt_wan);
+              const stBadge = Math.abs(x.streak || 0) >= 2 ? renderStreakTag(x.streak) : '';
+              return `
+                <div class="m-card">
+                  <div class="m-card-head">
+                    <div>
+                      <div class="m-card-title">
+                        <span class="m-rank">#${x.rank}</span>
+                        <span>${x.id} ${x.name}</span>
+                        <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}" style="margin-left:0;">${x.market}</span>
+                        ${stBadge}
+                      </div>
+                      <div class="m-sub-val">收盤 ${fmt(x.close, 2)} (<span class="${clsVal(x.chg_pct)}">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</span>)</div>
+                    </div>
+                    <div class="m-card-right">
+                      <div class="m-big-val ${clsVal(x.net_amt_wan)}">${amtStr}</div>
+                      <div class="m-sub-val">${x.net_lots > 0 ? '+' : ''}${fmt(x.net_lots, 1, ' 張')}</div>
+                    </div>
+                  </div>
+                  ${bHtml ? `<div class="m-broker-row"><span class="m-broker-label">買超分點</span>${bHtml}</div>` : ''}
+                  ${sHtml ? `<div class="m-broker-row"><span class="m-broker-label">賣超分點</span>${sHtml}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
         `;
         return;
       }
@@ -1293,39 +1834,68 @@
       const dateHeader = is5d ? d5Arr.map(d => d.slice(5)).join(' / ') : d3Arr.map(d => d.slice(5)).join(' / ');
 
       document.getElementById('warrantTableWrap').innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>標的 / 市場</th>
-              <th>收盤 (漲跌%)</th>
-              <th>連續天數</th>
-              <th>當日權證避險淨額</th>
-              <th>${periodLabel}逐日張數 (${dateHeader})</th>
-              <th>${periodLabel}累計金額 / 張數</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${list.map(x => {
-              const sumYi   = is5d ? x.sum5d_yi   : x.sum3d_yi;
-              const sumWan  = is5d ? x.sum5d_wan  : x.sum3d_wan;
-              const sumLots = is5d ? x.sum5d_lots : x.sum3d_lots;
-              const detArr  = toArr(is5d ? x.detail_5d : x.detail_3d);
-              const detHtml = detArr.map(v => `<span class="${clsVal(v)}">${fmtLotsSigned(v)}</span>`).join(' / ');
-              return `
-                <tr>
-                  <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
-                  <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span></div></td>
-                  <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
-                  <td>${renderStreakTag(x.streak)}</td>
-                  <td class="${clsVal(x.today_wan)}"><div>${fmtWarrantAmt(x.today_yi, x.today_wan)}</div><div class="neutral" style="font-size:0.75rem;">${fmtLotsSigned(x.today_lots)} 張</div></td>
-                  <td style="font-size:0.8rem;">${detHtml || '—'}</td>
-                  <td class="${clsVal(sumWan)}" style="font-size:0.95rem;"><div>${fmtWarrantAmt(sumYi, sumWan)}</div><div class="neutral" style="font-size:0.75rem;">${fmtLotsSigned(sumLots)} 張 (${sumWan > 0 ? '+' : ''}${fmt(sumWan, 0, ' 萬')})</div></td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
+        <div class="desktop-table-only">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>標的 / 市場</th>
+                <th>收盤 (漲跌%)</th>
+                <th>連續天數</th>
+                <th>當日權證避險淨額</th>
+                <th>${periodLabel}逐日張數 (${dateHeader})</th>
+                <th>${periodLabel}累計金額 / 張數</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(x => {
+                const sumYi   = is5d ? x.sum5d_yi   : x.sum3d_yi;
+                const sumWan  = is5d ? x.sum5d_wan  : x.sum3d_wan;
+                const sumLots = is5d ? x.sum5d_lots : x.sum3d_lots;
+                const detArr  = toArr(is5d ? x.detail_5d : x.detail_3d);
+                const detHtml = detArr.map(v => `<span class="${clsVal(v)}">${fmtLotsSigned(v)}</span>`).join(' / ');
+                return `
+                  <tr>
+                    <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
+                    <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span></div></td>
+                    <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
+                    <td>${renderStreakTag(x.streak)}</td>
+                    <td class="${clsVal(x.today_wan)}"><div>${fmtWarrantAmt(x.today_yi, x.today_wan)}</div><div class="neutral" style="font-size:0.75rem;">${fmtLotsSigned(x.today_lots)} 張</div></td>
+                    <td style="font-size:0.8rem;">${detHtml || '—'}</td>
+                    <td class="${clsVal(sumWan)}" style="font-size:0.95rem;"><div>${fmtWarrantAmt(sumYi, sumWan)}</div><div class="neutral" style="font-size:0.75rem;">${fmtLotsSigned(sumLots)} 張 (${sumWan > 0 ? '+' : ''}${fmt(sumWan, 0, ' 萬')})</div></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="mobile-card-list">
+          ${list.map(x => {
+            const sumYi   = is5d ? x.sum5d_yi   : x.sum3d_yi;
+            const sumWan  = is5d ? x.sum5d_wan  : x.sum3d_wan;
+            const sumLots = is5d ? x.sum5d_lots : x.sum3d_lots;
+            const detArr  = toArr(is5d ? x.detail_5d : x.detail_3d);
+            const detHtml = detArr.map(v => `<span class="${clsVal(v)}">${fmtLotsSigned(v)}</span>`).join(' / ');
+            return `
+              <div class="m-card">
+                <div class="m-card-head">
+                  <div>
+                    <div class="m-card-title"><span class="m-rank">#${x.rank}</span><span>${x.id} ${x.name}</span>${renderStreakTag(x.streak)}</div>
+                    <div class="m-sub-val">收盤 ${fmt(x.close, 2)} (<span class="${clsVal(x.chg_pct)}">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</span>)</div>
+                  </div>
+                  <div class="m-card-right">
+                    <div class="m-big-val ${clsVal(sumWan)}">${fmtWarrantAmt(sumYi, sumWan)}</div>
+                    <div class="m-sub-val">${periodLabel} ${fmtLotsSigned(sumLots)}張</div>
+                  </div>
+                </div>
+                <div class="m-kv-grid">
+                  <div class="m-kv"><div class="k">今日淨額 / 張數</div><div class="v ${clsVal(x.today_wan)}">${fmtWarrantAmt(x.today_yi, x.today_wan)} (${fmtLotsSigned(x.today_lots)}張)</div></div>
+                  <div class="m-kv"><div class="k">逐日張數 (${dateHeader})</div><div class="v" style="font-size:0.76rem;">${detHtml || '—'}</div></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
       `;
     }
 
@@ -1353,24 +1923,44 @@
         chartBox.style.display = 'none';
         const wl = H.watchlist_whales || [];
         document.getElementById('whaleTableWrap').innerHTML = `
-          <table>
-            <thead>
-              <tr><th>代號 / 名稱</th><th>層級</th><th>千張大戶(&gt;1,000張)持股%</th><th>千張大戶人數</th><th>400張以上大戶持股%</th><th>10張以下散戶持股%</th><th>總股東人數</th></tr>
-            </thead>
-            <tbody>
-              ${wl.map(w => `
-                <tr>
-                  <td style="font-weight:700;">${w.id} ${w.name}</td>
-                  <td><span class="tier-badge ${tierClass(w.tier)}">${w.tier}</span></td>
-                  <td class="up" style="font-size:0.94rem;">${fmt(w.gt1000_pct, 2, '%')}</td>
-                  <td>${w.gt1000_holders?.toLocaleString('zh-TW') ?? '—'} 人</td>
-                  <td style="font-weight:700;color:var(--gold);">${fmt(w.gt400_pct, 2, '%')}</td>
-                  <td class="neutral">${fmt(w.retail_lt10_pct, 2, '%')}</td>
-                  <td>${w.total_holders?.toLocaleString('zh-TW') ?? '—'} 人</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
+          <div class="desktop-table-only">
+            <table>
+              <thead>
+                <tr><th>代號 / 名稱</th><th>層級</th><th>千張大戶(&gt;1,000張)持股%</th><th>千張大戶人數</th><th>400張以上大戶持股%</th><th>10張以下散戶持股%</th><th>總股東人數</th></tr>
+              </thead>
+              <tbody>
+                ${wl.map(w => `
+                  <tr>
+                    <td style="font-weight:700;">${w.id} ${w.name}</td>
+                    <td><span class="tier-badge ${tierClass(w.tier)}">${w.tier}</span></td>
+                    <td class="up" style="font-size:0.94rem;">${fmt(w.gt1000_pct, 2, '%')}</td>
+                    <td>${w.gt1000_holders?.toLocaleString('zh-TW') ?? '—'} 人</td>
+                    <td style="font-weight:700;color:var(--gold);">${fmt(w.gt400_pct, 2, '%')}</td>
+                    <td class="neutral">${fmt(w.retail_lt10_pct, 2, '%')}</td>
+                    <td>${w.total_holders?.toLocaleString('zh-TW') ?? '—'} 人</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-card-list">
+            ${wl.map(w => `
+              <div class="m-card">
+                <div class="m-card-head">
+                  <div class="m-card-title"><span>${w.id} ${w.name}</span><span class="tier-badge ${tierClass(w.tier)}" style="margin-left:0;">${w.tier}</span></div>
+                  <div class="m-card-right">
+                    <div class="m-big-val up">${fmt(w.gt1000_pct, 2, '%')}</div>
+                    <div class="m-sub-val">千張大戶 (${w.gt1000_holders?.toLocaleString('zh-TW') ?? '—'}人)</div>
+                  </div>
+                </div>
+                <div class="m-kv-grid cols-3">
+                  <div class="m-kv"><div class="k">400張大戶%</div><div class="v" style="color:var(--gold);">${fmt(w.gt400_pct, 2, '%')}</div></div>
+                  <div class="m-kv"><div class="k">10張散戶%</div><div class="v neutral">${fmt(w.retail_lt10_pct, 2, '%')}</div></div>
+                  <div class="m-kv"><div class="k">總股東人數</div><div class="v">${w.total_holders?.toLocaleString('zh-TW') ?? '—'}</div></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
         `;
         return;
       }
@@ -1409,25 +1999,43 @@
       }
 
       document.getElementById('whaleTableWrap').innerHTML = `
-        <table>
-          <thead>
-            <tr><th>#</th><th>代號 / 名稱</th><th>產業類別</th><th>本週大戶持股%</th><th>前週大戶持股%</th><th>單週增減 (pp)</th><th>市值 (億)</th><th>收盤價</th></tr>
-          </thead>
-          <tbody>
-            ${cur.list.map(x => `
-              <tr>
-                <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
-                <td style="font-weight:700;">${x.id} ${x.name}</td>
-                <td><span class="tag">${x.category}</span></td>
-                <td style="font-weight:700;">${fmt(x.cur_pct, 2, '%')}</td>
-                <td class="neutral">${fmt(x.prev_pct, 2, '%')}</td>
-                <td class="${clsVal(x.diff_pp)}" style="font-size:0.94rem;">${x.diff_pp > 0 ? '+' : ''}${fmt(x.diff_pp, 2, ' pp')}</td>
-                <td>${fmt(x.mcap_bn, 1, ' 億')}</td>
-                <td style="font-weight:700;">${fmt(x.close, 2)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
+        <div class="desktop-table-only">
+          <table>
+            <thead>
+              <tr><th>#</th><th>代號 / 名稱</th><th>產業類別</th><th>本週大戶持股%</th><th>前週大戶持股%</th><th>單週增減 (pp)</th><th>市值 (億)</th><th>收盤價</th></tr>
+            </thead>
+            <tbody>
+              ${cur.list.map(x => `
+                <tr>
+                  <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
+                  <td style="font-weight:700;">${x.id} ${x.name}</td>
+                  <td><span class="tag">${x.category}</span></td>
+                  <td style="font-weight:700;">${fmt(x.cur_pct, 2, '%')}</td>
+                  <td class="neutral">${fmt(x.prev_pct, 2, '%')}</td>
+                  <td class="${clsVal(x.diff_pp)}" style="font-size:0.94rem;">${x.diff_pp > 0 ? '+' : ''}${fmt(x.diff_pp, 2, ' pp')}</td>
+                  <td>${fmt(x.mcap_bn, 1, ' 億')}</td>
+                  <td style="font-weight:700;">${fmt(x.close, 2)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="mobile-card-list">
+          ${cur.list.map(x => `
+            <div class="m-card">
+              <div class="m-card-head">
+                <div>
+                  <div class="m-card-title"><span class="m-rank">#${x.rank}</span><span>${x.id} ${x.name}</span><span class="tag" style="margin:0;">${x.category}</span></div>
+                  <div class="m-sub-val">收盤 ${fmt(x.close, 2)} ｜ 市值 ${fmt(x.mcap_bn, 1, '億')}</div>
+                </div>
+                <div class="m-card-right">
+                  <div class="m-big-val ${clsVal(x.diff_pp)}">${x.diff_pp > 0 ? '+' : ''}${fmt(x.diff_pp, 2, ' pp')}</div>
+                  <div class="m-sub-val">${fmt(x.prev_pct, 1, '%')} → ${fmt(x.cur_pct, 1, '%')}</div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
       `;
     }
 
@@ -1506,60 +2114,110 @@
 
       if (cfg.isBoth) {
         document.getElementById('instFlowTableWrap').innerHTML = `
-          <table>
-            <thead>
-              <tr><th>#</th><th>標的 / 市場</th><th>收盤 (漲跌%)</th><th>外資連買 / 3日張數 (億)</th><th>投信連買 / 3日張數 (億)</th><th>土洋3日合計金額</th></tr>
-            </thead>
-            <tbody>
-              ${list.map(x => `
-                <tr>
-                  <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
-                  <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span></div></td>
-                  <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
-                  <td class="up">連${x.f_streak}買 ｜ ${fmtInt(x.f_3d_lots)}張 (+${fmt(x.f_3d_yi, 2, '億')})</td>
-                  <td class="up">連${x.t_streak}買 ｜ ${fmtInt(x.t_3d_lots)}張 (+${fmt(x.t_3d_yi, 2, '億')})</td>
-                  <td class="up" style="font-size:0.95rem;">+${fmt(x.comb_3d_yi, 2, ' 億')}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
+          <div class="desktop-table-only">
+            <table>
+              <thead>
+                <tr><th>#</th><th>標的 / 市場</th><th>收盤 (漲跌%)</th><th>外資連買 / 3日張數 (億)</th><th>投信連買 / 3日張數 (億)</th><th>土洋3日合計金額</th></tr>
+              </thead>
+              <tbody>
+                ${list.map(x => `
+                  <tr>
+                    <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
+                    <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span></div></td>
+                    <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
+                    <td class="up">連${x.f_streak}買 ｜ ${fmtInt(x.f_3d_lots)}張 (+${fmt(x.f_3d_yi, 2, '億')})</td>
+                    <td class="up">連${x.t_streak}買 ｜ ${fmtInt(x.t_3d_lots)}張 (+${fmt(x.t_3d_yi, 2, '億')})</td>
+                    <td class="up" style="font-size:0.95rem;">+${fmt(x.comb_3d_yi, 2, ' 億')}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-card-list">
+            ${list.map(x => `
+              <div class="m-card">
+                <div class="m-card-head">
+                  <div>
+                    <div class="m-card-title"><span class="m-rank">#${x.rank}</span><span>${x.id} ${x.name}</span><span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}" style="margin-left:0;">${x.market}</span></div>
+                    <div class="m-sub-val">收盤 ${fmt(x.close, 2)} (<span class="${clsVal(x.chg_pct)}">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</span>)</div>
+                  </div>
+                  <div class="m-card-right">
+                    <div class="m-big-val up">+${fmt(x.comb_3d_yi, 2, ' 億')}</div>
+                    <div class="m-sub-val">土洋3日合計</div>
+                  </div>
+                </div>
+                <div class="m-kv-grid">
+                  <div class="m-kv"><div class="k">外資 (連${x.f_streak}買)</div><div class="v up">${fmtInt(x.f_3d_lots)}張 (+${fmt(x.f_3d_yi, 2, '億')})</div></div>
+                  <div class="m-kv"><div class="k">投信 (連${x.t_streak}買)</div><div class="v up">${fmtInt(x.t_3d_lots)}張 (+${fmt(x.t_3d_yi, 2, '億')})</div></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
         `;
         return;
       }
 
       document.getElementById('instFlowTableWrap').innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>標的 / 市場</th>
-              <th>收盤 (漲跌%)</th>
-              <th>${cfg.who}當日買賣超</th>
-              <th>連續天數</th>
-              <th>近 3 日逐日張數 (${d3})</th>
-              <th>近 3 日累計張數 / 金額</th>
-              <th>${cfg.other}今日動向</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${list.map(x => {
-              const stLabel = x.streak > 0 ? `<span class="tag hot">連 ${x.streak} 買</span>` : x.streak < 0 ? `<span class="tag" style="background:var(--down-soft);border-color:rgba(34,197,94,0.4);color:#86efac;">連 ${Math.abs(x.streak)} 賣</span>` : '—';
-              const detHtml = (x.detail_3d || []).map(v => `<span class="${clsVal(v)}">${fmtInt(v)}</span>`).join(' / ');
-              return `
-                <tr>
-                  <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
-                  <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span></div></td>
-                  <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
-                  <td class="${clsVal(x.today_lots)}"><div style="font-size:0.93rem;">${x.today_yi > 0 ? '+' : ''}${fmt(x.today_yi, 2, ' 億')}</div><div style="font-size:0.76rem;">${fmtInt(x.today_lots)} 張</div></td>
-                  <td>${stLabel}</td>
-                  <td style="font-size:0.8rem;">${detHtml}</td>
-                  <td class="${clsVal(x.sum3d_lots)}"><div>${x.sum3d_yi > 0 ? '+' : ''}${fmt(x.sum3d_yi, 2, ' 億')}</div><div style="font-size:0.76rem;">${fmtInt(x.sum3d_lots)} 張</div></td>
-                  <td class="${clsVal(x.other_lots)}">${fmtInt(x.other_lots)} 張</td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
+        <div class="desktop-table-only">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>標的 / 市場</th>
+                <th>收盤 (漲跌%)</th>
+                <th>${cfg.who}當日買賣超</th>
+                <th>連續天數</th>
+                <th>近 3 日逐日張數 (${d3})</th>
+                <th>近 3 日累計張數 / 金額</th>
+                <th>${cfg.other}今日動向</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(x => {
+                const stLabel = x.streak > 0 ? `<span class="tag hot">連 ${x.streak} 買</span>` : x.streak < 0 ? `<span class="tag" style="background:var(--down-soft);border-color:rgba(34,197,94,0.4);color:#86efac;">連 ${Math.abs(x.streak)} 賣</span>` : '—';
+                const detHtml = (x.detail_3d || []).map(v => `<span class="${clsVal(v)}">${fmtInt(v)}</span>`).join(' / ');
+                return `
+                  <tr>
+                    <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
+                    <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span></div></td>
+                    <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
+                    <td class="${clsVal(x.today_lots)}"><div style="font-size:0.93rem;">${x.today_yi > 0 ? '+' : ''}${fmt(x.today_yi, 2, ' 億')}</div><div style="font-size:0.76rem;">${fmtInt(x.today_lots)} 張</div></td>
+                    <td>${stLabel}</td>
+                    <td style="font-size:0.8rem;">${detHtml}</td>
+                    <td class="${clsVal(x.sum3d_lots)}"><div>${x.sum3d_yi > 0 ? '+' : ''}${fmt(x.sum3d_yi, 2, ' 億')}</div><div style="font-size:0.76rem;">${fmtInt(x.sum3d_lots)} 張</div></td>
+                    <td class="${clsVal(x.other_lots)}">${fmtInt(x.other_lots)} 張</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="mobile-card-list">
+          ${list.map(x => {
+            const stLabel = x.streak > 0 ? `<span class="tag hot">連 ${x.streak} 買</span>` : x.streak < 0 ? `<span class="tag" style="background:var(--down-soft);border-color:rgba(34,197,94,0.4);color:#86efac;">連 ${Math.abs(x.streak)} 賣</span>` : '';
+            const detHtml = (x.detail_3d || []).map(v => `<span class="${clsVal(v)}">${fmtInt(v)}</span>`).join(' / ');
+            const mainYi = cfg.isStreak ? x.sum3d_yi : x.today_yi;
+            const mainLots = cfg.isStreak ? x.sum3d_lots : x.today_lots;
+            return `
+              <div class="m-card">
+                <div class="m-card-head">
+                  <div>
+                    <div class="m-card-title"><span class="m-rank">#${x.rank}</span><span>${x.id} ${x.name}</span>${stLabel}</div>
+                    <div class="m-sub-val">收盤 ${fmt(x.close, 2)} (<span class="${clsVal(x.chg_pct)}">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</span>)</div>
+                  </div>
+                  <div class="m-card-right">
+                    <div class="m-big-val ${clsVal(mainLots)}">${mainYi > 0 ? '+' : ''}${fmt(mainYi, 2, ' 億')}</div>
+                    <div class="m-sub-val">${cfg.isStreak ? '3日 ' : '今日 '}${fmtInt(mainLots)}張</div>
+                  </div>
+                </div>
+                <div class="m-kv-grid">
+                  <div class="m-kv"><div class="k">近3日逐日 (${d3})</div><div class="v" style="font-size:0.75rem;">${detHtml || '—'}</div></div>
+                  <div class="m-kv"><div class="k">${cfg.other}今日 / 3日累計</div><div class="v" style="font-size:0.78rem;"><span class="${clsVal(x.other_lots)}">${fmtInt(x.other_lots)}張</span> ｜ <span class="${clsVal(x.sum3d_lots)}">${x.sum3d_yi > 0 ? '+' : ''}${fmt(x.sum3d_yi, 1, '億')}</span></div></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
       `;
     }
 
@@ -1573,6 +2231,98 @@
     });
     drawInstView();
   }
+
+  // Responsive Navigation: Mobile Bottom Tabs + Desktop Sticky Jump Bar
+  function resizeAllCharts() {
+    requestAnimationFrame(() => {
+      Object.values(charts).forEach(c => {
+        if (c && typeof c.resize === 'function') {
+          c.resize();
+          c.update('none');
+        }
+      });
+    });
+  }
+
+  let activeMobileSec = 'sectors';
+  function switchMobileSection(sec) {
+    activeMobileSec = sec;
+    document.querySelectorAll('.m-sec').forEach(el => {
+      el.classList.toggle('m-sec-active', el.dataset.section === sec);
+    });
+    document.querySelectorAll('#mobileBottomNav .m-nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.msec === sec);
+    });
+    document.querySelectorAll('#topNav .nav-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.jump === sec);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(resizeAllCharts, 60);
+  }
+
+  document.querySelectorAll('#mobileBottomNav .m-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.dataset.msec;
+      if (document.body.classList.contains('mobile-tabbed')) {
+        switchMobileSection(sec);
+      } else {
+        document.querySelectorAll('#mobileBottomNav .m-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.msec === sec));
+        const target = document.querySelector(`.m-sec[data-section="${sec}"]`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  const modeBtn = document.getElementById('mobileModeToggle');
+  if (modeBtn) {
+    modeBtn.addEventListener('click', () => {
+      const isTabbed = document.body.classList.toggle('mobile-tabbed');
+      modeBtn.textContent = isTabbed ? '📑 分頁中' : '📜 全部展開';
+      if (isTabbed) switchMobileSection(activeMobileSec);
+      else setTimeout(resizeAllCharts, 80);
+    });
+  }
+
+  const sectionAnchorMap = {
+    sectors: 'strongSectorsCard',
+    ccl: 'tierCards',
+    detail: 'detailSection',
+    inst: 'instFlowCard',
+    warrants: 'warrantsCard',
+    whales: 'whalesCard'
+  };
+  document.querySelectorAll('#topNav .nav-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.jump;
+      document.querySelectorAll('#topNav .nav-pill').forEach(b => b.classList.toggle('active', b === btn));
+      const el = document.getElementById(sectionAnchorMap[key]);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 68;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Update active pill on desktop scroll
+  let scrollTicking = false;
+  window.addEventListener('scroll', () => {
+    if (window.innerWidth <= 768 || scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY + 120;
+      let current = 'sectors';
+      for (const [k, id] of Object.entries(sectionAnchorMap)) {
+        const el = document.getElementById(id);
+        if (el && el.style.display !== 'none' && el.offsetTop <= y) current = k;
+      }
+      document.querySelectorAll('#topNav .nav-pill').forEach(b => b.classList.toggle('active', b.dataset.jump === current));
+      scrollTicking = false;
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    resizeAllCharts();
+  });
 
   renderStrongSectors();
   renderTable();
