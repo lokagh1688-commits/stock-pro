@@ -1,98 +1,78 @@
-# 台股產業資訊與 X（Twitter）市場評論晨報
+## 一、隔夜美股與盤前風向
 
-**報告日期**：2026 年 12 月 21 日（週一）08:00（Asia/Taipei）  
-**基準盤面**：2026 年 12 月 18 日（週五）台股收盤 & 美股收盤 / 12 月 21 日亞洲早盤期貨  
-**撰稿視角**：台股產業研究與籌碼策略分析  
-
----
-
-## 📌 晨間核心結論（Executive Summary）
-
-1. **指數與盤前風向**：上週五（12/18）美股四巫日收紅，S&P 500 漲 +1.46%（7,301.33）、那斯達克漲 +1.92%（24,888.18），激勵**台指期夜盤大漲 842 點收 39,571 點**；今早亞洲時段美股期貨維持微漲（那指 100 期貨約 +0.2%），台股開盤具備強烈反彈與挑戰月線（約 38,970 點）動能。
-2. **總經與匯率壓抑未解**：Fed 於 12 月 FOMC 再升息 1 碼至 **4.00%–4.25%**，美債 10 年期殖利率高居 **4.98%** 逼近 5% 關口，新台幣匯率收 **33.105** 偏弱整理；外資期貨淨空單仍高達 **10.46 萬口**，節前高檔追價仍須防範「開高震盪」。
-3. **盤面結構劇烈輪動**：12/18 台股靠**台積電（+1.67%）**與**機器人/自動化（族群均漲 +8.80%、6 檔漲停）**撐盤，但前波強勢的 **CCL 銅箔基板（-6.44%）**、**高階玻纖布/銅箔（-5.90%）** 與 **記憶體（-3.60%）** 遭逢美光財測降溫與漲多獲利了結賣壓。今日觀察重點在於**基本面營收爆發且投信逢低承接的 CCL/AI PCB 核心股能否止穩回神**。
+| 指標 | 最新收盤/報價 | 漲跌幅 | 資料時間 | 盤前解讀與對台股影響 |
+| :--- | ---: | ---: | :--- | :--- |
+| **費城半導體 SOX** (`^SOX`) | 10,194.41 | +11.20% | 12/19 06:15 | 費半強勢飆逾 11%，半導體與 AI 供應鏈動能極強，直接推升台股電子權值股信心。 |
+| **NVIDIA** (`NVDA`) | 141.22 | +10.73% | 12/19 05:00 | 創辦人黃仁勳重掌執行長激勵市場，股價飆漲逾一成，帶動 AI 伺服器與相關硬體買氣。 |
+| **台積電 ADR** (`TSM`) | 355.06 | +7.28% | 12/19 05:00 | ADR 強漲逾 7%，溢價效應明顯，今日台積電現貨（2330）開盤將強勢表態、引領大盤挑戰高點。 |
+| **那斯達克 NASDAQ** (`^IXIC`) | 24,888.18 | +5.51% | 12/19 06:15 | 科技股全面反彈，風險偏好大舉回溫，助攻高科技與成長型類股。 |
+| **標普 500 S&P500** (`^GSPC`) | 7,301.33 | +3.33% | 12/19 05:40 | 大盤同步創高，市場對總體經濟與 AI 獲利前景信心回穩。 |
+| **美債 10 年期殖利率 (%)** (`^TNX`) | 4.98 | +2.47% | 12/19 03:59 | 殖利率逼近 5% 警戒區，高估值股票仍需留意資金成本壓力。 |
+| **美元/新台幣 USD/TWD** (`TWD=X`) | 33.03 | -0.07% | 12/21 19:39 | 外資近期大舉回頭（單日狂掃 472 億），台幣急升至 33.03 附近，資金行情熱絡。 |
 
 ---
 
-## 一、隔夜美股與跨市場風向
+## 二、今日台股產業焦點 Top 5
 
-| 指標 / 資產 | 最新報價 / 水位 | 單日變動 / 趨勢 | 盤前解讀與對台股意涵 |
-| :--- | :--- | :--- | :--- |
-| **道瓊工業指數** | 49,575 | +1.23% | 傳產與金融同步走穩，支撐年底作帳氣氛 |
-| **S&P 500 指數** | 7,301.33 | +1.46% (+104.73) | 週線強彈 +3.33%，四巫日結算後賣壓緩解 |
-| **那斯達克綜合指數** | 24,888.18 | +1.92% (+468.00) | 週線勁揚約 +5.5%；今日盤後迎來 **Anthropic 納入那指 100** 權重調整 |
-| **費城半導體 (SOX)** | 10,194.41 | +0.14% (+14.38) | 單週暴漲逾 11%，週五受美光財測拖累漲勢收斂，但多頭格局未破 |
-| **NVIDIA (NVDA)** | ~$139.00 | 約 +2.5% | 延續週中反彈動能，惟市場仍消化美國出口合規審查雜音 |
-| **台積電 ADR (TSM)** | $355.06 | -0.56% (-$2.01) | 週五微幅拉回整理，但全週維持強勢；德州 226 億美元 2nm 新廠添長線題材 |
-| **美股期貨（12/21 早盤）** | 那指100 / 標普期貨 | 約 +0.2% / +0.1% | 亞盤情緒偏穩，市場靜待 12/23 美國 PCE 通膨與 Q3 GDP 數據 |
-| **台指期夜盤（上週五）** | **39,571 點** | **+842 點** | 強勢領先現貨（12/18 收 38,437.38），預告今日開盤有望直攻月線壓力 |
-| **美國 10 年期公債殖利率** | **4.98%** | 高檔逼近 5.0% | 反映 Fed 12 月升息至 4.00%–4.25% 與 2027 年利率路徑預估上修，壓抑高估值本益比 |
-| **美元 / 新台幣 (USD/TWD)** | **33.105** | 偏弱盤整 | 利差與美債高殖利率支撐美元，關注外資現貨買超（12/18 +207.7 億）能否延續 |
-
-> **總經與事件提示**：本週進入歐美耶誕假期交易週（12/24 提前收盤、12/25 休市），週三（12/23）將公布美國 11 月 PCE 與 Q3 GDP 終值，短線外資交投恐逐步轉淡，內資（投信與集團年底作帳）影響力將放大。
+1. **半導體與先進封裝 CoWoS**
+   - **動態**：受費半暴漲與台積電 ADR 大漲帶動，半導體業（平均漲幅 2.55%）與 CoWoS 族群（如弘塑 3131、日月光投控 3711、台積電 2330）成為今日多頭火車頭。外資單日大舉買超台積電逾 6,389 張，資金回流權值股。
+2. **AI 伺服器組裝與機殼**
+   - **動態**：NVIDIA 強勢大漲激勵供應鏈，族群平均漲幅 2.68%。投信法人積極回補緯穎（6669，買超 4,896 張）、廣達（2382，買超 15,910 張）、鴻海（2317），顯示法人正逢低鎖定高階 AI 伺服器代工廠。
+3. **CCL 銅箔基板與高速 PCB 供應鏈**
+   - **動態**：近期高價 CCL 遭遇調節賣壓，族群呈現震盪。但在 11 月營收表現亮眼（如台光電、聯茂、健鼎 YoY 均呈倍數爆發）與高階材料（如金居馬國布局 HVLP4 銅箔、上緯 CCL 關鍵材料拚 2027 量作）題材支撐下，基本面無虞，正進行籌碼沉澱與均線保衛戰。
+4. **矽光子 / CPO 與 800G 網通**
+   - **動態**：題材熱度不減，族群平均漲幅達 6.31% 至 6.83%，成交額維持高檔。華星光（4979）、波若威（3163）、聯鈞（3450）、中磊（5388）與啟碁（6285）展現強勢漲停或大漲格局，受外資與短線資金高度青睞。
+5. **資訊服務與數位雲端（資安題材）**
+   - **動態**：在官方產業分類中表現突出（資服業平均漲 4.66%、數位雲端漲 3.77%），如中華資安（7765）、奧義賽博-KY（7823）等指標股強勢上攻，反映企業與政府對資安及雲端架構升級的需求擴增。
 
 ---
 
-## 二、今日產業焦點 Top 5
+## 三、X（Twitter）與外資／市場多空輿情精選
 
-### 1. AI 伺服器與新終端硬體：系統整合與 ASIC 雙軌並進
-- **產業催化**：全球 CSP 資本支出維持高檔，AI 硬體從單純 GPU 擴展至整櫃系統（Rack-level）、液冷散熱與客製化 ASIC。市場同時傳出 **OpenAI 規劃於未來兩年推出多款無螢幕 AI 裝置與智慧眼鏡**，有望帶動台積電、聯發科、鴻海等台廠切入新硬體週期。
-- **盤面基準**：12/18「AI 伺服器組裝/機殼」平均漲 +1.76%（廣達 +3.88%、緯創 +3.12%、鴻海 +3.01%）；「AI 散熱/水冷」漲 +1.45%（高力 +9.24%、雙鴻 +2.67%），在科技股修正日展現抗跌買氣。
-
-### 2. CCL 銅箔基板與 AI PCB 供應鏈：急殺修正後的「基本面 vs. 籌碼」考驗
-- **產業催化**：AI 伺服器邁向 M8/M9 與純碳氫 M10 世代，加上 1.6T 交換器升級，**台光電（2383）Q4 已全面調漲報價 10%–15%**、昆山新產能提前於 12 月投入，並斥資近 10 億元於桃園觀音購廠擴產，高階 CCL 長約（LTA）能見度已看至 2028–2030 年。
-- **盤面基準**：12/18 受前波漲多獲利了結與美光情緒波及，CCL 族群重挫 **-6.44%**（聯茂 -8.90%、台燿 -8.13%、台光電 -5.74%）、高階玻纖布/銅箔跌 **-5.90%**（富喬 -6.10%、金居 -5.27%）。然而 **2026 年 11 月營收普遍創高且年增翻倍**，今日看低接買盤與投信籌碼是否回流。
-
-### 3. 半導體與 CoWoS 先進封裝：台積電獨撐大局與產能排擠效應
-- **產業催化**：台積電 11 月營收達 5,619 億元（YoY +63.53%），德州布拉索斯郡 226 億美元 2nm 廠正式拍板；傳輝達等客戶要求評估 3D DRAM 封裝方案以因應推論需求。
-- **盤面基準**：12/18 CoWoS 族群整體受壓（均跌 -2.54%），但 **2330 台積電逆勢上漲 +1.67%（收 2,125 元）** 單日貢獻大盤約 278 點。外資現貨雖回補，但對台積電整體持股比例 12 月中旬一度降至 21 年新低（67.39%），觀察權值股能否帶動設備廠（弘塑、辛耘、萬潤、家登）止跌。
-
-### 4. 機器人與實體 AI（Physical AI）：資金輪動最強指標
-- **產業催化**：隨 CES 展期逼近與 AI 代理走向工廠自動化及人形機器人落地，「實體 AI」成為內資與短線游資首選避風港。
-- **盤面基準**：12/18「機器人 / 自動化」族群平均大漲 **+8.80%**，8 檔成分股 **100% 全數收紅、6 檔漲停**（穎漢 +9.98%、和椿 +9.98%、所羅門 +9.95% 等）；官方「電機機械」類股多達 12 檔漲停，今日須防短線隔日沖震盪，觀察強勢股能否量縮換手續強。
-
-### 5. 矽光子 CPO 與記憶體：冰火兩重天的分化格局
-- **矽光子 CPO**：美銀最新報告點名台積電在 CPO 具備 EIC 整合、大客戶（輝達/博通）及交換器 CPO 量產三大優勢；12/18 族群微跌 -1.10%，但華星光（+2.08%）、前鼎（+0.75%）收紅抗跌，長線資金持續卡位。
-- **記憶體 / 儲存**：美光（Micron）上週財測增速放緩導致股價重挫 -6.22%，加上華強北等市場傳出 NAND Flash 現貨價拉回雜音，12/18 記憶體族群均跌 **-3.60%**（僅威剛 +1.60% 守紅），短線仍處高檔籌碼消化期。
+- **看多主軸（Bulls' Arguments）**：
+  1. **AI 需求持續狂飆**：NVIDIA 在六天內市值大增 7,000 億美元，且黃仁勳重掌執行長激勵市場，加上 Dell 擁有高達 1,320 億美元的 AI 伺服器 Backlog，證明終端基礎設施需求未見疲態。
+  2. **台積電長期評價看俏**：外媒與外資分析師（如高盛喊出台積電 5,000 元目標價預期）持續看好 2027 年前的成長曲線，帶動外資大舉回補台股與台積電 ADR。
+- **風險與分歧點（Bears & Risks）**：
+  1. **地緣政治與出口管制審查**：美國參議院通過針對中國的 AI 晶片出口管制，且 NVIDIA 被揭露面臨更嚴格的美國監管審查（如防範晶片透過新加坡轉運中國、海外租賃模式等），可能對高階晶片出海口造成干擾。
+  2. **高價零組件的籌碼調節**：高價 CCL（如台光電、聯茂）近期面臨短線獲利了結與外資調節賣壓（如聯茂遭外資賣超 4,754 張），市場對高基期個股的評價維持與追價意願出現分歧。
 
 ---
 
-## 三、X（Twitter）市場輿情與多空觀點精選
+## 四、CCL 供應鏈與強勢族群今日盤前觀察重點
 
-> *註：因搜尋引擎對 X（x.com）即時貼文索引受限，以下綜合可檢索之 X/Twitter、Threads 與海外半導體分析師公開討論脈絡，彙整 `$NVDA`、`$TSM`、`$MU` 與台股 AI/CCL 供應鏈之多空交鋒重點。*
+結合量化篩選與三大法人籌碼，今日盤前鎖定以下標的與風控要點：
 
-### 🟢 多頭觀點（Bull Case）
-1. **「AI 基建第二幕（Act 2）」剛性需求未減**：多頭交易員指出，即便經歷秋季修正，台積電 11 月營收年增逾六成、CoWoS 產能滿載及 Vera Rubin 世代能耗效率提升，證明雲端算力軍備競賽仍在加速，估值壓縮反而創造長線買點。
-2. **CCL 與 PCB 的「漲價＋長約」護城河**：台灣投資社群熱議「基本面與股價背離」——台光電單月營收衝上 265 億元（YoY +226%）、且純碳氫 M10/M11 路線圖明確、報價調漲與桃園擴廠同步進行，但股價 60 日卻經歷約四成波段回檔，法人（如外資券商）多維持「優於大盤」看法。
-3. **CPO 與實體 AI 接棒新敘事**：X 上科技分析師高度關注交換器 CPO 進入量產階段，以及 OpenAI/大廠加速布局終端 AI 硬體與機器人，認為硬體供應鏈正從單一 GPU 擴散至光互連與精密機電。
+### 1. CCL 供應鏈精選觀察標的
+- **健鼎 (3044) [A+ 強力關注]**：
+  - **數據面**：總分 92.1 分居冠，11 月營收 139.04 億（YoY +117.91%），三率三升（毛利率 34.84%），年化本益比低於 20x（約 11x）。
+  - **籌碼面**：外資與投信近 5 日同買（法人合計買超 1,540 張），融資減少，技術面強於大盤（RS+）。
+- **聯茂 (6213) [A 優質首選]**：
+  - **數據面**：總分 75.6 分，11 月營收 YoY +113.24%，毛利率 34.33%，波段回檔逾 48%。
+  - **籌碼面**：投信近 5 日積極承接（+7,717 張），雖外資短線調節，但融資大減進行清洗，屬於波段超跌後的優質首選。
+- **台光電 (2383) [A 優質首選]**：
+  - **數據面**：總分 75.5 分，11 月營收創歷史高達 265.12 億（YoY +226.14%），毛利率高達 37.7%。
+  - **籌碼面**：投信持續逆勢承接，短線股價守在 3,700 元整數關卡附近築底，為高階 AI CCL 領頭羊。
 
-### 🔴 空頭與謹慎觀點（Bear Case）
-1. **美國出口管制與合規審查升溫**：近期討論焦點包含美方擬議進一步收緊對中國高階 AI 晶片出口法案，以及 NVIDIA 要求雲端服務商（Neoclouds）加強審查遠端存取客戶合規性，形成短期政策折價（Regulatory Overhang）。
-2. **千億級 Capex 的 ROI 質疑與產能敏感度測試**：X 上空方與宏觀派不斷質疑逾兆美元雲端資本支出的短期投資報酬率；部分敏感度模型警告，若雲端巨頭放緩投資，CoWoS 產能利用率恐自滿載滑落至 70%–75%，進而衝擊供應鏈獲利預估。
-3. **高利率與記憶體現貨雜音擴散**：美債 10 年期殖利率逼近 5% 與 Fed 鷹派升息週期壓縮高本益比科技股評價；同時美光財測不如最樂觀預期及 Flash 現貨價波動，讓市場對「漲價題材是否已達短期峰頂」保持高度警戒，造成高基期電子股劇烈洗盤。
-
----
-
-## 四、CCL 供應鏈與強勢族群今日觀察重點
-
-依據 `ccl_screener_latest.csv`（資料基準：2026-12-18 收盤、2026-11 月營收、2026Q3 財報）與 `strong_sectors_latest.csv`，整理關鍵標的數據與今日操作觀察重點：
-
-### 1. CCL 與 AI PCB 核心篩選評分一覽（前段班重點標的）
-
-| 排名 | 代號 / 名稱 | 層級 | 12/18 收盤 (漲跌%) | 11月營收 / YoY | Q3毛利率 / 年化PE | 近5日法人 / 融資(張) | 總分與評等 | 今日觀察重點 |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **1** | **3044 健鼎** | 下游AIPCB | 524 (-1.87%) | 139.04億 (+117.91%) | 34.84% / **11.0x** | 外資+347 / 投信+762 / 融資-519 | **94.7 (A+ 強力關注)** | 三率三升＋土洋同買＋低本益比，12/18 最抗跌，觀察能否率先翻紅轉強 |
-| **2** | **2383 台光電** | CCL核心 | 3,780 (-5.74%) | 265.12億 (+226.14%) | 37.70% / 23.4x | 外資-626 / 投信+215 / 融資-65 | **77.0 (A 優質首選)** | 營收暴衝＋Q4漲價＋擴廠，投信逆勢承接、60日回檔-40%，看 3,700 元支撐 |
-| **3** | **6672 騰輝電子-KY** | CCL核心 | 359 (-4.77%) | 12.89億 (+260.23%) | 43.23% / 15.0x | 外資+2,491 / 投信-11 / 融資-474 | **76.0 (A 優質首選)** | 營收年增居冠且毛利率逾 43%，外資 5 日積極買超＋融資減肥 |
-| **4** | **6213 聯茂** | CCL核心 | 471 (-8.90%) | 63.90億 (+113.24%) | 34.33% / 14.0x | 外資-7,032 / 投信+3,663 / 融資-3,665 | **75.4 (A 優質首選)** | 12/18 重挫洗盤最劇（融資大減 3,665 張），投信大買對決外資賣壓，留意止跌訊號 |
-| **5** | **6274 台燿** | CCL核心 | 576 (-8.13%) | 64.11億 (+111.94%) | 36.93% / **11.2x** | 外資+2,999 / 投信-1,174 / 融資-842 | **66.0 (B+ 逢回觀察)** | 60日回檔達 -68.61%、PE 處一年 2.5% 極低分位，外資近5日轉買，觀察築底量能 |
-| **7** | **1815 富喬** | 上游材料 | 100 (-6.10%) | 10.83億 (+88.97%) | 49.10% / 19.5x | 外資-12,005 / 投信-2,544 / 融資-4,537 | **61.9 (B+ 逢回觀察)** | Low-DK 玻纖布毛利率高達 49.1%，但短線法人賣超沉重，宜待籌碼沉澱 |
-| **11** | **8358 金居** | 上游材料 | 260.5 (-5.27%) | 11.09億 (+54.95%) | 26.72% / 27.0x | 外資+871 / 投信-804 / 融資-775 | **54.6 (B 中性整理)** | HVLP 高階銅箔長線看雲林三廠爬坡，短線估值偏高先看震盪整理 |
-
-### 2. 強弱族群今日開盤戰術清單
-- **觀察一（開盤強彈結構）**：台指期夜盤大漲 842 點，今日早盤預料由 **台積電（2330）**、**AI 伺服器組裝（廣達、緯創、鴻海）** 及 **IC 設計/IP（力旺、世芯-KY）** 領軍衝關月線（~38,970 點）；須緊盯開盤後 30 分鐘成交量與現貨是否出現「開高走低」再現。
-- **觀察二（CCL / AI PCB 籌碼換手）**：上週五 CCL 與上游材料雖暴跌，但 **健鼎（3044）、台光電（2383）、騰輝電子-KY（6672）、聯茂（6213）** 均出現「融資減肥、投信或外資特定買盤承接」現象。今日若美股期貨穩住且不再破低，可視為技術性急殺後的法說/營收基本面檢驗點，優先追蹤法人同買且位階較穩的 **健鼎** 與投信護盤的 **台光電**。
-- **觀察三（機器人與重電續航力）**：**機器人（穎漢、和椿、所羅門）** 與 **重電（華城）** 為 12/18 盤面漲幅與勝率（100% 上漲）雙冠族群；今日若大盤資金回流大型電子權值股，須留意機器人族群是否出現短線獲利回吐分化，汰弱留強、避免盲目追高漲停隔日沖標的。
+### 2. 強勢族群跟蹤與操作風控提醒
+- **強勢族群鎖定**：矽光子/CPO（華星光、波若威）、低軌衛星與 800G 網通（啟碁、中磊）以及 AI 伺服器權值代工（緯穎、廣達、鴻海）。
+- **盤前風控建議**：
+  1. 雖美股費半大漲、台積電 ADR 強彈，今日台股有望大舉開高並挑戰月線與整數關卡，但美債 10 年期殖利率逼近 5%，高估值與高本益比族群盤中容易隨獲利了結賣壓而震盪。
+  2. 追價切勿過度盲目，建議優先布局「三率三升、法人連買、年化本益比合理（<20x）」之族群（如 CCL 中的健鼎、投信鎖定的 AI 權值股），並嚴守停損紀律。
 
 ---
-*免責聲明：本晨報依據公開市場數據與歷史資料彙整，僅供研究與盤前資訊參考，不構成任何投資買賣建議。投資人應審慎評估風險並自負盈虧。*
+*免責聲明：本報告內容僅供專業研究與參考，不代表任何形式之投資買賣建議，投資人應獨立評估風險並自負盈虧。*
+
+---
+### 新聞與參考來源
+- [矽光子CPO 是什麼？量子金鑰QKD 點火？2026 矽光子概念股與光通訊產業鏈一次看｜豐雲學堂2026 年 12 月 - 永豐金證券](https://news.google.com/rss/articles/CBMi4wNBVV95cUxQTGNvSk9RYU5kalBLSVhzLXdMeXZFSXBuZF9yaUtLcFd4bWRQVDNOU2d6UlpUcHltelZVb2xSRVVDeVdqLWlCQm02QXZ6b3dfaWhBRnBReUxwYVdabjVYbXpjZkhiVjdZVXVfaUlFSXhhS2NwVVoyM0tKOUZBaW9aeTlHSm9icDhSc2xRRUFlcmxtaldSbTNrMmEwQ01wRXJkY3VfODBaMW9QS253b2poNnVWY3BNUG1RR3lSZXJmRGRBWFZ6d01aWTdOZDdmbExldldwRVAzZWlfM2JJSDkyYk1ndkg5bWhEUndheGVYMFpJWUg4eVFIdzhxaGR6LWZ6dVM3MWZ4Tjdzd245emViaU9nYnplLVdEZGh6Q0haU0ZlREo3d2hlWURCV3ZPWVI2N1BMWWVCaFViM3FpNmd4Vk9jVWdUNWJwUHk3Znk3S3lUSGtmbGU3VWYxQW84TlNNMnhjSUotVDFfa3g4UTM4NUFRT3c1dHFLcGpGU04xdm5xa2tqYmJWaVlyMkNhMHVwV09yM29rVEJaMS11VzZleHh6X2cxVU03Tk5Ia2VKMkZKNXJYSVpDZzBRU2l6Z3F4Z2F0Z1hRYmszWFl5X2d3Qk5CaTBldGxMQko0NEhiZmVBUWM?oc=5)
+- [〈台幣〉外資回來了！狂掃台股472億點火台積電 台幣急升收33.032元 - 鉅亨網](https://news.google.com/rss/articles/CBMiT0FVX3lxTE9sSWVFem9ZVU9BczNzeXY1Ny1oTjVXWUJRUXRGQjlubm5kQ01DVXlPcEJGaW9tM2MyV1RzN3doNmhDV3ZsOUhMRmowYjJFN3c?oc=5)
+- [現在買進台積電是絕佳時機！外媒預測2027年底股價上看「這數字」 - 自由財經](https://news.google.com/rss/articles/CBMiX0FVX3lxTE1NVDJySHdNM1JMTzBrRk8wQ2g2QkM2X2JDUmw2RDI2Y2VCMjRsWWd6bmFva2JzOHcySzRyT1VKbTZOcFpOTFFIQmtYVVNzMWU2eEN6czlkY1BzbzRTMTV30gFkQVVfeXFMTUMtcVNYSl9oZXZCekNDUDdSVHRmYTRYT085bUl0TFFUbmw1akNLX1NENDNSajhLa2ZPSGV1Z1hvOVlHR2dyaWpRbnZON2JzOTc3WnRhb1h3ejEzWm5DOGRkTGNuQg?oc=5)
+- [外資回頭力挺台股！00400A、00981A躍居買超冠亞 這「正2ETF」強漲逾7%、也進補貨名單 - Yahoo股市](https://news.google.com/rss/articles/CBMitgJBVV95cUxNcWlFZW5MOGE0OElGVkZUN05uT01GOGlQQkhPRHBKc2g2amg2aWk1cG1Wam85MW4yTElpQmJWSDV4MjYyM3hGN284cjhpaU9jcVJHWWIwb1dORG1BeTMwanZPNmhIZm1RRnowVGx3Vk9ZRG92MXR2Nld0SzBnZEZISE8wOUN3V2FQYzhvb2RHd1g4Nl9ZMXVoRndSUXdwQXFVX2p6bWVuNGpYQ0trZEFvb2RSRWpIQWxsZUZQY3NMbmdZNkhQdkRpTGNoQjZJMWFPZDB0dU5IdnBMNjVzLWdjOUkwYWtKUUlZQ19McUxWZ3BTUmgxU2VvcGtub1puX2VzZmZwQ0c3bG41cHJTMXZqRUZZNldEb1VjVE9TVnZoNDBVcC1VMWdfbnVnenNKU04xSDJqTUd3?oc=5)
+- [台股反攻投資熱度不減 0050、00878等20檔台股ETF投資人數再飆新高 - udn](https://news.google.com/rss/articles/CBMiU0FVX3lxTE5qQ2ZzS3hnb1pKal9xcVZWN1dGRklEVXhabjkxMDlxcUtUcHpBai0zNmpYNE4zZXc4a0xFX1hXWVVfakJTRUtucjBTZFF1N1NXS1Vr0gFYQVVfeXFMTWJDMjZlWEFpWWVCVnVtWENGZEZqdlp1eUk5bTFIUFZPNmtIRFZ1c1ZxdGRjanNiZzZYRzlmREwybkRDZGRZQjBXYjRRVS11MUtRWHVPMkt4Ug?oc=5)
+- [《台股盤後》量縮收漲1083點，收復39K、重返月線 - 頭條新聞 - 新聞 - MoneyDJ](https://news.google.com/rss/articles/CBMikgFBVV95cUxQMDZRWlZrWllyaUd0ZHdPRTJXR29zdWhiWGJJZm5XdkQ2OS1FbzNLSkt3dXhuTVF5M1F4b0pRRXpRN01MVHc4Q3FGSDZRYk8yRGpSSnpKanNZRVB2X2k0aTliNGFMUmFBS2RtZEdIa0tnR3p6QXMwLVdwbC1jQU9yYmtPUjM4dUM3YmVTaWJfeWRTdw?oc=5)
+- [【1221台股盤後】大盤暴漲千點強攻站回月線！外資回補逾四百億，外本比策略鎖定【6285 啟碁】、【4915 致伸】、【2618 長榮航】｜豐雲學堂2026 年 12 月 - 永豐金證券](https://news.google.com/rss/articles/CBMi8wRBVV95cUxNc1RZVUR4b2tJbDZmV05RZHFnOEpoQksyY2NtemxQczNYei1SSXZUQUxPODRfNVRWTHFiSnU0YVRsbkt4WU5icTBTOWJvMFpNRUFGbTdFZDFYT240aGU3RzR6Q3hJamRKXzVYLV81cUN2ZXhkQlpFVzkyem82WUs4ck1DV1N5M2xMRE95bkY4TkhqR3Y1Ym1xMDdiZGU5QTRINS01eHpnUGJoclFFZEtSbEt3Vm1LYUFZRjVhVzZWeTZYSi1lQVJFYUl2RTM5RWNMb3BmakMwWGYtV1BUYzl6Y0RIN09pOFFMSDRsNi1HMmdWODRKdFFxREMtZHRWVGk5MFNZM0FrY0xCM1JMU0dwMXpIeVlqa080OHZ4encycjNxaHFHZUVEUHJhMmJDRWZzc1pCa1RCZ3EzYjBTMlY1X2tibktaQmNCdC1DR1RnTXUzazlCZ3JWamJFZDVDR2VaeFZ6MzVnUUczcnhkMkJabEJ0RDJJYlR5a2lXdHhXSlA0c1VzUmM4ZlY0VDgyR29CYnJndkRDZjFzWHN3ZFhSamMweWxnSU8wYnlSTk1TUkVmR3dERnJUOTVXTi0wNjFzTE5HNEk5dnpGU2V0d0lZY1dvMkd1SThDU2cxcXk5cnNuUHJVZXhjRVFjOEdXcTdyaU9UNllYaWtrSDdselhia05YdXJVcEhOekszaUVEOE03RjVta21Oc05wZTRVUE9QT2NVN21wc1lxRnVDMTgzdXNuTWdlYlRrMmJyb1RxQTJMbW9VaDQxS3VTYkgwcmVxOTlYQVJWNXdDbWVpRlhWTFMwcEw1c2IyeGRZaUNPMTJCekE?oc=5)
+- [高盛喊台積電5000元！「不敗教主」陳重銘認了有機會 這條件恐成關鍵 - Yahoo股市](https://news.google.com/rss/articles/CBMinANBVV95cUxPVUNTM3Y3X2F0cEVYLVNsNUtvMHlseXNqM0dJLS0yQ2VaRk9MbUQtal9PdXB0VmNLRUV0WWU3VFkwemdDblJvRmtfbk9zRzkyY2s5akc1UVdYbFpGd3ZvUk1DWEVGWUM2UkxJRjQwN3dLU29vQ2RTQmp6TDZlaEJhZkxpdDA1bm1lWWszUnpBQ0Jva2ZEY0M0UXZZQTVyRnFiRzNmRjNvby0tSXZFdXhaWjdLbmRtTXNkOGpYY0Z6LWU2UGdhSmlYMjMzMlNubW1iZktVRmhqeWg5UzBWV1VtU19xa3NRWjBodlhMUXM5bDFCcFQwQ2p1YVhPeWtwU3NMTDRkVFJaSFpvZFM5QTZZaGpzWVJwa21WLUF1Sm9vV1BFM1A4RkxmUW1XTVNFaWdMVUNCd0hObWNpMktOZEVtSnVLMzBwVzZRa0c0dnJVY1VsWlIzZ1pGd2pkMld3UjJqZDJPSEo3UVA4eE9UaFdNRVA4MWEyZ0ZHSFExRjdVejFNZFFZai1MRFRUZTJ5VVRWdzB5WEl4VlR4Njdo?oc=5)
+- [別亂接刀！PCB開高走低陷均線保衛戰「台光電守3700元、聯茂測450元」專家點名另3檔支撐最強- 上市櫃 - 旺得富理財網](https://news.google.com/rss/articles/CBMiakFVX3lxTE9QRnhvV05rbkdTVVJ4RmQtendGMXdaT1RUdE9Ja2NiRnhGbnpKTWhWOEhtZ1piTzJkbzRiUGdMVENXejVBekF0Sk11S0h3ZjJDb281NDV3MUtIZTFrVmZYUUJHcmxSSWNfWWc?oc=5)
+- [焦點股》南亞:CCL產能擴增 法人喊目標價250元 - 自由財經](https://news.google.com/rss/articles/CBMiX0FVX3lxTE5sWTZHTWtYQVpCeGNlSEhIY0d2RldJQ3czVXR5UkUzTHdvdDBUT2t2Sk1lbEVVcDhBUWFLSkZXS2h0VWd6dEVQN0podnowV0JHekdoeDJfOHBmOTZqVU5F0gFkQVVfeXFMT213dG1tVTh5VF9RV2lFYmdaOE14Nm1mU2pSZjRYcnlJVy1LckFZNktkcElHZDRVaFRsLTRsVm5Rbl9pazNKaHVRSU1TTUQtYk5xTUVUTHJPUzRILWpTZHhBZlZESA?oc=5)
+- [金居佈局高階產品 砸130億馬國生產HVLP4銅箔 - 台視全球資訊網](https://news.google.com/rss/articles/CBMikgFBVV95cUxQdGNDUGk5YkFCX0ZXc1plQlcyam9xN0FmMldKdXdhVmF6dHhrYTlSMDVodVVZU3VROWdfR3p1a3d2ZnlVd0Rmc05tVXFHOHo2OWU1Skl3SkdVYzh3eFAzLVVseWc0aEFzLVJVUTRDX3ZmNkJXdEpFeWF6YklXdkEzd1hoUmJrZjYxVmh0bkxvLWhCUQ?oc=5)
+- [上緯：CCL上游關鍵材料明年量產　續布局新領域 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5uY0JUTWZBZUNUWU9WVGxVNUFFOFFUU3M3STJpdE5YeGVjWXJMMW5nWE9oTFMyVTRpVXBfWXMyM2QwdHRYZDYxWExqc0llWnpLUGI3cjNxcEQzQdIBX0FVX3lxTE9fYmZFd3pGRTNrR0M4aGlCZllvLWJnZEp3TWJPeVRfWlUyYmM2bmtRR1NHTk1LT1pzS0RsRXBJQnR5VmVORGE5ek1TT0U3V3pvX0toWkhVM09zNlhaQTlB?oc=5)
