@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: stockpro-repo-write
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
@@ -52,8 +52,11 @@ jobs:
           if ! git diff --cached --quiet; then
             TODAY=$(TZ=Asia/Taipei date +%Y-%m-%d)
             git commit -m "chore(report): 每日台股晨報 ${TODAY}"
-            git pull --rebase --autostash origin main || true
-            git push origin HEAD:main
+            for i in 1 2 3 4; do
+              git pull --rebase --autostash origin main || true
+              git push origin HEAD:main && break
+              sleep 5
+            done
           else
             echo "No report changes to commit."
           fi
