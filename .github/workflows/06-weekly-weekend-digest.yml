@@ -1,0 +1,59 @@
+name: "06 - 週末股市財經重點摘要寄信 (週日 20:00 TW)"
+
+on:
+  schedule:
+    # 台灣時間 每週日 20:00 = UTC 週日 12:00
+    - cron: "0 12 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stockpro-repo-write
+  cancel-in-progress: false
+
+jobs:
+  weekend-digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate weekend digest & send Gmail
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GMAIL_TO: ${{ secrets.GMAIL_TO }}
+        run: python3 scripts/cloud_ai_brief.py --mode weekend
+
+      - name: Optional Google Drive sync
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          TODAY=$(TZ=Asia/Taipei date +%Y-%m-%d)
+          python3 scripts/sync_gdrive.py --folder reports "reports/weekend_digest_${TODAY}.md"
+
+      - name: Commit & push reports
+        run: |
+          git config user.name "stockpro-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/weekend_digest_*.md reports/weekend_digest_latest.html
+          if ! git diff --cached --quiet; then
+            TODAY=$(TZ=Asia/Taipei date +%Y-%m-%d)
+            git commit -m "chore(report): 週末股市財經摘要 ${TODAY}"
+            git pull --rebase --autostash origin main || true
+            git push origin HEAD:main
+          else
+            echo "No report changes to commit."
+          fi

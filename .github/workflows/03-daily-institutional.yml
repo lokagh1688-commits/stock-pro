@@ -1,0 +1,65 @@
+name: "03 - 每日外資與投信買賣超及連三日排行 (17:00 TW)"
+
+on:
+  schedule:
+    # 台灣時間 週一至週五 17:00 = UTC 09:00
+    - cron: "0 9 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stockpro-repo-write
+  cancel-in-progress: false
+
+jobs:
+  update-institutional:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set Asia/Taipei timezone
+        shell: cmd
+        run: tzutil /s "Taipei Standard Time"
+
+      - name: Run institutional investors update (with retry)
+        shell: powershell
+        run: |
+          $maxAttempts = 3
+          for ($i = 1; $i -le $maxAttempts; $i++) {
+            Write-Host "=== Attempt $i / $maxAttempts ==="
+            powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\update_institutional.ps1"
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            if ($i -lt $maxAttempts) {
+              Write-Warning "Attempt $i failed (exit=$LASTEXITCODE). Retrying in 30s..."
+              Start-Sleep -Seconds 30
+            }
+          }
+          exit 1
+
+      - name: Optional Google Drive sync
+        shell: powershell
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          python scripts/sync_gdrive.py --folder data data/institutional_data.json data/institutional_data.js data/institutional_top10_latest.csv
+
+      - name: Commit & push updated institutional data
+        shell: bash
+        run: |
+          git config user.name "stockpro-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/institutional_data.json data/institutional_data.js data/institutional_top10_latest.csv data/inst_history/
+          if ! git diff --cached --quiet; then
+            TODAY=$(TZ=Asia/Taipei date +%Y-%m-%d)
+            git commit -m "chore(data): 更新外資與投信買賣超排行 ${TODAY}"
+            git pull --rebase --autostash origin main || true
+            git push origin HEAD:main
+          else
+            echo "No data changes to commit."
+          fi

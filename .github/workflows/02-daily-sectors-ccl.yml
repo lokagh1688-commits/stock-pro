@@ -1,0 +1,67 @@
+name: "02 - 每日盤後強勢族群與 CCL 儀表板更新 (16:30 TW)"
+
+on:
+  schedule:
+    # 台灣時間 週一至週五 16:30 = UTC 08:30
+    - cron: "30 8 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stockpro-repo-write
+  cancel-in-progress: false
+
+jobs:
+  update-sectors-ccl:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set Asia/Taipei timezone
+        shell: cmd
+        run: tzutil /s "Taipei Standard Time"
+
+      - name: Run strong sectors & CCL pipeline (with retry)
+        shell: powershell
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+        run: |
+          $maxAttempts = 3
+          for ($i = 1; $i -le $maxAttempts; $i++) {
+            Write-Host "=== Attempt $i / $maxAttempts ==="
+            powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\run_pipeline.ps1"
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            if ($i -lt $maxAttempts) {
+              Write-Warning "Attempt $i failed (exit=$LASTEXITCODE). Retrying in 30s..."
+              Start-Sleep -Seconds 30
+            }
+          }
+          exit 1
+
+      - name: Optional Google Drive sync
+        shell: powershell
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          python scripts/sync_gdrive.py --folder data data/ccl_dashboard_data.json data/ccl_dashboard_data.js data/ccl_screener_latest.csv data/strong_sectors_latest.csv
+
+      - name: Commit & push updated dashboard data
+        shell: bash
+        run: |
+          git config user.name "stockpro-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ccl_dashboard_data.json data/ccl_dashboard_data.js data/ccl_screener_latest.csv data/strong_sectors_latest.csv
+          if ! git diff --cached --quiet; then
+            TODAY=$(TZ=Asia/Taipei date +%Y-%m-%d)
+            git commit -m "chore(data): 更新強勢族群與 CCL 儀表板 ${TODAY}"
+            git pull --rebase --autostash origin main || true
+            git push origin HEAD:main
+          else
+            echo "No data changes to commit."
+          fi

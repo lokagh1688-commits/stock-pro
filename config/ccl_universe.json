@@ -1,0 +1,107 @@
+{
+  "project_name": "台股 CCL 產業全供應鏈研究與選股系統",
+  "benchmark": {
+    "id": "TAIEX",
+    "name": "台灣加權指數"
+  },
+  "lookback_days": 280,
+  "throttle_ms": 220,
+  "stocks": [
+    {
+      "id": "2383",
+      "name": "台光電",
+      "market": "TWSE",
+      "tier": "CCL核心",
+      "role": "全球AI高階CCL絕對龍頭（M7/M8/M9、GPU與CSP ASIC雙通吃）",
+      "key_drivers": ["NVIDIA Vera Rubin / GB300", "CSP ASIC (AWS/Google/Meta)", "800G/1.6T 交換器", "昆山/馬來西亞擴產"]
+    },
+    {
+      "id": "6274",
+      "name": "台燿",
+      "market": "TPEx",
+      "tier": "CCL核心",
+      "role": "高階交換器（800G/1.6T）與ASIC伺服器CCL主力戰將",
+      "key_drivers": ["800G/1.6T 高速交換器", "美系ASIC專案與M9升級", "泰國新廠產能開出", "低軌衛星世代交接"]
+    },
+    {
+      "id": "6213",
+      "name": "聯茂",
+      "market": "TWSE",
+      "tier": "CCL核心",
+      "role": "漲價受惠與M7/M8升級黑馬（毛利率跳升彈性最大）",
+      "key_drivers": ["中低階與高階板材全面漲價", "M7/M8伺服器材料升級", "泰國新廠量產", "AI伺服器滲透率提升"]
+    },
+    {
+      "id": "6672",
+      "name": "騰輝電子-KY",
+      "market": "TWSE",
+      "tier": "CCL核心",
+      "role": "利基型高毛利CCL（軍工航太、散熱與AI特殊高速材料）",
+      "key_drivers": ["高毛利特殊材料組合", "軍工航太與車用散熱", "AI高速特殊板材放量"]
+    },
+    {
+      "id": "1815",
+      "name": "富喬",
+      "market": "TPEx",
+      "tier": "上游材料",
+      "role": "高階Low-Dk電子級玻纖布核心台廠（驗證上游缺料風向）",
+      "key_drivers": ["Low-Dk / Low-Dk2 玻纖布缺貨漲價", "日東紡外溢轉單效應", "AI伺服器與低軌衛星需求"]
+    },
+    {
+      "id": "1802",
+      "name": "台玻",
+      "market": "TWSE",
+      "tier": "上游材料",
+      "role": "大型電子級玻纖布與Low-Dk二代布供應商",
+      "key_drivers": ["電子級玻纖布漲價潮", "Low-Dk/Low-CTE高階布認證", "產能規模優勢"]
+    },
+    {
+      "id": "8358",
+      "name": "金居",
+      "market": "TPEx",
+      "tier": "上游材料",
+      "role": "高階HVLP3/HVLP4超低輪廓銅箔關鍵供應商",
+      "key_drivers": ["AI伺服器標配HVLP3/HVLP4銅箔", "高階加工費調漲", "PCIe Gen5/Gen6與高速交換器升級"]
+    },
+    {
+      "id": "5340",
+      "name": "建榮",
+      "market": "TPEx",
+      "tier": "上游材料",
+      "role": "日東紡（Nittobo）集團高階玻纖布台系據點",
+      "key_drivers": ["母公司日東紡高階玻纖布技術支援", "AI伺服器與載板用高階玻纖布", "缺料漲價受惠"]
+    },
+    {
+      "id": "2368",
+      "name": "金像電",
+      "market": "TWSE",
+      "tier": "下游AIPCB",
+      "role": "AI伺服器與800G高速交換器PCB龍頭（下游需求出海口）",
+      "key_drivers": ["北美CSP ASIC伺服器主板", "800G交換器高層板", "泰國廠擴充"]
+    },
+    {
+      "id": "3044",
+      "name": "健鼎",
+      "market": "TWSE",
+      "tier": "下游AIPCB",
+      "role": "伺服器、記憶體模組與車用PCB獲利穩健資優生",
+      "key_drivers": ["AI與一般伺服器板", "DDR5記憶體模組板", "高現金殖利率與穩健ROE"]
+    },
+    {
+      "id": "8155",
+      "name": "博智",
+      "market": "TPEx",
+      "tier": "下游AIPCB",
+      "role": "高層數AI伺服器與工業電腦利基型PCB廠",
+      "key_drivers": ["高層數AI伺服器板", "小量多樣高毛利訂單", "產能擴充效益"]
+    },
+    {
+      "id": "5439",
+      "name": "高技",
+      "market": "TPEx",
+      "tier": "下游AIPCB",
+      "role": "高速網通交換器、AI電源與厚銅多層PCB廠",
+      "key_drivers": ["400G/800G網通交換器板", "AI伺服器厚銅與電源板", "高成長訂單動能"]
+    }
+  ]
+}

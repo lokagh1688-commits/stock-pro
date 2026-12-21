@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台股 CCL 供應鏈專業選股與四維診斷儀表板</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --bg-card: #121a2b;
+      --bg-card-hover: #182238;
+      --bg-panel: #0f1624;
+      --border: #23304a;
+      --text: #e6edf7;
+      --muted: #8fa1be;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --up: #ef4444;       /* 台股慣例：紅漲 */
+      --up-soft: rgba(239, 68, 68, 0.15);
+      --down: #22c55e;     /* 台股慣例：綠跌 */
+      --down-soft: rgba(34, 197, 94, 0.15);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container { max-width: 1480px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #121c30 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-live {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.35);
+      font-weight: 600;
+    }
+    .header-sub { color: var(--muted); font-size: 0.86rem; margin-top: 4px; }
+    .macro-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .macro-pill {
+      background: rgba(11, 16, 27, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      min-width: 135px;
+    }
+    .macro-pill .label { font-size: 0.72rem; color: var(--muted); }
+    .macro-pill .val { font-size: 1.08rem; font-weight: 700; margin-top: 2px; }
+
+    /* Tier KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: border-color 0.2s;
+    }
+    .kpi-card:hover { border-color: var(--accent); }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .kpi-title { font-size: 0.92rem; font-weight: 700; }
+    .kpi-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .kpi-m .l { font-size: 0.72rem; color: var(--muted); }
+    .kpi-m .v { font-size: 0.96rem; font-weight: 700; }
+    .kpi-leader { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.8rem; color: var(--muted); }
+    .kpi-leader strong { color: var(--gold); }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      background: var(--bg-panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .btn:hover { color: var(--text); border-color: var(--accent); }
+    .btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .input, .select {
+      background: var(--bg-panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--accent); }
+
+    /* Table */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card-title { font-size: 1.05rem; font-weight: 700; }
+    .card-note { font-size: 0.78rem; color: var(--muted); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    thead th {
+      text-align: right;
+      padding: 10px 8px;
+      color: var(--muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      font-size: 0.78rem;
+    }
+    thead th:nth-child(1), thead th:nth-child(2), thead th:last-child { text-align: left; }
+    tbody tr {
+      border-bottom: 1px solid rgba(35, 48, 74, 0.55);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    tbody tr:hover { background: var(--bg-card-hover); }
+    tbody tr.selected {
+      background: rgba(56, 189, 248, 0.12);
+      outline: 1px solid rgba(56, 189, 248, 0.5);
+    }
+    tbody td {
+      padding: 11px 8px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    tbody td:nth-child(1), tbody td:nth-child(2), tbody td:last-child { text-align: left; }
+    .stock-cell { display: flex; flex-direction: column; }
+    .stock-main { font-weight: 700; font-size: 0.92rem; }
+    .stock-sub { font-size: 0.72rem; color: var(--muted); }
+
+    .tier-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 5px;
+      font-weight: 600;
+    }
+    .tier-ccl { background: var(--accent-soft); color: var(--accent); }
+    .tier-up  { background: var(--gold-soft); color: var(--gold); }
+    .tier-pcb { background: var(--purple-soft); color: var(--purple); }
+
+    .up { color: var(--up); font-weight: 600; }
+    .down { color: var(--down); font-weight: 600; }
+    .neutral { color: var(--muted); }
+
+    .score-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .score-hi  { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+    .score-mid { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+    .score-low { background: rgba(143, 161, 190, 0.15); color: #cbd5e1; border: 1px solid rgba(143,161,190,0.35); }
+
+    .mini-bars {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .mini-bar {
+      width: 24px;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .mini-bar > span { display: block; height: 100%; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      margin: 2px 3px 2px 0;
+      color: #cbd5e1;
+    }
+    .tag.hot { background: var(--up-soft); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+    .tag.buy { background: var(--accent-soft); border-color: rgba(56,189,248,0.4); color: #7dd3fc; }
+    .tag.val { background: var(--gold-soft); border-color: rgba(245,158,11,0.4); color: #fcd34d; }
+
+    /* Deep-dive panel */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.9fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1024px) {
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .chart-grid { grid-template-columns: 1fr; }
+    }
+    .chart-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      height: 290px;
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-box h4 { font-size: 0.86rem; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+    .chart-canvas-wrap { flex: 1; position: relative; min-height: 0; }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .metric-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .metric-item .ml { font-size: 0.74rem; color: var(--muted); }
+    .metric-item .mv { font-size: 1.02rem; font-weight: 700; margin-top: 2px; }
+
+    .progress-row { margin: 8px 0; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; }
+    .progress-track { height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; }
+
+    .driver-list { list-style: none; margin-top: 8px; }
+    .driver-list li {
+      font-size: 0.83rem;
+      padding: 5px 0 5px 14px;
+      position: relative;
+      color: #cbd5e1;
+    }
+    .driver-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .scatter-wrap { height: 340px; position: relative; }
+    .sector-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.85fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    @media (max-width: 1024px) {
+      .sector-grid { grid-template-columns: 1fr; }
+    }
+    .breadth-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .breadth-pill {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    .theme-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .theme-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .theme-card.top-hot { border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.06); }
+    .theme-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .theme-name { font-weight: 700; font-size: 0.88rem; }
+    .theme-meta { font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
+    .theme-leaders { font-size: 0.76rem; color: #cbd5e1; line-height: 1.55; }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 14px 0 6px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h1>
+        台股 CCL 供應鏈專業選股與四維診斷儀表板
+        <span class="badge-live" id="dataDateBadge">載入中...</span>
+      </h1>
+      <div class="header-sub" id="metaSub">基本面(35) ＋ 估值安全邊際(20) ＋ 籌碼力道(25) ＋ 技術動能(20) ｜ 紅漲綠跌（台股慣例）</div>
+    </div>
+    <div class="macro-box" id="macroBox"></div>
+  </div>
+
+  <!-- Daily Strong Sectors Radar (Updated 16:30) -->
+  <div class="card" id="strongSectorsCard">
+    <div class="card-header">
+      <div>
+        <div class="card-title">🔥 每日盤後強勢族群雷達 <span class="badge-live" id="sectorDateBadge">每日 16:30 自動更新</span></div>
+        <div class="card-note">整合上市（TWSE）＋上櫃（TPEx）全市場當日收盤行情，即時追蹤資金流向與最強題材／產業</div>
+      </div>
+      <div class="btn-group" id="sectorTabs">
+        <button class="btn active" data-tab="themes">🔥 14 大熱門題材族群</button>
+        <button class="btn" data-tab="industries">🏭 官方產業強弱 Top 12</button>
+        <button class="btn" data-tab="movers">🚀 全市場資金領漲股 Top 15</button>
+      </div>
+    </div>
+    <div class="breadth-bar" id="breadthBar"></div>
+    <div id="sectorTabThemes" class="sector-grid">
+      <div class="chart-box" style="height:360px;">
+        <h4>14 大熱門題材當日平均漲跌幅 (%)</h4>
+        <div class="chart-canvas-wrap"><canvas id="sectorBarChart"></canvas></div>
+      </div>
+      <div class="theme-cards" id="themeCardsGrid"></div>
+    </div>
+    <div id="sectorTabIndustries" class="table-wrap" style="display:none;"></div>
+    <div id="sectorTabMovers" class="table-wrap" style="display:none;"></div>
+  </div>
+
+  <!-- Tier Summary Cards -->
+  <div class="kpi-grid" id="tierCards"></div>
+
+  <!-- Screener Controls -->
+  <div class="controls">
+    <div class="btn-group" id="tierFilters">
+      <button class="btn active" data-tier="ALL">全部標的</button>
+      <button class="btn" data-tier="CCL核心">CCL核心</button>
+      <button class="btn" data-tier="上游材料">上游材料</button>
+      <button class="btn" data-tier="下游AIPCB">下游AIPCB</button>
+    </div>
+    <div class="btn-group" id="presetFilters">
+      <button class="btn active" data-preset="ALL">綜合排行</button>
+      <button class="btn" data-preset="TRIPLE_UP">三率三升</button>
+      <button class="btn" data-preset="INST_BUY">法人近5日買超</button>
+      <button class="btn" data-preset="VALUE">年化PE &lt; 22x</button>
+      <button class="btn" data-preset="PULLBACK">超跌回檔(&gt;15%)</button>
+    </div>
+    <div class="btn-group">
+      <input class="input" id="searchInput" type="text" placeholder="搜尋代號或名稱..." />
+      <select class="select" id="sortSelect">
+        <option value="total">排序：四維總分</option>
+        <option value="fundamental">排序：基本面評分</option>
+        <option value="valuation">排序：估值安全邊際</option>
+        <option value="chips">排序：籌碼評分</option>
+        <option value="technical">排序：技術評分</option>
+        <option value="rev_yoy">排序：月營收 YoY%</option>
+        <option value="gm">排序：單季毛利率%</option>
+        <option value="inst_5d">排序：三大法人5日(張)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Screening Matrix Table -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">📋 CCL 全供應鏈量化篩選總表 <span class="card-note" id="tableCountNote"></span></div>
+      <div class="card-note">點擊任一列即可於下方展開「個股四維深度診斷」</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>標的 / 層級</th>
+            <th>收盤 (漲跌%)</th>
+            <th>最新月營收 (YoY / MoM)</th>
+            <th>單季毛利率 (季變)</th>
+            <th>單季 / 累計EPS</th>
+            <th>年化PE (TTM)</th>
+            <th>外資 / 投信 5D(張)</th>
+            <th>20D RS</th>
+            <th>四維分佈</th>
+            <th>總分 / 評等</th>
+            <th>關鍵訊號</th>
+          </tr>
+        </thead>
+        <tbody id="stockTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Deep-Dive Inspector -->
+  <div class="card" id="detailSection">
+    <div class="card-header">
+      <div>
+        <div class="card-title" id="detailTitle">請從上方表格點選標的</div>
+        <div class="card-note" id="detailRole"></div>
+      </div>
+      <div id="detailTags"></div>
+    </div>
+
+    <div class="detail-grid">
+      <!-- Left: Score breakdown + key metrics + quarterly table -->
+      <div>
+        <div class="chart-box" style="height:245px; margin-bottom:14px;">
+          <h4>四維量化雷達圖 (正規化 0–100%)</h4>
+          <div class="chart-canvas-wrap"><canvas id="radarChart"></canvas></div>
+        </div>
+
+        <div id="scoreBars" style="margin-bottom:14px;"></div>
+
+        <div class="metric-grid" id="detailMetrics"></div>
+
+        <div style="background:var(--bg-panel); border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:12px;">
+          <div style="font-size:0.82rem; font-weight:700; color:var(--accent); margin-bottom:4px;">核心產業催化與護城河</div>
+          <ul class="driver-list" id="detailDrivers"></ul>
+        </div>
+      </div>
+
+      <!-- Right: 4 interactive charts -->
+      <div class="chart-grid">
+        <div class="chart-box">
+          <h4>近 60 日股價與均線架構 (MA20 / MA60)</h4>
+          <div class="chart-canvas-wrap"><canvas id="priceChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+          <h4>近 12 個月營收 (億) 與年增率 YoY (%)</h4>
+          <div class="chart-canvas-wrap"><canvas id="revChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+          <h4>近 20 日三大法人買賣超 (張)</h4>
+          <div class="chart-canvas-wrap"><canvas id="instChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+          <h4>近 6 季三率走勢 (毛利率 / 營益率 / 淨利率 %)</h4>
+          <div class="chart-canvas-wrap"><canvas id="marginChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Foreign & Investment Trust Flows + 3-Day Streaks (Updated 17:00) -->
+  <div class="card" id="instFlowCard">
+    <div class="card-header">
+      <div>
+        <div class="card-title">🏦 外資與投信當日買賣超 ＋ 連三日連買／連賣前 10 名 <span class="badge-live" id="instDateBadge">每日 17:00 自動更新</span></div>
+        <div class="card-note">整合上市（TWSE T86）與上櫃（TPEx）近 5 日官方法人籌碼，依估算金額（億元）排序，精準掌握外資與投信佈局方向</div>
+      </div>
+    </div>
+    <div class="breadth-bar" id="instSummaryBar"></div>
+    <div class="btn-group" id="instTabs" style="margin-bottom:12px;">
+      <button class="btn active" data-itab="f_today_buy">🔴 外資今日買超</button>
+      <button class="btn" data-itab="f_today_sell">🟢 外資今日賣超</button>
+      <button class="btn" data-itab="t_today_buy">🔴 投信今日買超</button>
+      <button class="btn" data-itab="t_today_sell">🟢 投信今日賣超</button>
+      <button class="btn" data-itab="f_s3_buy">🔥 外資連三買</button>
+      <button class="btn" data-itab="f_s3_sell">❄️ 外資連三賣</button>
+      <button class="btn" data-itab="t_s3_buy">🔥 投信連三買</button>
+      <button class="btn" data-itab="t_s3_sell">❄️ 投信連三賣</button>
+      <button class="btn" data-itab="both_s3_buy">⭐ 土洋同步連三買</button>
+    </div>
+    <div class="chart-box" style="height:240px;margin-bottom:14px;">
+      <h4 id="instFlowChartTitle">外資當日買超金額前 10 名 (億元)</h4>
+      <div class="chart-canvas-wrap"><canvas id="instFlowBarChart"></canvas></div>
+    </div>
+    <div class="table-wrap" id="instFlowTableWrap"></div>
+  </div>
+
+  <!-- Daily Warrants Top 10 + 3D/5D Streaks + Broker Branches (Updated 18:30) -->
+  <div class="card" id="warrantsCard">
+    <div class="card-header">
+      <div>
+        <div class="card-title">⚡ 每日權證買賣前 10 名 ＋ 連三日／連五日買賣追蹤 <span class="badge-live" id="warrantDateBadge">每日 18:30 自動更新</span></div>
+        <div class="card-note">依證交所 T86 與櫃買中心『自營商避險（權證造市避險）』× 收盤價估算淨買賣金額，支援當日主力券商分點與連三日／連五日籌碼追蹤</div>
+      </div>
+    </div>
+    <div class="breadth-bar" id="warrantSummaryBar"></div>
+    <div class="btn-group" id="warrantTabs" style="margin-bottom:12px;">
+      <button class="btn active" data-wtab="buy">🔴 今日買超 Top 10</button>
+      <button class="btn" data-wtab="sell">🟢 今日賣超 Top 10</button>
+      <button class="btn" data-wtab="s3_buy">🔥 權證連三買</button>
+      <button class="btn" data-wtab="s3_sell">❄️ 權證連三賣</button>
+      <button class="btn" data-wtab="s5_buy">🚀 權證連五買</button>
+      <button class="btn" data-wtab="s5_sell">🧊 權證連五賣</button>
+    </div>
+    <div class="chart-box" style="height:240px;margin-bottom:14px;">
+      <h4 id="warrantChartTitle">權證避險淨買超前 10 名金額分佈 (億元)</h4>
+      <div class="chart-canvas-wrap"><canvas id="warrantBarChart"></canvas></div>
+    </div>
+    <div class="table-wrap" id="warrantTableWrap"></div>
+  </div>
+
+  <!-- Weekly TDCC Whales Top 10 (Updated Sat 10:00) -->
+  <div class="card" id="whalesCard">
+    <div class="card-header">
+      <div>
+        <div class="card-title">🐋 每週集保大戶增減前 10 名 <span class="badge-live" id="whaleDateBadge">每週六 10:00 自動更新</span></div>
+        <div class="card-note">依集保結算所（TDCC）每週股權分散表統計全市場大戶持股比率單週變動（千張大戶 &gt;1,000張 ／ 400張大戶）</div>
+      </div>
+      <div class="btn-group" id="whaleTabs">
+        <button class="btn active" data-htab="inc1000">🔴 千張大戶週增 Top 10</button>
+        <button class="btn" data-htab="dec1000">🟢 千張大戶週減 Top 10</button>
+        <button class="btn" data-htab="inc400">🔴 400張週增 Top 10</button>
+        <button class="btn" data-htab="dec400">🟢 400張週減 Top 10</button>
+        <button class="btn" data-htab="watch">📊 CCL 追蹤股集保大戶</button>
+      </div>
+    </div>
+    <div class="chart-box" id="whaleChartBox" style="height:240px;margin-bottom:14px;">
+      <h4 id="whaleChartTitle">千張大戶 (&gt;1,000張) 單週持股增加前 10 名 (百分點 pp)</h4>
+      <div class="chart-canvas-wrap"><canvas id="whaleBarChart"></canvas></div>
+    </div>
+    <div class="table-wrap" id="whaleTableWrap"></div>
+  </div>
+
+  <!-- Sector Valuation vs Growth Quadrant -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">🎯 成長性 vs 估值象限圖（月營收 YoY% vs 年化本益比）</div>
+      <div class="card-note">左上角（高成長＋低年化PE）代表性價比最優的黃金象限；點擊圓點可切換個股診斷</div>
+    </div>
+    <div class="scatter-wrap">
+      <canvas id="scatterChart"></canvas>
+    </div>
+  </div>
+
+  <div class="footer">
+    資料來源：臺灣證券交易所、櫃買中心、FinMind 開放資料 API ｜ 本儀表板僅供投資研究與數據分析參考，不構成個別投資買賣建議。
+  </div>
+</div>
+
+<!-- Load pipeline outputs directly (works seamlessly on file:// without CORS errors) -->
+<script src="../data/ccl_dashboard_data.js"></script>
+<script src="../data/institutional_data.js"></script>
+<script src="../data/warrants_data.js"></script>
+<script src="../data/whales_data.js"></script>
+<script>
+(function() {
+  const DATA = window.CCL_DASHBOARD_DATA;
+  if (!DATA || !DATA.stocks) {
+    document.body.innerHTML = '<div style="padding:40px;color:#fca5a5;font-size:1.1rem;">找不到資料檔 <code>../data/ccl_dashboard_data.js</code>，請先執行 <code>更新並開啟儀表板.bat</code> 或 <code>scripts/run_pipeline.ps1</code>。</div>';
+    return;
+  }
+
+  let currentTier = 'ALL';
+  let currentPreset = 'ALL';
+  let currentSearch = '';
+  let currentSort = 'total';
+  let selectedId = DATA.stocks[0]?.id;
+
+  const charts = {};
+
+  function fmt(v, digits = 2, suffix = '') {
+    if (v === null || v === undefined || Number.isNaN(v)) return '—';
+    return Number(v).toLocaleString('zh-TW', { minimumFractionDigits: digits, maximumFractionDigits: digits }) + suffix;
+  }
+  function fmtInt(v) {
+    if (v === null || v === undefined || Number.isNaN(v)) return '—';
+    const n = Math.round(Number(v));
+    return (n > 0 ? '+' : '') + n.toLocaleString('zh-TW');
+  }
+  function clsVal(v) {
+    if (v === null || v === undefined) return 'neutral';
+    return Number(v) > 0 ? 'up' : Number(v) < 0 ? 'down' : 'neutral';
+  }
+  function tierClass(t) {
+    if (t === 'CCL核心') return 'tier-ccl';
+    if (t === '上游材料') return 'tier-up';
+    return 'tier-pcb';
+  }
+  function scoreClass(s) {
+    if (s >= 72) return 'score-hi';
+    if (s >= 58) return 'score-mid';
+    return 'score-low';
+  }
+  function tagClass(tag) {
+    if (tag.includes('三率三升') || tag.includes('新高') || tag.includes('爆發')) return 'hot';
+    if (tag.includes('法人') || tag.includes('投信') || tag.includes('外資')) return 'buy';
+    if (tag.includes('PE') || tag.includes('清洗') || tag.includes('回檔')) return 'val';
+    return '';
+  }
+
+  // Render Header & Macro
+  document.getElementById('dataDateBadge').textContent = `資料基準日：${DATA.meta.data_date} ｜ 更新於 ${DATA.meta.generated_at}`;
+  const bm = DATA.benchmark;
+  document.getElementById('macroBox').innerHTML = `
+    <div class="macro-pill">
+      <div class="label">加權指數 (TAIEX)</div>
+      <div class="val ${clsVal(bm.spread)}">${fmt(bm.close, 2)} <span style="font-size:0.8rem">(${bm.change_pct > 0 ? '+' : ''}${fmt(bm.change_pct, 2)}%)</span></div>
+    </div>
+    <div class="macro-pill">
+      <div class="label">大盤成交金額</div>
+      <div class="val">${fmt(bm.turnover_bn, 1, ' 億')}</div>
+    </div>
+    <div class="macro-pill">
+      <div class="label">大盤 5D / 20D</div>
+      <div class="val"><span class="${clsVal(bm.ret_5d_pct)}">${fmt(bm.ret_5d_pct, 1, '%')}</span> / <span class="${clsVal(bm.ret_20d_pct)}">${fmt(bm.ret_20d_pct, 1, '%')}</span></div>
+    </div>
+  `;
+
+  // Render Tier Summary Cards
+  document.getElementById('tierCards').innerHTML = DATA.tier_summary.map(t => `
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-title">${t.tier} <span class="tier-badge ${tierClass(t.tier)}">${t.count} 檔</span></div>
+        <span class="score-pill ${scoreClass(t.avg_score)}">均分 ${fmt(t.avg_score, 1)}</span>
+      </div>
+      <div class="kpi-metrics">
+        <div class="kpi-m"><div class="l">平均營收YoY</div><div class="v ${clsVal(t.avg_yoy)}">${t.avg_yoy > 0 ? '+' : ''}${fmt(t.avg_yoy, 1, '%')}</div></div>
+        <div class="kpi-m"><div class="l">平均毛利率</div><div class="v">${fmt(t.avg_gm, 1, '%')}</div></div>
+        <div class="kpi-m"><div class="l">今日均漲跌</div><div class="v ${clsVal(t.avg_chg)}">${t.avg_chg > 0 ? '+' : ''}${fmt(t.avg_chg, 2, '%')}</div></div>
+      </div>
+      <div class="kpi-leader">評分領頭羊：<strong>${t.leader}</strong></div>
+    </div>
+  `).join('');
+
+  function getFilteredStocks() {
+    let list = DATA.stocks.slice();
+    if (currentTier !== 'ALL') list = list.filter(s => s.tier === currentTier);
+    if (currentPreset === 'TRIPLE_UP') list = list.filter(s => s.financials.triple_up);
+    if (currentPreset === 'INST_BUY')  list = list.filter(s => s.chips.total_5d > 0 || s.chips.trust_5d > 0);
+    if (currentPreset === 'VALUE')     list = list.filter(s => s.valuation.annualized_pe && s.valuation.annualized_pe < 22);
+    if (currentPreset === 'PULLBACK')  list = list.filter(s => s.price.dd_60d_pct !== null && s.price.dd_60d_pct <= -15);
+    if (currentSearch.trim()) {
+      const q = currentSearch.trim().toLowerCase();
+      list = list.filter(s => s.id.toLowerCase().includes(q) || s.name.toLowerCase().includes(q));
+    }
+    const keyMap = {
+      total: s => s.scores.total,
+      fundamental: s => s.scores.fundamental,
+      valuation: s => s.scores.valuation,
+      chips: s => s.scores.chips,
+      technical: s => s.scores.technical,
+      rev_yoy: s => s.revenue.yoy_pct ?? -999,
+      gm: s => s.financials.gm_pct ?? -999,
+      inst_5d: s => s.chips.total_5d ?? -999999
+    };
+    const getter = keyMap[currentSort] || keyMap.total;
+    list.sort((a, b) => getter(b) - getter(a));
+    return list;
+  }
+
+  function renderTable() {
+    const list = getFilteredStocks();
+    document.getElementById('tableCountNote').textContent = `（顯示 ${list.length} / ${DATA.stocks.length} 檔）`;
+    const tbody = document.getElementById('stockTableBody');
+    if (list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--muted);">目前篩選條件下無符合標的，請放寬條件。</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map((s, idx) => {
+      const fPct = Math.round((s.scores.fundamental / 35) * 100);
+      const vPct = Math.round((s.scores.valuation / 20) * 100);
+      const cPct = Math.round((s.scores.chips / 25) * 100);
+      const tPct = Math.round((s.scores.technical / 20) * 100);
+      const tagsHtml = (s.tags || []).slice(0, 3).map(t => `<span class="tag ${tagClass(t)}">${t}</span>`).join('');
+      return `
+        <tr data-id="${s.id}" class="${s.id === selectedId ? 'selected' : ''}">
+          <td style="font-weight:700;color:var(--muted);">#${s.rank}</td>
+          <td>
+            <div class="stock-cell">
+              <div class="stock-main">${s.id} ${s.name} <span class="tier-badge ${tierClass(s.tier)}">${s.tier}</span></div>
+              <div class="stock-sub">${s.market} ｜ 成交 ${fmt(s.price.val_bn, 1, '億')}</div>
+            </div>
+          </td>
+          <td>
+            <div style="font-weight:700;">${fmt(s.price.close, 2)}</div>
+            <div class="${clsVal(s.price.change_pct)}" style="font-size:0.78rem;">${s.price.change_pct > 0 ? '+' : ''}${fmt(s.price.change_pct, 2, '%')}</div>
+          </td>
+          <td>
+            <div style="font-weight:600;">${s.revenue.latest_ym || '—'}：${fmt(s.revenue.latest_bn, 2, '億')}</div>
+            <div style="font-size:0.76rem;">
+              <span class="${clsVal(s.revenue.yoy_pct)}">YoY ${s.revenue.yoy_pct > 0 ? '+' : ''}${fmt(s.revenue.yoy_pct, 1, '%')}</span>
+              <span class="neutral"> / MoM ${s.revenue.mom_pct > 0 ? '+' : ''}${fmt(s.revenue.mom_pct, 1, '%')}</span>
+            </div>
+          </td>
+          <td>
+            <div style="font-weight:700;">${fmt(s.financials.gm_pct, 2, '%')}</div>
+            <div class="${clsVal(s.financials.gm_qoq_pp)}" style="font-size:0.76rem;">
+              ${s.financials.gm_qoq_pp > 0 ? '+' : ''}${fmt(s.financials.gm_qoq_pp, 2, 'pp')} ${s.financials.triple_up ? '🔥' : ''}
+            </div>
+          </td>
+          <td>
+            <div style="font-weight:700;">${fmt(s.financials.q_eps, 2)} 元</div>
+            <div class="neutral" style="font-size:0.76rem;">累計 ${fmt(s.financials.ytd_eps, 2)}</div>
+          </td>
+          <td>
+            <div style="font-weight:700;color:var(--gold);">${s.valuation.annualized_pe ? fmt(s.valuation.annualized_pe, 1, 'x') : '—'}</div>
+            <div class="neutral" style="font-size:0.76rem;">TTM ${s.valuation.per ? fmt(s.valuation.per, 1, 'x') : '—'}</div>
+          </td>
+          <td>
+            <div style="font-size:0.78rem;">外 <span class="${clsVal(s.chips.foreign_5d)}">${fmtInt(s.chips.foreign_5d)}</span></div>
+            <div style="font-size:0.78rem;">投 <span class="${clsVal(s.chips.trust_5d)}">${fmtInt(s.chips.trust_5d)}</span></div>
+          </td>
+          <td class="${clsVal(s.price.rs_20d)}">${s.price.rs_20d > 0 ? '+' : ''}${fmt(s.price.rs_20d, 1, '%')}</td>
+          <td>
+            <div class="mini-bars" title="基本${s.scores.fundamental}/35 估值${s.scores.valuation}/20 籌碼${s.scores.chips}/25 技術${s.scores.technical}/20">
+              <div class="mini-bar"><span style="width:${fPct}%;background:#38bdf8;"></span></div>
+              <div class="mini-bar"><span style="width:${vPct}%;background:#f59e0b;"></span></div>
+              <div class="mini-bar"><span style="width:${cPct}%;background:#a78bfa;"></span></div>
+              <div class="mini-bar"><span style="width:${tPct}%;background:#ef4444;"></span></div>
+            </div>
+            <div class="neutral" style="font-size:0.7rem;margin-top:3px;">${s.scores.fundamental}/${s.scores.valuation}/${s.scores.chips}/${s.scores.technical}</div>
+          </td>
+          <td>
+            <span class="score-pill ${scoreClass(s.scores.total)}">${fmt(s.scores.total, 1)}</span>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">${s.scores.grade}</div>
+          </td>
+          <td style="white-space:normal;max-width:210px;">${tagsHtml}</td>
+        </tr>
+      `;
+    }).join('');
+
+    tbody.querySelectorAll('tr[data-id]').forEach(tr => {
+      tr.addEventListener('click', () => {
+        selectedId = tr.dataset.id;
+        renderTable();
+        renderDetail(selectedId);
+      });
+    });
+  }
+
+  function destroyChart(key) {
+    if (charts[key]) { charts[key].destroy(); delete charts[key]; }
+  }
+
+  function renderDetail(id) {
+    const s = DATA.stocks.find(x => x.id === id);
+    if (!s) return;
+
+    document.getElementById('detailTitle').innerHTML =
+      `🔍 個股四維深度診斷：${s.id} ${s.name} <span class="tier-badge ${tierClass(s.tier)}">${s.tier}</span> <span class="score-pill ${scoreClass(s.scores.total)}" style="margin-left:8px;">總分 ${fmt(s.scores.total,1)}｜${s.scores.grade}</span>`;
+    document.getElementById('detailRole').textContent = s.role;
+    document.getElementById('detailTags').innerHTML = (s.tags || []).map(t => `<span class="tag ${tagClass(t)}">${t}</span>`).join('');
+
+    // Score progress bars
+    const dims = [
+      { name: '基本面動能', val: s.scores.fundamental, max: 35, color: '#38bdf8' },
+      { name: '估值安全邊際', val: s.scores.valuation, max: 20, color: '#f59e0b' },
+      { name: '籌碼面力道', val: s.scores.chips, max: 25, color: '#a78bfa' },
+      { name: '技術與量價', val: s.scores.technical, max: 20, color: '#ef4444' }
+    ];
+    document.getElementById('scoreBars').innerHTML = dims.map(d => `
+      <div class="progress-row">
+        <div class="progress-head"><span>${d.name}</span><span><strong>${fmt(d.val,1)}</strong> / ${d.max}</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${Math.round(d.val/d.max*100)}%;background:${d.color};"></div></div>
+      </div>
+    `).join('');
+
+    // Key metrics grid
+    document.getElementById('detailMetrics').innerHTML = `
+      <div class="metric-item"><div class="ml">60日高點 / 目前回撤</div><div class="mv">${fmt(s.price.high_60d, 1)} / <span class="${clsVal(s.price.dd_60d_pct)}">${fmt(s.price.dd_60d_pct, 1, '%')}</span></div></div>
+      <div class="metric-item"><div class="ml">MA20 / MA60 乖離率</div><div class="mv"><span class="${clsVal(s.price.bias20_pct)}">${fmt(s.price.bias20_pct,1,'%')}</span> / <span class="${clsVal(s.price.bias60_pct)}">${fmt(s.price.bias60_pct,1,'%')}</span></div></div>
+      <div class="metric-item"><div class="ml">1年PE區間 (目前分位)</div><div class="mv">${fmt(s.valuation.pe_min_1y,1)}~${fmt(s.valuation.pe_max_1y,1)}x (${fmt(s.valuation.pe_pct_1y,0,'%')})</div></div>
+      <div class="metric-item"><div class="ml">股價淨值比 / 殖利率</div><div class="mv">${fmt(s.valuation.pbr,2,'x')} / ${fmt(s.valuation.div_yield_pct,2,'%')}</div></div>
+      <div class="metric-item"><div class="ml">融資餘額 (5日增減)</div><div class="mv">${s.chips.margin_bal?.toLocaleString('zh-TW') ?? '—'} 張 (<span class="${clsVal(s.chips.margin_chg_5d)}">${fmtInt(s.chips.margin_chg_5d)}</span>)</div></div>
+      <div class="metric-item"><div class="ml">20日法人淨買賣超</div><div class="mv"><span class="${clsVal(s.chips.total_20d)}">${fmtInt(s.chips.total_20d)} 張</span> (投信 ${fmtInt(s.chips.trust_20d)})</div></div>
+    `;
+
+    // Drivers
+    document.getElementById('detailDrivers').innerHTML = (s.key_drivers || []).map(d => `<li>${d}</li>`).join('');
+
+    if (typeof Chart === 'undefined') return;
+
+    Chart.defaults.color = '#8fa1be';
+    Chart.defaults.borderColor = 'rgba(35,48,74,0.6)';
+
+    // 1. Radar Chart
+    destroyChart('radar');
+    charts.radar = new Chart(document.getElementById('radarChart'), {
+      type: 'radar',
+      data: {
+        labels: ['基本面', '估值安全', '籌碼力道', '技術動能'],
+        datasets: [{
+          label: `${s.id} ${s.name}`,
+          data: [
+            Math.round(s.scores.fundamental / 35 * 100),
+            Math.round(s.scores.valuation / 20 * 100),
+            Math.round(s.scores.chips / 25 * 100),
+            Math.round(s.scores.technical / 20 * 100)
+          ],
+          backgroundColor: 'rgba(56, 189, 248, 0.22)',
+          borderColor: '#38bdf8',
+          pointBackgroundColor: '#38bdf8',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: 'transparent', font: { size: 10 } }, grid: { color: 'rgba(143,161,190,0.2)' }, pointLabels: { color: '#e6edf7', font: { size: 11 } } } },
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    // 2. Price & MA Chart
+    destroyChart('price');
+    const ph = s.price.history_60d || [];
+    charts.price = new Chart(document.getElementById('priceChart'), {
+      type: 'line',
+      data: {
+        labels: ph.map(x => x.date.slice(5)),
+        datasets: [
+          { label: '收盤價', data: ph.map(x => x.close), borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.08)', fill: true, borderWidth: 2, pointRadius: 0, tension: 0.15 },
+          { label: 'MA20', data: ph.map(x => x.ma20), borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [4,3], pointRadius: 0 },
+          { label: 'MA60', data: ph.map(x => x.ma60), borderColor: '#a78bfa', borderWidth: 1.5, pointRadius: 0 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { labels: { boxWidth: 12, font: { size: 11 } } } },
+        scales: { x: { ticks: { maxTicksLimit: 8 } } }
+      }
+    });
+
+    // 3. Monthly Revenue + YoY Chart
+    destroyChart('rev');
+    const rh = s.revenue.history_12m || [];
+    charts.rev = new Chart(document.getElementById('revChart'), {
+      data: {
+        labels: rh.map(x => x.ym),
+        datasets: [
+          { type: 'bar', label: '月營收(億)', data: rh.map(x => x.rev_bn), backgroundColor: 'rgba(56, 189, 248, 0.55)', borderRadius: 4, yAxisID: 'y' },
+          { type: 'line', label: 'YoY %', data: rh.map(x => x.yoy), borderColor: '#ef4444', backgroundColor: '#ef4444', borderWidth: 2, pointRadius: 2.5, yAxisID: 'y1' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { labels: { boxWidth: 12, font: { size: 11 } } } },
+        scales: {
+          y:  { position: 'left', title: { display: true, text: '億元', font: { size: 10 } } },
+          y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'YoY %', font: { size: 10 } } }
+        }
+      }
+    });
+
+    // 4. Institutional 20D Flows Chart
+    destroyChart('inst');
+    const ih = s.chips.history_20d || [];
+    charts.inst = new Chart(document.getElementById('instChart'), {
+      type: 'bar',
+      data: {
+        labels: ih.map(x => x.date.slice(5)),
+        datasets: [
+          { label: '外資(張)', data: ih.map(x => x.foreign), backgroundColor: 'rgba(56, 189, 248, 0.75)' },
+          { label: '投信(張)', data: ih.map(x => x.trust), backgroundColor: 'rgba(239, 68, 68, 0.8)' },
+          { label: '自營商(張)', data: ih.map(x => x.dealer), backgroundColor: 'rgba(245, 158, 11, 0.7)' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { labels: { boxWidth: 10, font: { size: 11 } } } },
+        scales: { x: { stacked: true, ticks: { maxTicksLimit: 8 } }, y: { stacked: true } }
+      }
+    });
+
+    // 5. Quarterly Margins Chart
+    destroyChart('margin');
+    const qh = s.financials.history_q || [];
+    charts.margin = new Chart(document.getElementById('marginChart'), {
+      type: 'line',
+      data: {
+        labels: qh.map(x => x.quarter),
+        datasets: [
+          { label: '毛利率%', data: qh.map(x => x.gm), borderColor: '#ef4444', borderWidth: 2.2, tension: 0.2 },
+          { label: '營益率%', data: qh.map(x => x.om), borderColor: '#38bdf8', borderWidth: 2, tension: 0.2 },
+          { label: '淨利率%', data: qh.map(x => x.nm), borderColor: '#22c55e', borderWidth: 2, tension: 0.2 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { labels: { boxWidth: 12, font: { size: 11 } } } }
+      }
+    });
+  }
+
+  function renderScatter() {
+    if (typeof Chart === 'undefined') return;
+    destroyChart('scatter');
+    const tierColors = { 'CCL核心': '#38bdf8', '上游材料': '#f59e0b', '下游AIPCB': '#a78bfa' };
+    const datasets = ['CCL核心', '上游材料', '下游AIPCB'].map(tier => ({
+      label: tier,
+      backgroundColor: tierColors[tier],
+      borderColor: '#ffffff',
+      borderWidth: 1.2,
+      pointRadius: 9,
+      pointHoverRadius: 12,
+      data: DATA.stocks
+        .filter(s => s.tier === tier && s.valuation.annualized_pe > 0 && s.valuation.annualized_pe < 80 && s.revenue.yoy_pct !== null)
+        .map(s => ({ x: s.valuation.annualized_pe, y: s.revenue.yoy_pct, stock: s }))
+    }));
+
+    charts.scatter = new Chart(document.getElementById('scatterChart'), {
+      type: 'scatter',
+      data: { datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        onClick: (e, elems) => {
+          if (elems.length > 0) {
+            const el = elems[0];
+            const pt = charts.scatter.data.datasets[el.datasetIndex].data[el.index];
+            if (pt && pt.stock) {
+              selectedId = pt.stock.id;
+              renderTable();
+              renderDetail(selectedId);
+              document.getElementById('detailSection').scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const s = ctx.raw.stock;
+                return `${s.id} ${s.name}｜年化PE: ${s.valuation.annualized_pe}x｜營收YoY: ${s.revenue.yoy_pct}%｜總分: ${s.scores.total}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { title: { display: true, text: '年化本益比 (越左越便宜)' } },
+          y: { title: { display: true, text: '最新月營收 YoY % (越高成長越強)' } }
+        }
+      }
+    });
+  }
+
+  // Event bindings
+  document.querySelectorAll('#tierFilters .btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#tierFilters .btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentTier = btn.dataset.tier;
+      renderTable();
+    });
+  });
+  document.querySelectorAll('#presetFilters .btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#presetFilters .btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentPreset = btn.dataset.preset;
+      renderTable();
+    });
+  });
+  document.getElementById('searchInput').addEventListener('input', e => {
+    currentSearch = e.target.value;
+    renderTable();
+  });
+  document.getElementById('sortSelect').addEventListener('change', e => {
+    currentSort = e.target.value;
+    renderTable();
+  });
+
+  function renderStrongSectors() {
+    const ss = DATA.strong_sectors;
+    const card = document.getElementById('strongSectorsCard');
+    if (!ss) { card.style.display = 'none'; return; }
+    document.getElementById('sectorDateBadge').textContent = `全市場 ${ss.total_stocks?.toLocaleString('zh-TW') ?? ''} 檔 ｜ ${ss.date || DATA.meta.data_date}`;
+
+    const b = ss.breadth || {};
+    document.getElementById('breadthBar').innerHTML = `
+      <div class="breadth-pill">上漲：<strong class="up">${b.up ?? '—'}</strong> 家</div>
+      <div class="breadth-pill">下跌：<strong class="down">${b.down ?? '—'}</strong> 家</div>
+      <div class="breadth-pill">平盤：<strong>${b.flat ?? '—'}</strong> 家</div>
+      <div class="breadth-pill">漲停(≥9.5%)：<strong class="up">${b.limit_up ?? 0}</strong> 家</div>
+      <div class="breadth-pill">跌停(≤-9.5%)：<strong class="down">${b.limit_down ?? 0}</strong> 家</div>
+    `;
+
+    // 1. Themes cards + bar chart
+    const themes = ss.themes || [];
+    document.getElementById('themeCardsGrid').innerHTML = themes.map((t, i) => `
+      <div class="theme-card ${i < 3 && t.avg_chg_pct > 0 ? 'top-hot' : ''}">
+        <div class="theme-head">
+          <span class="theme-name">#${i+1} ${t.name}</span>
+          <span class="${clsVal(t.avg_chg_pct)}" style="font-size:0.92rem;">${t.avg_chg_pct > 0 ? '+' : ''}${fmt(t.avg_chg_pct, 2, '%')}</span>
+        </div>
+        <div class="theme-meta">上漲 ${t.advancers}/${t.count} 家 (${t.adv_ratio}%) ｜ 成交 ${fmt(t.turnover_bn, 1, '億')}${t.limit_up > 0 ? ` ｜ <span class="up">漲停 ${t.limit_up}</span>` : ''}</div>
+        <div class="theme-leaders">${(t.leaders || []).map(l => `${l.id} ${l.name} <span class="${clsVal(l.chg_pct)}">${l.chg_pct > 0 ? '+' : ''}${fmt(l.chg_pct, 1, '%')}</span>`).join(' ／ ')}</div>
+      </div>
+    `).join('');
+
+    if (typeof Chart !== 'undefined' && themes.length > 0) {
+      destroyChart('sectorBar');
+      Chart.defaults.color = '#8fa1be';
+      charts.sectorBar = new Chart(document.getElementById('sectorBarChart'), {
+        type: 'bar',
+        data: {
+          labels: themes.map(t => t.name),
+          datasets: [{
+            label: '平均漲跌幅 %',
+            data: themes.map(t => t.avg_chg_pct),
+            backgroundColor: themes.map(t => t.avg_chg_pct >= 0 ? 'rgba(239, 68, 68, 0.78)' : 'rgba(34, 197, 94, 0.72)'),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { grid: { color: 'rgba(35,48,74,0.6)' } }, y: { ticks: { font: { size: 11 }, color: '#e6edf7' } } }
+        }
+      });
+    }
+
+    // 2. Official Industries Top 12
+    const inds = ss.top_industries || [];
+    document.getElementById('sectorTabIndustries').innerHTML = `
+      <table>
+        <thead>
+          <tr><th>#</th><th>官方產業別</th><th>家數</th><th>平均漲跌幅%</th><th>上漲家數(比例)</th><th>漲停</th><th>總成交額(億)</th><th>領漲指標股</th></tr>
+        </thead>
+        <tbody>
+          ${inds.map((ind, i) => `
+            <tr>
+              <td style="font-weight:700;color:var(--muted);">#${i+1}</td>
+              <td style="font-weight:700;">${ind.industry}</td>
+              <td>${ind.count}</td>
+              <td class="${clsVal(ind.avg_chg_pct)}">${ind.avg_chg_pct > 0 ? '+' : ''}${fmt(ind.avg_chg_pct, 2, '%')}</td>
+              <td>${ind.advancers} (${ind.adv_ratio}%)</td>
+              <td class="up">${ind.limit_up || 0}</td>
+              <td>${fmt(ind.turnover_bn, 1, ' 億')}</td>
+              <td style="white-space:normal;">${(ind.leaders || []).map(l => `${l.id} ${l.name} <span class="${clsVal(l.chg_pct)}">(${l.chg_pct > 0 ? '+' : ''}${fmt(l.chg_pct, 1, '%')})</span>`).join('、')}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+
+    // 3. Top Movers (Turnover >= 5億)
+    const movers = ss.top_movers || [];
+    document.getElementById('sectorTabMovers').innerHTML = `
+      <table>
+        <thead>
+          <tr><th>#</th><th>代號 / 名稱</th><th>市場</th><th>產業別</th><th>收盤價</th><th>當日漲跌幅%</th><th>成交金額(億)</th><th>狀態</th></tr>
+        </thead>
+        <tbody>
+          ${movers.map((m, i) => `
+            <tr>
+              <td style="font-weight:700;color:var(--muted);">#${i+1}</td>
+              <td style="font-weight:700;">${m.id} ${m.name}</td>
+              <td>${m.market}</td>
+              <td>${m.industry}</td>
+              <td style="font-weight:700;">${fmt(m.close, 2)}</td>
+              <td class="up">+${fmt(m.chg_pct, 2, '%')}</td>
+              <td>${fmt(m.val_bn, 1, ' 億')}</td>
+              <td>${m.chg_pct >= 9.5 ? '<span class="tag hot">🔥 漲停</span>' : '<span class="tag buy">強勢放量</span>'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+
+    document.querySelectorAll('#sectorTabs .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#sectorTabs .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('sectorTabThemes').style.display = tab === 'themes' ? 'grid' : 'none';
+        document.getElementById('sectorTabIndustries').style.display = tab === 'industries' ? 'block' : 'none';
+        document.getElementById('sectorTabMovers').style.display = tab === 'movers' ? 'block' : 'none';
+      });
+    });
+  }
+
+  function renderWarrants() {
+    const W = window.WARRANTS_DATA;
+    const card = document.getElementById('warrantsCard');
+    if (!W) { card.style.display = 'none'; return; }
+
+    const toArr = v => Array.isArray(v) ? v : (v ? [v] : []);
+    const d3Arr = toArr(W.meta.dates_3d);
+    const d5Arr = toArr(W.meta.dates_5d);
+    const d3Label = d3Arr.map(d => d.slice(5)).join(' → ');
+    const d5Label = d5Arr.length >= 2 ? `${d5Arr[0].slice(5)} → ${d5Arr[d5Arr.length - 1].slice(5)}` : d3Label;
+    const maxStreakDays = W.meta.max_streak_days || 7;
+
+    document.getElementById('warrantDateBadge').textContent =
+      `交易日：${W.meta.trade_date}${d5Label ? `（連5日區間 ${d5Label}）` : ''} ｜ 更新於 ${W.meta.generated_at}`;
+
+    const streakPills = (W.meta.streak3_buy_count !== undefined) ? `
+      <div class="breadth-pill">連三買 / 連三賣：<strong class="up">${W.meta.streak3_buy_count ?? 0}</strong> / <strong class="down">${W.meta.streak3_sell_count ?? 0}</strong> 檔</div>
+      <div class="breadth-pill">連五買 / 連五賣：<strong class="up">${W.meta.streak5_buy_count ?? 0}</strong> / <strong class="down">${W.meta.streak5_sell_count ?? 0}</strong> 檔</div>
+    ` : '';
+
+    document.getElementById('warrantSummaryBar').innerHTML = `
+      <div class="breadth-pill">掃描標的：<strong>${W.meta.total_scanned}</strong> 檔</div>
+      <div class="breadth-pill">全市場權證避險買超：<strong class="up">+${fmt(W.meta.market_buy_yi, 2, ' 億')}</strong></div>
+      <div class="breadth-pill">全市場權證避險賣超：<strong class="down">${fmt(W.meta.market_sell_yi, 2, ' 億')}</strong></div>
+      <div class="breadth-pill">全市場淨額：<strong class="${clsVal(W.meta.market_net_yi)}">${W.meta.market_net_yi > 0 ? '+' : ''}${fmt(W.meta.market_net_yi, 2, ' 億')}</strong></div>
+      ${streakPills}
+    `;
+
+    function fmtWarrantAmt(yi, wan) {
+      if (Math.abs(yi) >= 1) return `${yi > 0 ? '+' : ''}${fmt(yi, 2, ' 億')}`;
+      return `${wan > 0 ? '+' : ''}${fmt(wan, 0, ' 萬')}`;
+    }
+    function fmtLotsSigned(v) {
+      if (v === null || v === undefined || Number.isNaN(v)) return '—';
+      const n = Number(v);
+      return `${n > 0 ? '+' : ''}${fmt(n, Math.abs(n) >= 100 ? 0 : 1)}`;
+    }
+    function renderStreakTag(streak) {
+      if (!streak) return '—';
+      const absS = Math.abs(streak);
+      const plus = absS >= maxStreakDays ? '+' : '';
+      if (streak > 0) {
+        return `<span class="tag hot">連 ${absS}${plus} 買</span>`;
+      }
+      return `<span class="tag" style="background:var(--down-soft);border-color:rgba(34,197,94,0.4);color:#86efac;">連 ${absS}${plus} 賣</span>`;
+    }
+
+    const wTabCfg = {
+      buy:     { list: toArr(W.top_buy),      title: '權證避險淨買超前 10 名金額分佈 (億元)', isBuy: true,  mode: 'today' },
+      sell:    { list: toArr(W.top_sell),     title: '權證避險淨賣超前 10 名金額分佈 (億元，負值代表賣超)', isBuy: false, mode: 'today' },
+      s3_buy:  { list: toArr(W.streak3_buy),  title: '權證避險連三日(以上)買超前 10 名 (近3日累計億元)', isBuy: true,  mode: 's3' },
+      s3_sell: { list: toArr(W.streak3_sell), title: '權證避險連三日(以上)賣超前 10 名 (近3日累計億元)', isBuy: false, mode: 's3' },
+      s5_buy:  { list: toArr(W.streak5_buy),  title: '權證避險連五日(以上)買超前 10 名 (近5日累計億元)', isBuy: true,  mode: 's5' },
+      s5_sell: { list: toArr(W.streak5_sell), title: '權證避險連五日(以上)賣超前 10 名 (近5日累計億元)', isBuy: false, mode: 's5' }
+    };
+
+    let activeWTab = 'buy';
+    function drawWarrantView() {
+      const cfg = wTabCfg[activeWTab] || wTabCfg.buy;
+      const list = cfg.list;
+      document.getElementById('warrantChartTitle').textContent = cfg.title;
+
+      if (typeof Chart !== 'undefined') {
+        destroyChart('warrantBar');
+        if (list.length > 0) {
+          Chart.defaults.color = '#8fa1be';
+          const vals = cfg.mode === 'today'
+            ? list.map(x => x.net_amt_yi)
+            : (cfg.mode === 's3' ? list.map(x => x.sum3d_yi) : list.map(x => x.sum5d_yi));
+          const lbl = cfg.mode === 'today'
+            ? (cfg.isBuy ? '當日權證避險淨買超(億)' : '當日權證避險淨賣超(億)')
+            : (cfg.mode === 's3' ? '近3日累計估算金額(億)' : '近5日累計估算金額(億)');
+          charts.warrantBar = new Chart(document.getElementById('warrantBarChart'), {
+            type: 'bar',
+            data: {
+              labels: list.map(x => `${x.id} ${x.name}`),
+              datasets: [{
+                label: lbl,
+                data: vals,
+                backgroundColor: cfg.isBuy ? 'rgba(239, 68, 68, 0.78)' : 'rgba(34, 197, 94, 0.75)',
+                borderRadius: 5
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { title: { display: true, text: '億元' } } }
+            }
+          });
+        }
+      }
+
+      if (list.length === 0) {
+        document.getElementById('warrantTableWrap').innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);">今日無符合此條件之標的。</div>';
+        return;
+      }
+
+      if (cfg.mode === 'today') {
+        document.getElementById('warrantTableWrap').innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>標的 / 市場</th>
+                <th>收盤 (漲跌%)</th>
+                <th>權證避險淨額</th>
+                <th>淨張數</th>
+                <th>前 3 大買超券商分點 (張 / 佔比)</th>
+                <th>前 3 大賣超券商分點 (張 / 佔比)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(x => {
+                const bHtml = ((x.brokers && x.brokers.top_buyers) || []).map(b =>
+                  `<span class="tag hot">${b.broker} +${b.net_lots}張 (${b.pct})</span>`
+                ).join(' ');
+                const sHtml = ((x.brokers && x.brokers.top_sellers) || []).map(s =>
+                  `<span class="tag" style="background:var(--down-soft);border-color:rgba(34,197,94,0.4);color:#86efac;">${s.broker} ${s.net_lots}張 (${s.pct})</span>`
+                ).join(' ');
+                const amtStr = fmtWarrantAmt(x.net_amt_yi, x.net_amt_wan);
+                const stBadge = Math.abs(x.streak || 0) >= 2 ? ` ${renderStreakTag(x.streak)}` : '';
+                return `
+                  <tr>
+                    <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
+                    <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span>${stBadge}</div></td>
+                    <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
+                    <td class="${clsVal(x.net_amt_wan)}" style="font-size:0.95rem;">${amtStr}<div class="neutral" style="font-size:0.72rem;">${x.net_amt_wan > 0 ? '+' : ''}${fmt(x.net_amt_wan, 0, ' 萬')}</div></td>
+                    <td class="${clsVal(x.net_lots)}">${x.net_lots > 0 ? '+' : ''}${fmt(x.net_lots, 1, ' 張')}</td>
+                    <td style="white-space:normal;max-width:340px;">${bHtml || '—'}</td>
+                    <td style="white-space:normal;max-width:340px;">${sHtml || '—'}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+        return;
+      }
+
+      // 3-day or 5-day streak view
+      const is5d = cfg.mode === 's5';
+      const periodLabel = is5d ? '近 5 日' : '近 3 日';
+      const dateHeader = is5d ? d5Arr.map(d => d.slice(5)).join(' / ') : d3Arr.map(d => d.slice(5)).join(' / ');
+
+      document.getElementById('warrantTableWrap').innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>標的 / 市場</th>
+              <th>收盤 (漲跌%)</th>
+              <th>連續天數</th>
+              <th>當日權證避險淨額</th>
+              <th>${periodLabel}逐日張數 (${dateHeader})</th>
+              <th>${periodLabel}累計金額 / 張數</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(x => {
+              const sumYi   = is5d ? x.sum5d_yi   : x.sum3d_yi;
+              const sumWan  = is5d ? x.sum5d_wan  : x.sum3d_wan;
+              const sumLots = is5d ? x.sum5d_lots : x.sum3d_lots;
+              const detArr  = toArr(is5d ? x.detail_5d : x.detail_3d);
+              const detHtml = detArr.map(v => `<span class="${clsVal(v)}">${fmtLotsSigned(v)}</span>`).join(' / ');
+              return `
+                <tr>
+                  <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
+                  <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span></div></td>
+                  <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
+                  <td>${renderStreakTag(x.streak)}</td>
+                  <td class="${clsVal(x.today_wan)}"><div>${fmtWarrantAmt(x.today_yi, x.today_wan)}</div><div class="neutral" style="font-size:0.75rem;">${fmtLotsSigned(x.today_lots)} 張</div></td>
+                  <td style="font-size:0.8rem;">${detHtml || '—'}</td>
+                  <td class="${clsVal(sumWan)}" style="font-size:0.95rem;"><div>${fmtWarrantAmt(sumYi, sumWan)}</div><div class="neutral" style="font-size:0.75rem;">${fmtLotsSigned(sumLots)} 張 (${sumWan > 0 ? '+' : ''}${fmt(sumWan, 0, ' 萬')})</div></td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    document.querySelectorAll('#warrantTabs .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#warrantTabs .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeWTab = btn.dataset.wtab;
+        drawWarrantView();
+      });
+    });
+    drawWarrantView();
+  }
+
+  function renderWhales() {
+    const H = window.WHALES_DATA;
+    const card = document.getElementById('whalesCard');
+    if (!H) { card.style.display = 'none'; return; }
+    document.getElementById('whaleDateBadge').textContent = `集保基準日：${H.meta.tdcc_date} (${H.meta.week_compare || '最新週'}) ｜ 更新於 ${H.meta.generated_at}`;
+
+    let activeHTab = 'inc1000';
+    function drawWhaleView() {
+      const chartBox = document.getElementById('whaleChartBox');
+      if (activeHTab === 'watch') {
+        chartBox.style.display = 'none';
+        const wl = H.watchlist_whales || [];
+        document.getElementById('whaleTableWrap').innerHTML = `
+          <table>
+            <thead>
+              <tr><th>代號 / 名稱</th><th>層級</th><th>千張大戶(&gt;1,000張)持股%</th><th>千張大戶人數</th><th>400張以上大戶持股%</th><th>10張以下散戶持股%</th><th>總股東人數</th></tr>
+            </thead>
+            <tbody>
+              ${wl.map(w => `
+                <tr>
+                  <td style="font-weight:700;">${w.id} ${w.name}</td>
+                  <td><span class="tier-badge ${tierClass(w.tier)}">${w.tier}</span></td>
+                  <td class="up" style="font-size:0.94rem;">${fmt(w.gt1000_pct, 2, '%')}</td>
+                  <td>${w.gt1000_holders?.toLocaleString('zh-TW') ?? '—'} 人</td>
+                  <td style="font-weight:700;color:var(--gold);">${fmt(w.gt400_pct, 2, '%')}</td>
+                  <td class="neutral">${fmt(w.retail_lt10_pct, 2, '%')}</td>
+                  <td>${w.total_holders?.toLocaleString('zh-TW') ?? '—'} 人</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+        return;
+      }
+
+      chartBox.style.display = 'flex';
+      const cfgMap = {
+        inc1000: { list: H.whales_1000?.top_increase || [], title: '千張大戶 (>1,000張) 單週持股增加前 10 名 (百分點 pp)', isInc: true },
+        dec1000: { list: H.whales_1000?.top_decrease || [], title: '千張大戶 (>1,000張) 單週持股減少前 10 名 (百分點 pp)', isInc: false },
+        inc400:  { list: H.whales_400?.top_increase || [],  title: '400張以上大戶 單週持股增加前 10 名 (百分點 pp)', isInc: true },
+        dec400:  { list: H.whales_400?.top_decrease || [],  title: '400張以上大戶 單週持股減少前 10 名 (百分點 pp)', isInc: false }
+      };
+      const cur = cfgMap[activeHTab];
+      document.getElementById('whaleChartTitle').textContent = cur.title;
+
+      if (typeof Chart !== 'undefined' && cur.list.length > 0) {
+        destroyChart('whaleBar');
+        Chart.defaults.color = '#8fa1be';
+        charts.whaleBar = new Chart(document.getElementById('whaleBarChart'), {
+          type: 'bar',
+          data: {
+            labels: cur.list.map(x => `${x.id} ${x.name}`),
+            datasets: [{
+              label: '單週增減 (pp)',
+              data: cur.list.map(x => x.diff_pp),
+              backgroundColor: cur.isInc ? 'rgba(239, 68, 68, 0.78)' : 'rgba(34, 197, 94, 0.75)',
+              borderRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { title: { display: true, text: '持股比例增減 (pp)' } } }
+          }
+        });
+      }
+
+      document.getElementById('whaleTableWrap').innerHTML = `
+        <table>
+          <thead>
+            <tr><th>#</th><th>代號 / 名稱</th><th>產業類別</th><th>本週大戶持股%</th><th>前週大戶持股%</th><th>單週增減 (pp)</th><th>市值 (億)</th><th>收盤價</th></tr>
+          </thead>
+          <tbody>
+            ${cur.list.map(x => `
+              <tr>
+                <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
+                <td style="font-weight:700;">${x.id} ${x.name}</td>
+                <td><span class="tag">${x.category}</span></td>
+                <td style="font-weight:700;">${fmt(x.cur_pct, 2, '%')}</td>
+                <td class="neutral">${fmt(x.prev_pct, 2, '%')}</td>
+                <td class="${clsVal(x.diff_pp)}" style="font-size:0.94rem;">${x.diff_pp > 0 ? '+' : ''}${fmt(x.diff_pp, 2, ' pp')}</td>
+                <td>${fmt(x.mcap_bn, 1, ' 億')}</td>
+                <td style="font-weight:700;">${fmt(x.close, 2)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    document.querySelectorAll('#whaleTabs .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#whaleTabs .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeHTab = btn.dataset.htab;
+        drawWhaleView();
+      });
+    });
+    drawWhaleView();
+  }
+
+  function renderInstitutional() {
+    const I = window.INSTITUTIONAL_DATA;
+    const card = document.getElementById('instFlowCard');
+    if (!I) { card.style.display = 'none'; return; }
+    const d3 = (I.meta.dates_3d || []).map(d => d.slice(5)).join(' → ');
+    document.getElementById('instDateBadge').textContent = `交易日：${I.meta.trade_date}（連三日區間 ${d3}）｜ 更新於 ${I.meta.generated_at}`;
+    document.getElementById('instSummaryBar').innerHTML = `
+      <div class="breadth-pill">掃描普通股：<strong>${I.meta.total_stocks?.toLocaleString('zh-TW')}</strong> 檔</div>
+      <div class="breadth-pill">外資估算淨額：<strong class="${clsVal(I.meta.foreign_net_yi)}">${I.meta.foreign_net_yi > 0 ? '+' : ''}${fmt(I.meta.foreign_net_yi, 2, ' 億')}</strong></div>
+      <div class="breadth-pill">投信估算淨額：<strong class="${clsVal(I.meta.trust_net_yi)}">${I.meta.trust_net_yi > 0 ? '+' : ''}${fmt(I.meta.trust_net_yi, 2, ' 億')}</strong></div>
+      <div class="breadth-pill">土洋同步連三買：<strong class="up">${(I.both_streak3_buy || []).length}</strong> 檔</div>
+    `;
+
+    let activeITab = 'f_today_buy';
+    const tabMeta = {
+      f_today_buy:  { list: I.foreign_today_buy || [],    title: '外資當日買超金額前 10 名 (億元)', isBuy: true,  isStreak: false, who: '外資', other: '投信' },
+      f_today_sell: { list: I.foreign_today_sell || [],   title: '外資當日賣超金額前 10 名 (億元)', isBuy: false, isStreak: false, who: '外資', other: '投信' },
+      t_today_buy:  { list: I.trust_today_buy || [],      title: '投信當日買超金額前 10 名 (億元)', isBuy: true,  isStreak: false, who: '投信', other: '外資' },
+      t_today_sell: { list: I.trust_today_sell || [],     title: '投信當日賣超金額前 10 名 (億元)', isBuy: false, isStreak: false, who: '投信', other: '外資' },
+      f_s3_buy:     { list: I.foreign_streak3_buy || [],  title: '外資連三日(以上)買超金額前 10 名 (近3日累計億元)', isBuy: true,  isStreak: true, who: '外資', other: '投信' },
+      f_s3_sell:    { list: I.foreign_streak3_sell || [], title: '外資連三日(以上)賣超金額前 10 名 (近3日累計億元)', isBuy: false, isStreak: true, who: '外資', other: '投信' },
+      t_s3_buy:     { list: I.trust_streak3_buy || [],    title: '投信連三日(以上)買超金額前 10 名 (近3日累計億元)', isBuy: true,  isStreak: true, who: '投信', other: '外資' },
+      t_s3_sell:    { list: I.trust_streak3_sell || [],   title: '投信連三日(以上)賣超金額前 10 名 (近3日累計億元)', isBuy: false, isStreak: true, who: '投信', other: '外資' },
+      both_s3_buy:  { list: I.both_streak3_buy || [],     title: '外資＋投信「土洋同步連三買」精選 (近3日合計億元)', isBuy: true,  isStreak: true, isBoth: true }
+    };
+
+    function drawInstView() {
+      const cfg = tabMeta[activeITab];
+      const list = cfg.list;
+      document.getElementById('instFlowChartTitle').textContent = cfg.title;
+
+      if (typeof Chart !== 'undefined') {
+        destroyChart('instFlowBar');
+        Chart.defaults.color = '#8fa1be';
+        const vals = cfg.isBoth
+          ? list.map(x => x.comb_3d_yi)
+          : (cfg.isStreak ? list.map(x => x.sum3d_yi) : list.map(x => x.today_yi));
+        charts.instFlowBar = new Chart(document.getElementById('instFlowBarChart'), {
+          type: 'bar',
+          data: {
+            labels: list.map(x => `${x.id} ${x.name}`),
+            datasets: [{
+              label: '估算金額 (億元)',
+              data: vals,
+              backgroundColor: cfg.isBoth ? 'rgba(245, 158, 11, 0.82)' : (cfg.isBuy ? 'rgba(239, 68, 68, 0.78)' : 'rgba(34, 197, 94, 0.75)'),
+              borderRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { title: { display: true, text: '億元' } } }
+          }
+        });
+      }
+
+      if (list.length === 0) {
+        document.getElementById('instFlowTableWrap').innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);">今日無符合此條件之標的。</div>';
+        return;
+      }
+
+      if (cfg.isBoth) {
+        document.getElementById('instFlowTableWrap').innerHTML = `
+          <table>
+            <thead>
+              <tr><th>#</th><th>標的 / 市場</th><th>收盤 (漲跌%)</th><th>外資連買 / 3日張數 (億)</th><th>投信連買 / 3日張數 (億)</th><th>土洋3日合計金額</th></tr>
+            </thead>
+            <tbody>
+              ${list.map(x => `
+                <tr>
+                  <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
+                  <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span></div></td>
+                  <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
+                  <td class="up">連${x.f_streak}買 ｜ ${fmtInt(x.f_3d_lots)}張 (+${fmt(x.f_3d_yi, 2, '億')})</td>
+                  <td class="up">連${x.t_streak}買 ｜ ${fmtInt(x.t_3d_lots)}張 (+${fmt(x.t_3d_yi, 2, '億')})</td>
+                  <td class="up" style="font-size:0.95rem;">+${fmt(x.comb_3d_yi, 2, ' 億')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+        return;
+      }
+
+      document.getElementById('instFlowTableWrap').innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>標的 / 市場</th>
+              <th>收盤 (漲跌%)</th>
+              <th>${cfg.who}當日買賣超</th>
+              <th>連續天數</th>
+              <th>近 3 日逐日張數 (${d3})</th>
+              <th>近 3 日累計張數 / 金額</th>
+              <th>${cfg.other}今日動向</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(x => {
+              const stLabel = x.streak > 0 ? `<span class="tag hot">連 ${x.streak} 買</span>` : x.streak < 0 ? `<span class="tag" style="background:var(--down-soft);border-color:rgba(34,197,94,0.4);color:#86efac;">連 ${Math.abs(x.streak)} 賣</span>` : '—';
+              const detHtml = (x.detail_3d || []).map(v => `<span class="${clsVal(v)}">${fmtInt(v)}</span>`).join(' / ');
+              return `
+                <tr>
+                  <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
+                  <td><div class="stock-main">${x.id} ${x.name} <span class="tier-badge ${x.market === 'TWSE' ? 'tier-ccl' : 'tier-up'}">${x.market}</span></div></td>
+                  <td><div style="font-weight:700;">${fmt(x.close, 2)}</div><div class="${clsVal(x.chg_pct)}" style="font-size:0.76rem;">${x.chg_pct > 0 ? '+' : ''}${fmt(x.chg_pct, 2, '%')}</div></td>
+                  <td class="${clsVal(x.today_lots)}"><div style="font-size:0.93rem;">${x.today_yi > 0 ? '+' : ''}${fmt(x.today_yi, 2, ' 億')}</div><div style="font-size:0.76rem;">${fmtInt(x.today_lots)} 張</div></td>
+                  <td>${stLabel}</td>
+                  <td style="font-size:0.8rem;">${detHtml}</td>
+                  <td class="${clsVal(x.sum3d_lots)}"><div>${x.sum3d_yi > 0 ? '+' : ''}${fmt(x.sum3d_yi, 2, ' 億')}</div><div style="font-size:0.76rem;">${fmtInt(x.sum3d_lots)} 張</div></td>
+                  <td class="${clsVal(x.other_lots)}">${fmtInt(x.other_lots)} 張</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    document.querySelectorAll('#instTabs .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#instTabs .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeITab = btn.dataset.itab;
+        drawInstView();
+      });
+    });
+    drawInstView();
+  }
+
+  renderStrongSectors();
+  renderTable();
+  renderDetail(selectedId);
+  renderInstitutional();
+  renderWarrants();
+  renderWhales();
+  renderScatter();
+})();
+</script>
+</body>
+</html>

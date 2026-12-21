@@ -1,0 +1,65 @@
+name: "05 - 每週集保大戶增減前 10 名更新 (週六 10:00 TW)"
+
+on:
+  schedule:
+    # 台灣時間 每週六 10:00 = UTC 週六 02:00
+    - cron: "0 2 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stockpro-repo-write
+  cancel-in-progress: false
+
+jobs:
+  update-whales:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set Asia/Taipei timezone
+        shell: cmd
+        run: tzutil /s "Taipei Standard Time"
+
+      - name: Run TDCC whales update (with retry)
+        shell: powershell
+        run: |
+          $maxAttempts = 3
+          for ($i = 1; $i -le $maxAttempts; $i++) {
+            Write-Host "=== Attempt $i / $maxAttempts ==="
+            powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\update_whales.ps1"
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            if ($i -lt $maxAttempts) {
+              Write-Warning "Attempt $i failed (exit=$LASTEXITCODE). Retrying in 45s..."
+              Start-Sleep -Seconds 45
+            }
+          }
+          exit 1
+
+      - name: Optional Google Drive sync
+        shell: powershell
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          python scripts/sync_gdrive.py --folder data data/whales_data.json data/whales_data.js data/whales_top10_latest.csv
+
+      - name: Commit & push updated whales data
+        shell: bash
+        run: |
+          git config user.name "stockpro-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/whales_data.json data/whales_data.js data/whales_top10_latest.csv data/tdcc_history/
+          if ! git diff --cached --quiet; then
+            TODAY=$(TZ=Asia/Taipei date +%Y-%m-%d)
+            git commit -m "chore(data): 更新集保大戶增減前 10 名 ${TODAY}"
+            git pull --rebase --autostash origin main || true
+            git push origin HEAD:main
+          else
+            echo "No data changes to commit."
+          fi
