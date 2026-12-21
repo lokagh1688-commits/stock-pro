@@ -1,6 +1,6 @@
 window.WARRANTS_DATA = {
     "meta":  {
-                 "generated_at":  "2026-12-21 18:30:26",
+                 "generated_at":  "2026-12-21 18:50:58",
                  "trade_date":  "2026-12-21",
                  "dates_3d":  [
                                   "2026-12-17",
