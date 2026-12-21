@@ -132,11 +132,31 @@ def build_prompt(mode: str, now_tw: dt.datetime) -> tuple[str, str]:
     return subject, prompt
 
 
-def call_gemini_with_search(prompt: str, api_key: str, model: str) -> tuple[str, list[tuple[str, str]]]:
-    url = (
-        f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{model}:generateContent?key={api_key}"
-    )
+def discover_fallback_models(api_key: str) -> list[str]:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+    try:
+        with urllib.request.urlopen(url, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        found: list[str] = []
+        for m in data.get("models") or []:
+            methods = m.get("supportedGenerationMethods") or []
+            name = (m.get("name") or "").removeprefix("models/")
+            if "generateContent" in methods and "flash" in name and "tts" not in name and "image" not in name and "audio" not in name:
+                found.append(name)
+        # Prefer newest version numbers first
+        found.sort(reverse=True)
+        return found[:5]
+    except Exception as exc:
+        print(f"[WARN] Could not auto-discover Gemini models: {exc}")
+        return []
+
+
+def call_gemini_with_search(prompt: str, api_key: str, model: str) -> tuple[str, list[tuple[str, str]], str]:
+    candidates_order: list[str] = []
+    for m in [model, "gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-2.5-flash-lite"]:
+        if m and m not in candidates_order:
+            candidates_order.append(m)
+
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "tools": [{"google_search": {}}],
@@ -147,53 +167,70 @@ def call_gemini_with_search(prompt: str, api_key: str, model: str) -> tuple[str,
     }
     data = json.dumps(payload).encode("utf-8")
 
+    discovered = False
+    idx = 0
     last_err: Exception | None = None
-    for attempt in range(1, 4):
-        try:
-            req = urllib.request.Request(
-                url,
-                data=data,
-                headers={"Content-Type": "application/json; charset=utf-8"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            candidates = body.get("candidates") or []
-            if not candidates:
-                raise RuntimeError(f"Gemini returned no candidates: {body}")
-            parts = candidates[0].get("content", {}).get("parts") or []
-            md_text = "\n".join(p.get("text", "") for p in parts if "text" in p).strip()
-            if not md_text:
-                raise RuntimeError(f"Gemini returned empty text: {body}")
+    while idx < len(candidates_order):
+        cur_model = candidates_order[idx]
+        idx += 1
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{cur_model}:generateContent?key={api_key}"
+        )
+        for attempt in range(1, 4):
+            try:
+                req = urllib.request.Request(
+                    url,
+                    data=data,
+                    headers={"Content-Type": "application/json; charset=utf-8"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                candidates = body.get("candidates") or []
+                if not candidates:
+                    raise RuntimeError(f"Gemini ({cur_model}) returned no candidates: {body}")
+                parts = candidates[0].get("content", {}).get("parts") or []
+                md_text = "\n".join(p.get("text", "") for p in parts if "text" in p).strip()
+                if not md_text:
+                    raise RuntimeError(f"Gemini ({cur_model}) returned empty text: {body}")
 
-            sources: list[tuple[str, str]] = []
-            seen_urls: set[str] = set()
-            gm = candidates[0].get("groundingMetadata") or {}
-            for chunk in gm.get("groundingChunks") or []:
-                web = chunk.get("web") or {}
-                uri = (web.get("uri") or "").strip()
-                title = (web.get("title") or uri).strip()
-                if uri and uri not in seen_urls:
-                    seen_urls.add(uri)
-                    sources.append((title, uri))
-            return md_text, sources
-        except urllib.error.HTTPError as exc:
-            err_body = exc.read().decode("utf-8", errors="replace")
-            last_err = RuntimeError(f"Gemini HTTP {exc.code}: {err_body[:600]}")
-            if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
-                wait_s = attempt * 15
-                print(f"[WARN] Attempt {attempt} got HTTP {exc.code}, retrying in {wait_s}s...")
-                time.sleep(wait_s)
-                continue
-            raise last_err
-        except Exception as exc:
-            last_err = exc
-            if attempt < 3:
-                wait_s = attempt * 10
-                print(f"[WARN] Attempt {attempt} failed ({exc}), retrying in {wait_s}s...")
-                time.sleep(wait_s)
-                continue
-            raise
+                sources: list[tuple[str, str]] = []
+                seen_urls: set[str] = set()
+                gm = candidates[0].get("groundingMetadata") or {}
+                for chunk in gm.get("groundingChunks") or []:
+                    web = chunk.get("web") or {}
+                    uri = (web.get("uri") or "").strip()
+                    title = (web.get("title") or uri).strip()
+                    if uri and uri not in seen_urls:
+                        seen_urls.add(uri)
+                        sources.append((title, uri))
+                return md_text, sources, cur_model
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="replace")
+                last_err = RuntimeError(f"Gemini ({cur_model}) HTTP {exc.code}: {err_body[:600]}")
+                if exc.code == 404:
+                    print(f"[WARN] Model {cur_model} unavailable (HTTP 404), trying fallback...")
+                    if not discovered and idx >= len(candidates_order):
+                        discovered = True
+                        for dm in discover_fallback_models(api_key):
+                            if dm not in candidates_order:
+                                candidates_order.append(dm)
+                    break
+                if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
+                    wait_s = attempt * 15
+                    print(f"[WARN] {cur_model} attempt {attempt} got HTTP {exc.code}, retrying in {wait_s}s...")
+                    time.sleep(wait_s)
+                    continue
+                raise last_err
+            except Exception as exc:
+                last_err = exc
+                if attempt < 3:
+                    wait_s = attempt * 10
+                    print(f"[WARN] {cur_model} attempt {attempt} failed ({exc}), retrying in {wait_s}s...")
+                    time.sleep(wait_s)
+                    continue
+                raise
     raise last_err or RuntimeError("Gemini call failed")
 
 
@@ -380,13 +417,14 @@ def main() -> int:
         print("[ERROR] GEMINI_API_KEY environment variable is required.", file=sys.stderr)
         return 1
 
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
     now_tw = dt.datetime.now(TAIPEI_TZ)
     date_str = now_tw.strftime("%Y-%m-%d")
 
     print(f"[INFO] Running StockPro cloud brief mode={args.mode}, model={model}, date={date_str} (Asia/Taipei)")
     subject, prompt = build_prompt(args.mode, now_tw)
-    md_text, sources = call_gemini_with_search(prompt, api_key, model)
+    md_text, sources, used_model = call_gemini_with_search(prompt, api_key, model)
+    print(f"[OK] Generated brief via {used_model} ({len(md_text)} chars, {len(sources)} sources)")
 
     if sources:
         md_archive = md_text + "\n\n---\n### 參考來源\n" + "\n".join(f"- [{t}]({u})" for t, u in sources[:12]) + "\n"
@@ -398,7 +436,7 @@ def main() -> int:
     md_path = REPORTS_DIR / f"{prefix}_{date_str}.md"
     html_path = REPORTS_DIR / f"{prefix}_latest.html"
 
-    subtitle = f"產出時間：{now_tw.strftime('%Y-%m-%d %H:%M')}（台灣時間）｜模型：{model}"
+    subtitle = f"產出時間：{now_tw.strftime('%Y-%m-%d %H:%M')}（台灣時間）｜模型：{used_model}"
     html_content = markdown_to_email_html(md_text, subject, subtitle, sources)
 
     md_path.write_text(md_archive, encoding="utf-8")

@@ -144,6 +144,7 @@ function Parse-NorwayWhales([int]$showMode) {
     return [ordered]@{
         week_label    = $weekLabel
         total_scanned = $items.Count
+        all_items     = $items
         top_increase  = $topInc
         top_decrease  = $topDec
     }
@@ -154,21 +155,14 @@ Write-Host "============================================================" -Foreg
 Write-Host " 台股每週集保大戶增減前 10 名管線啟動 - $($now.ToString('yyyy-MM-dd HH:mm:ss'))" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
-# 1. Download & archive official TDCC OpenData (id=1-5)
+# 1. Download & archive official TDCC OpenData (id=1-5) with cloud-friendly OpenAPI + graceful fallback
 Write-Host "[1/4] 下載集保結算所（TDCC）官方最新週股權分散表..." -ForegroundColor Yellow
-$tdccRaw = Get-HttpText "https://smart.tdcc.com.tw/opendata/getOD.ashx?id=1-5" 90000
-$tdccLines = $tdccRaw -split "`r?`n"
+$tdccRaw = $null
+$tdccLines = @()
 $tdccDate = $now.ToString("yyyyMMdd")
-if ($tdccLines.Count -gt 2) {
-    $firstParts = $tdccLines[1].Split(",")
-    if ($firstParts[0] -match "^\d{8}$") { $tdccDate = $firstParts[0] }
-}
-$tdccDateFmt = "$($tdccDate.Substring(0,4))-$($tdccDate.Substring(4,2))-$($tdccDate.Substring(6,2))"
-$histFile = Join-Path $HistDir "tdcc_$tdccDate.csv"
-Write-Utf8File $histFile $tdccRaw $true
-Write-Host "  官方 TDCC 基準日: $tdccDateFmt（共 $($tdccLines.Count) 列），已歸檔至 $histFile" -ForegroundColor Green
+$tdccSource = "TDCC OpenData"
 
-# Parse CCL watchlist TDCC stats from official CSV
+# Prepare CCL watchlist map early
 $cfgPath = Join-Path $RootDir "config\ccl_universe.json"
 $watchIds = @()
 $watchNameMap = @{}
@@ -183,6 +177,70 @@ $tdccWatch = @{}
 foreach ($wid in $watchIds) {
     $tdccWatch[$wid] = @{ total_holders = 0; gt400_pct = 0.0; gt1000_pct = 0.0; gt1000_holders = 0; lt10_pct = 0.0 }
 }
+
+# Attempt A: TDCC OpenAPI JSON (cloud-friendly endpoint)
+try {
+    Write-Host "  嘗試 TDCC OpenAPI (openapi.tdcc.com.tw)..." -ForegroundColor Gray
+    $jsonTxt = (Get-HttpText "https://openapi.tdcc.com.tw/v1/opendata/1-5" 45000).TrimStart([char]0xFEFF)
+    $rows = $jsonTxt | ConvertFrom-Json
+    if ($rows -and $rows.Count -gt 100) {
+        $csvOut = New-Object System.Collections.Generic.List[string]
+        $csvOut.Add("資料日期,證券代號,持股分級,人數,股數,占集保庫存數比例%")
+        foreach ($r in $rows) {
+            $d = $r.'資料日期'
+            if (-not $d) {
+                $firstProp = ($r.PSObject.Properties | Where-Object { $_.Name -like "*資料日期*" } | Select-Object -First 1)
+                if ($firstProp) { $d = $firstProp.Value }
+            }
+            $code = [string]$r.'證券代號'
+            $lvl  = [string]$r.'持股分級'
+            $ppl  = [string]$r.'人數'
+            $shr  = [string]$r.'股數'
+            $pct  = [string]$r.'占集保庫存數比例%'
+            if ($d -match "^\d{8}$") { $tdccDate = $d }
+            $csvOut.Add("$d,$code,$lvl,$ppl,$shr,$pct")
+        }
+        $tdccLines = $csvOut.ToArray()
+        $tdccRaw = $tdccLines -join "`r`n"
+        $tdccSource = "TDCC OpenAPI"
+    }
+} catch {
+    Write-Warning "  TDCC OpenAPI 無法連線：$($_.Exception.Message)"
+}
+
+# Attempt B: Legacy smart.tdcc.com.tw CSV
+if (-not $tdccRaw) {
+    try {
+        Write-Host "  改嘗試 TDCC 傳統 OpenData (smart.tdcc.com.tw)..." -ForegroundColor Gray
+        $tdccRaw = Get-HttpText "https://smart.tdcc.com.tw/opendata/getOD.ashx?id=1-5" 35000
+        $tdccLines = $tdccRaw -split "`r?`n"
+        if ($tdccLines.Count -gt 2) {
+            $firstParts = $tdccLines[1].Split(",")
+            if ($firstParts[0] -match "^\d{8}$") { $tdccDate = $firstParts[0] }
+        }
+        $tdccSource = "TDCC Legacy CSV"
+    } catch {
+        Write-Warning "  TDCC 傳統端點無法連線（常見於海外雲端 IP）：$($_.Exception.Message)"
+    }
+}
+
+# Attempt C: Fall back to latest archived tdcc_*.csv for base shareholder counts (will overlay fresh norway.twsthr.info % below)
+if (-not $tdccRaw) {
+    $latestLocal = Get-ChildItem $HistDir -Filter "tdcc_*.csv" -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 1
+    if ($latestLocal) {
+        Write-Warning "  改用最新已歸檔集保基準檔 ($($latestLocal.Name)) 搭配下方 norway.twsthr.info 即時最新週持股比率補齊！"
+        $tdccRaw = [System.IO.File]::ReadAllText($latestLocal.FullName, [System.Text.Encoding]::UTF8)
+        $tdccLines = $tdccRaw -split "`r?`n"
+        if ($latestLocal.BaseName -match "(\d{8})") { $tdccDate = $Matches[1] }
+        $tdccSource = "Archive + Norway Live"
+    }
+} else {
+    $histFile = Join-Path $HistDir "tdcc_$tdccDate.csv"
+    Write-Utf8File $histFile $tdccRaw $true
+    Write-Host "  官方 TDCC 基準日: $tdccDate（來源: $tdccSource，共 $($tdccLines.Count) 列），已歸檔至 $histFile" -ForegroundColor Green
+}
+$tdccDateFmt = "$($tdccDate.Substring(0,4))-$($tdccDate.Substring(4,2))-$($tdccDate.Substring(6,2))"
+
 for ($i = 1; $i -lt $tdccLines.Count; $i++) {
     $ln = $tdccLines[$i]
     if ([string]::IsNullOrWhiteSpace($ln)) { continue }
@@ -205,20 +263,6 @@ for ($i = 1; $i -lt $tdccLines.Count; $i++) {
         }
     }
 }
-$watchlistWhales = @()
-foreach ($wid in $watchIds) {
-    $w = $tdccWatch[$wid]
-    $watchlistWhales += [ordered]@{
-        id             = $wid
-        name           = $watchNameMap[$wid].name
-        tier           = $watchNameMap[$wid].tier
-        total_holders  = $w.total_holders
-        gt400_pct      = [math]::Round($w.gt400_pct, 2)
-        gt1000_pct     = [math]::Round($w.gt1000_pct, 2)
-        gt1000_holders = $w.gt1000_holders
-        retail_lt10_pct = [math]::Round($w.lt10_pct, 2)
-    }
-}
 
 # 2. Fetch full-market >1000 lots (千張大戶) & >400 lots weekly top 10 increase/decrease
 Write-Host "[2/4] 計算全市場『千張大戶 (>1000張)』單週增減前 10 名..." -ForegroundColor Yellow
@@ -228,6 +272,38 @@ Write-Host "  掃描 $($whales1000.total_scanned) 檔｜增持 #1: $($whales1000
 Write-Host "[3/4] 計算全市場『400張以上大戶』單週增減前 10 名..." -ForegroundColor Yellow
 $whales400 = Parse-NorwayWhales 1
 Write-Host "  掃描 $($whales400.total_scanned) 檔｜增持 #1: $($whales400.top_increase[0].id) $($whales400.top_increase[0].name) (+$($whales400.top_increase[0].diff_pp)pp)｜減持 #1: $($whales400.top_decrease[0].id) $($whales400.top_decrease[0].name) ($($whales400.top_decrease[0].diff_pp)pp)" -ForegroundColor Cyan
+
+# If live TDCC was unreachable from cloud IP, overlay fresh >1000 & >400 % from Norway onto CCL watchlist
+if ($tdccSource -eq "Archive + Norway Live") {
+    $map1000 = @{}; foreach ($it in $whales1000.all_items) { $map1000[$it.id] = $it.cur_pct }
+    $map400  = @{}; foreach ($it in $whales400.all_items)  { $map400[$it.id]  = $it.cur_pct }
+    foreach ($wid in $watchIds) {
+        if ($map1000.ContainsKey($wid)) { $tdccWatch[$wid].gt1000_pct = [double]$map1000[$wid] }
+        if ($map400.ContainsKey($wid))  { $tdccWatch[$wid].gt400_pct  = [double]$map400[$wid] }
+    }
+    if ($whales1000.week_label -match "^(\d{2})(\d{2})\s+vs") {
+        $tdccDateFmt = "$($now.Year)-$($Matches[1])-$($Matches[2])"
+    }
+}
+
+# Remove all_items before serializing to keep JSON lean
+$whales1000.Remove("all_items")
+$whales400.Remove("all_items")
+
+$watchlistWhales = @()
+foreach ($wid in $watchIds) {
+    $w = $tdccWatch[$wid]
+    $watchlistWhales += [ordered]@{
+        id              = $wid
+        name            = $watchNameMap[$wid].name
+        tier            = $watchNameMap[$wid].tier
+        total_holders   = $w.total_holders
+        gt400_pct       = [math]::Round($w.gt400_pct, 2)
+        gt1000_pct      = [math]::Round($w.gt1000_pct, 2)
+        gt1000_holders  = $w.gt1000_holders
+        retail_lt10_pct = [math]::Round($w.lt10_pct, 2)
+    }
+}
 
 $payload = [ordered]@{
     meta = [ordered]@{
