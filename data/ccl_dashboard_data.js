@@ -1,8 +1,8 @@
 window.CCL_DASHBOARD_DATA = {
     "meta":  {
                  "project_name":  "台股 CCL 產業全供應鏈研究與選股系統",
-                 "generated_at":  "2026-12-21 18:50:55",
-                 "data_date":  "2026-12-21",
+                 "generated_at":  "2026-12-22 17:18:12",
+                 "data_date":  "2026-12-22",
                  "stock_count":  12,
                  "scoring_model":  {
                                        "fundamental_max":  35,
@@ -12,19 +12,14 @@ window.CCL_DASHBOARD_DATA = {
                                    }
              },
     "benchmark":  {
-                      "date":  "2026-12-21",
-                      "close":  39520.69,
-                      "spread":  1083.31,
-                      "change_pct":  2.82,
-                      "turnover_bn":  7536.5,
-                      "ret_5d_pct":  6.73,
-                      "ret_20d_pct":  7.36,
+                      "date":  "2026-12-22",
+                      "close":  38667.49,
+                      "spread":  -853.2,
+                      "change_pct":  -2.16,
+                      "turnover_bn":  7260.1,
+                      "ret_5d_pct":  7.11,
+                      "ret_20d_pct":  -3.63,
                       "history_60d":  [
-                                          {
-                                              "date":  "2026-09-22",
-                                              "close":  47800.17,
-                                              "money_bn":  10787.76
-                                          },
                                           {
                                               "date":  "2026-09-23",
                                               "close":  48157.29,
@@ -319,1152 +314,1157 @@ window.CCL_DASHBOARD_DATA = {
                                               "date":  "2026-12-21",
                                               "close":  39520.69,
                                               "money_bn":  7536.53
+                                          },
+                                          {
+                                              "date":  "2026-12-22",
+                                              "close":  38667.49,
+                                              "money_bn":  7260.05
                                           }
                                       ]
                   },
     "strong_sectors":  {
-                           "date":  "2026-12-21",
-                           "total_stocks":  1966,
+                           "date":  "2026-12-22",
+                           "total_stocks":  1946,
                            "breadth":  {
-                                           "up":  1462,
-                                           "down":  381,
-                                           "flat":  123,
-                                           "limit_up":  68,
+                                           "up":  833,
+                                           "down":  916,
+                                           "flat":  197,
+                                           "limit_up":  50,
                                            "limit_down":  6
                                        },
                            "themes":  [
                                           {
+                                              "name":  "機器人 / 自動化",
+                                              "count":  8,
+                                              "avg_chg_pct":  3.15,
+                                              "advancers":  7,
+                                              "adv_ratio":  88,
+                                              "limit_up":  0,
+                                              "turnover_bn":  206,
+                                              "leaders":  [
+                                                              {
+                                                                  "id":  "1597",
+                                                                  "name":  "直得",
+                                                                  "close":  135.5,
+                                                                  "chg_pct":  8.4,
+                                                                  "val_bn":  9.9
+                                                              },
+                                                              {
+                                                                  "id":  "2049",
+                                                                  "name":  "上銀",
+                                                                  "close":  411,
+                                                                  "chg_pct":  7.45,
+                                                                  "val_bn":  122.3
+                                                              },
+                                                              {
+                                                                  "id":  "2359",
+                                                                  "name":  "所羅門",
+                                                                  "close":  123,
+                                                                  "chg_pct":  2.5,
+                                                                  "val_bn":  21.38
+                                                              }
+                                                          ]
+                                          },
+                                          {
                                               "name":  "低軌衛星 / 800G 網通",
                                               "count":  8,
-                                              "avg_chg_pct":  6.83,
-                                              "advancers":  6,
-                                              "adv_ratio":  75,
-                                              "limit_up":  5,
-                                              "turnover_bn":  310.1,
+                                              "avg_chg_pct":  1.99,
+                                              "advancers":  5,
+                                              "adv_ratio":  62,
+                                              "limit_up":  2,
+                                              "turnover_bn":  499.2,
                                               "leaders":  [
                                                               {
                                                                   "id":  "5388",
                                                                   "name":  "中磊",
-                                                                  "close":  84.8,
-                                                                  "chg_pct":  9.99,
-                                                                  "val_bn":  8.88
+                                                                  "close":  93.2,
+                                                                  "chg_pct":  9.91,
+                                                                  "val_bn":  38.12
                                                               },
                                                               {
-                                                                  "id":  "6426",
-                                                                  "name":  "統新",
-                                                                  "close":  270,
-                                                                  "chg_pct":  9.98,
-                                                                  "val_bn":  4.34
+                                                                  "id":  "3596",
+                                                                  "name":  "智易",
+                                                                  "close":  189.5,
+                                                                  "chg_pct":  9.86,
+                                                                  "val_bn":  27.34
                                                               },
                                                               {
-                                                                  "id":  "6285",
-                                                                  "name":  "啟碁",
-                                                                  "close":  277,
-                                                                  "chg_pct":  9.92,
-                                                                  "val_bn":  136.31
-                                                              }
-                                                          ]
-                                          },
-                                          {
-                                              "name":  "矽光子 / CPO",
-                                              "count":  8,
-                                              "avg_chg_pct":  6.31,
-                                              "advancers":  8,
-                                              "adv_ratio":  100,
-                                              "limit_up":  3,
-                                              "turnover_bn":  156.6,
-                                              "leaders":  [
-                                                              {
-                                                                  "id":  "4979",
-                                                                  "name":  "華星光",
-                                                                  "close":  297,
-                                                                  "chg_pct":  10,
-                                                                  "val_bn":  14.79
-                                                              },
-                                                              {
-                                                                  "id":  "3163",
-                                                                  "name":  "波若威",
-                                                                  "close":  379.5,
-                                                                  "chg_pct":  10,
-                                                                  "val_bn":  14.91
-                                                              },
-                                                              {
-                                                                  "id":  "3450",
-                                                                  "name":  "聯鈞",
-                                                                  "close":  287,
-                                                                  "chg_pct":  9.96,
-                                                                  "val_bn":  15.85
-                                                              }
-                                                          ]
-                                          },
-                                          {
-                                              "name":  "航運 / 貨櫃散裝",
-                                              "count":  7,
-                                              "avg_chg_pct":  3.72,
-                                              "advancers":  7,
-                                              "adv_ratio":  100,
-                                              "limit_up":  0,
-                                              "turnover_bn":  99.4,
-                                              "leaders":  [
-                                                              {
-                                                                  "id":  "2618",
-                                                                  "name":  "長榮航",
-                                                                  "close":  47.65,
-                                                                  "chg_pct":  5.77,
-                                                                  "val_bn":  37.31
-                                                              },
-                                                              {
-                                                                  "id":  "2615",
-                                                                  "name":  "萬海",
-                                                                  "close":  104,
-                                                                  "chg_pct":  5.58,
-                                                                  "val_bn":  13.75
-                                                              },
-                                                              {
-                                                                  "id":  "2603",
-                                                                  "name":  "長榮",
-                                                                  "close":  262,
-                                                                  "chg_pct":  4.17,
-                                                                  "val_bn":  28.62
+                                                                  "id":  "4906",
+                                                                  "name":  "正文",
+                                                                  "close":  37.95,
+                                                                  "chg_pct":  5.12,
+                                                                  "val_bn":  21.94
                                                               }
                                                           ]
                                           },
                                           {
                                               "name":  "IC 設計 / IP 矽智財",
                                               "count":  8,
-                                              "avg_chg_pct":  3.7,
-                                              "advancers":  7,
-                                              "adv_ratio":  88,
-                                              "limit_up":  2,
-                                              "turnover_bn":  922.4,
+                                              "avg_chg_pct":  1.14,
+                                              "advancers":  2,
+                                              "adv_ratio":  25,
+                                              "limit_up":  1,
+                                              "turnover_bn":  1002.2,
                                               "leaders":  [
                                                               {
                                                                   "id":  "2379",
                                                                   "name":  "瑞昱",
-                                                                  "close":  773,
+                                                                  "close":  850,
                                                                   "chg_pct":  9.96,
-                                                                  "val_bn":  71.89
+                                                                  "val_bn":  175.65
                                                               },
                                                               {
                                                                   "id":  "3529",
                                                                   "name":  "力旺",
-                                                                  "close":  3815,
-                                                                  "chg_pct":  9.94,
-                                                                  "val_bn":  64.66
+                                                                  "close":  4025,
+                                                                  "chg_pct":  5.5,
+                                                                  "val_bn":  155.24
                                                               },
                                                               {
-                                                                  "id":  "2454",
-                                                                  "name":  "聯發科",
-                                                                  "close":  3830,
-                                                                  "chg_pct":  5.51,
-                                                                  "val_bn":  363.37
-                                                              }
-                                                          ]
-                                          },
-                                          {
-                                              "name":  "AI 伺服器組裝/機殼",
-                                              "count":  8,
-                                              "avg_chg_pct":  2.68,
-                                              "advancers":  7,
-                                              "adv_ratio":  88,
-                                              "limit_up":  0,
-                                              "turnover_bn":  356.3,
-                                              "leaders":  [
-                                                              {
-                                                                  "id":  "3693",
-                                                                  "name":  "營邦",
-                                                                  "close":  491,
-                                                                  "chg_pct":  6.97,
-                                                                  "val_bn":  4.34
-                                                              },
-                                                              {
-                                                                  "id":  "6669",
-                                                                  "name":  "緯穎",
-                                                                  "close":  1675,
-                                                                  "chg_pct":  4.69,
-                                                                  "val_bn":  136.36
-                                                              },
-                                                              {
-                                                                  "id":  "3231",
-                                                                  "name":  "緯創",
-                                                                  "close":  152.5,
-                                                                  "chg_pct":  2.69,
-                                                                  "val_bn":  36.03
-                                                              }
-                                                          ]
-                                          },
-                                          {
-                                              "name":  "重電 / 綠能儲能",
-                                              "count":  6,
-                                              "avg_chg_pct":  1.96,
-                                              "advancers":  6,
-                                              "adv_ratio":  100,
-                                              "limit_up":  0,
-                                              "turnover_bn":  24,
-                                              "leaders":  [
-                                                              {
-                                                                  "id":  "1504",
-                                                                  "name":  "東元",
-                                                                  "close":  60,
-                                                                  "chg_pct":  3.99,
-                                                                  "val_bn":  2.05
-                                                              },
-                                                              {
-                                                                  "id":  "1514",
-                                                                  "name":  "亞力",
-                                                                  "close":  77.2,
-                                                                  "chg_pct":  2.93,
-                                                                  "val_bn":  0.49
-                                                              },
-                                                              {
-                                                                  "id":  "1503",
-                                                                  "name":  "士電",
-                                                                  "close":  169.5,
-                                                                  "chg_pct":  1.8,
-                                                                  "val_bn":  1.71
+                                                                  "id":  "3035",
+                                                                  "name":  "智原",
+                                                                  "close":  199.5,
+                                                                  "chg_pct":  -0.25,
+                                                                  "val_bn":  13.75
                                                               }
                                                           ]
                                           },
                                           {
                                               "name":  "記憶體 / 儲存",
                                               "count":  7,
-                                              "avg_chg_pct":  1.93,
-                                              "advancers":  6,
-                                              "adv_ratio":  86,
+                                              "avg_chg_pct":  0.46,
+                                              "advancers":  3,
+                                              "adv_ratio":  43,
                                               "limit_up":  0,
-                                              "turnover_bn":  306,
+                                              "turnover_bn":  344.9,
                                               "leaders":  [
                                                               {
-                                                                  "id":  "2408",
-                                                                  "name":  "南亞科",
-                                                                  "close":  299.5,
-                                                                  "chg_pct":  3.63,
-                                                                  "val_bn":  129.06
+                                                                  "id":  "8299",
+                                                                  "name":  "群聯",
+                                                                  "close":  1600,
+                                                                  "chg_pct":  4.58,
+                                                                  "val_bn":  65.92
                                                               },
                                                               {
                                                                   "id":  "3260",
                                                                   "name":  "威剛",
-                                                                  "close":  329.5,
-                                                                  "chg_pct":  3.62,
-                                                                  "val_bn":  49.09
+                                                                  "close":  342,
+                                                                  "chg_pct":  3.79,
+                                                                  "val_bn":  53.02
                                                               },
                                                               {
                                                                   "id":  "2344",
                                                                   "name":  "華邦電",
-                                                                  "close":  103.5,
-                                                                  "chg_pct":  1.97,
-                                                                  "val_bn":  69.51
+                                                                  "close":  104,
+                                                                  "chg_pct":  0.48,
+                                                                  "val_bn":  77.21
                                                               }
                                                           ]
                                           },
                                           {
-                                              "name":  "半導體先進封裝 CoWoS",
-                                              "count":  8,
-                                              "avg_chg_pct":  1.5,
-                                              "advancers":  6,
-                                              "adv_ratio":  75,
+                                              "name":  "航運 / 貨櫃散裝",
+                                              "count":  7,
+                                              "avg_chg_pct":  -0.35,
+                                              "advancers":  3,
+                                              "adv_ratio":  43,
                                               "limit_up":  0,
-                                              "turnover_bn":  852.1,
+                                              "turnover_bn":  57.2,
                                               "leaders":  [
                                                               {
-                                                                  "id":  "3131",
-                                                                  "name":  "弘塑",
-                                                                  "close":  1250,
-                                                                  "chg_pct":  8.23,
-                                                                  "val_bn":  4.47
+                                                                  "id":  "2615",
+                                                                  "name":  "萬海",
+                                                                  "close":  105,
+                                                                  "chg_pct":  0.96,
+                                                                  "val_bn":  8.51
                                                               },
                                                               {
-                                                                  "id":  "3711",
-                                                                  "name":  "日月光投控",
-                                                                  "close":  548,
-                                                                  "chg_pct":  4.18,
-                                                                  "val_bn":  96.81
+                                                                  "id":  "2609",
+                                                                  "name":  "陽明",
+                                                                  "close":  60.8,
+                                                                  "chg_pct":  0.83,
+                                                                  "val_bn":  6.83
                                                               },
                                                               {
-                                                                  "id":  "2330",
-                                                                  "name":  "台積電",
-                                                                  "close":  2195,
-                                                                  "chg_pct":  3.29,
-                                                                  "val_bn":  628.75
+                                                                  "id":  "2637",
+                                                                  "name":  "慧洋-KY",
+                                                                  "close":  89.5,
+                                                                  "chg_pct":  0.22,
+                                                                  "val_bn":  0.97
                                                               }
                                                           ]
                                           },
                                           {
-                                              "name":  "機器人 / 自動化",
-                                              "count":  8,
-                                              "avg_chg_pct":  1.09,
-                                              "advancers":  4,
-                                              "adv_ratio":  50,
-                                              "limit_up":  1,
-                                              "turnover_bn":  225.8,
+                                              "name":  "重電 / 綠能儲能",
+                                              "count":  6,
+                                              "avg_chg_pct":  -0.55,
+                                              "advancers":  1,
+                                              "adv_ratio":  17,
+                                              "limit_up":  0,
+                                              "turnover_bn":  19,
                                               "leaders":  [
                                                               {
-                                                                  "id":  "2049",
-                                                                  "name":  "上銀",
-                                                                  "close":  382.5,
-                                                                  "chg_pct":  9.91,
-                                                                  "val_bn":  93.53
+                                                                  "id":  "1504",
+                                                                  "name":  "東元",
+                                                                  "close":  60.3,
+                                                                  "chg_pct":  0.5,
+                                                                  "val_bn":  1.88
                                                               },
                                                               {
-                                                                  "id":  "4576",
-                                                                  "name":  "大銀微系統",
-                                                                  "close":  311,
-                                                                  "chg_pct":  7.99,
-                                                                  "val_bn":  53.89
+                                                                  "id":  "1609",
+                                                                  "name":  "大亞",
+                                                                  "close":  27.6,
+                                                                  "chg_pct":  0,
+                                                                  "val_bn":  0.4
                                                               },
                                                               {
-                                                                  "id":  "2359",
-                                                                  "name":  "所羅門",
-                                                                  "close":  120,
-                                                                  "chg_pct":  3.45,
-                                                                  "val_bn":  55.62
+                                                                  "id":  "1513",
+                                                                  "name":  "中興電",
+                                                                  "close":  140,
+                                                                  "chg_pct":  0,
+                                                                  "val_bn":  1.39
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "AI 伺服器組裝/機殼",
+                                              "count":  8,
+                                              "avg_chg_pct":  -1.21,
+                                              "advancers":  2,
+                                              "adv_ratio":  25,
+                                              "limit_up":  0,
+                                              "turnover_bn":  304.3,
+                                              "leaders":  [
+                                                              {
+                                                                  "id":  "2376",
+                                                                  "name":  "技嘉",
+                                                                  "close":  246,
+                                                                  "chg_pct":  3.36,
+                                                                  "val_bn":  26.52
+                                                              },
+                                                              {
+                                                                  "id":  "2382",
+                                                                  "name":  "廣達",
+                                                                  "close":  286.5,
+                                                                  "chg_pct":  0.35,
+                                                                  "val_bn":  65.83
+                                                              },
+                                                              {
+                                                                  "id":  "2317",
+                                                                  "name":  "鴻海",
+                                                                  "close":  225.5,
+                                                                  "chg_pct":  -1.1,
+                                                                  "val_bn":  64.9
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "矽光子 / CPO",
+                                              "count":  8,
+                                              "avg_chg_pct":  -1.92,
+                                              "advancers":  1,
+                                              "adv_ratio":  12,
+                                              "limit_up":  0,
+                                              "turnover_bn":  267.9,
+                                              "leaders":  [
+                                                              {
+                                                                  "id":  "4979",
+                                                                  "name":  "華星光",
+                                                                  "close":  309,
+                                                                  "chg_pct":  4.04,
+                                                                  "val_bn":  75.17
+                                                              },
+                                                              {
+                                                                  "id":  "4908",
+                                                                  "name":  "前鼎",
+                                                                  "close":  136.5,
+                                                                  "chg_pct":  -1.09,
+                                                                  "val_bn":  1.95
+                                                              },
+                                                              {
+                                                                  "id":  "3163",
+                                                                  "name":  "波若威",
+                                                                  "close":  374.5,
+                                                                  "chg_pct":  -1.32,
+                                                                  "val_bn":  56.7
                                                               }
                                                           ]
                                           },
                                           {
                                               "name":  "金融權值",
                                               "count":  8,
-                                              "avg_chg_pct":  1.05,
-                                              "advancers":  6,
-                                              "adv_ratio":  75,
+                                              "avg_chg_pct":  -2.13,
+                                              "advancers":  0,
+                                              "adv_ratio":  0,
                                               "limit_up":  0,
-                                              "turnover_bn":  384.5,
+                                              "turnover_bn":  332.3,
                                               "leaders":  [
                                                               {
                                                                   "id":  "2891",
                                                                   "name":  "中信金",
-                                                                  "close":  55.3,
-                                                                  "chg_pct":  4.73,
-                                                                  "val_bn":  133.31
+                                                                  "close":  55.1,
+                                                                  "chg_pct":  -0.36,
+                                                                  "val_bn":  124.69
                                                               },
                                                               {
-                                                                  "id":  "2885",
-                                                                  "name":  "元大金",
-                                                                  "close":  60.1,
-                                                                  "chg_pct":  2.91,
-                                                                  "val_bn":  15.83
+                                                                  "id":  "2884",
+                                                                  "name":  "玉山金",
+                                                                  "close":  38.05,
+                                                                  "chg_pct":  -0.39,
+                                                                  "val_bn":  13.68
                                                               },
                                                               {
                                                                   "id":  "2882",
                                                                   "name":  "國泰金",
-                                                                  "close":  96.5,
-                                                                  "chg_pct":  2.44,
-                                                                  "val_bn":  30.72
-                                                              }
-                                                          ]
-                                          },
-                                          {
-                                              "name":  "AI 散熱 / 水冷",
-                                              "count":  6,
-                                              "avg_chg_pct":  0.97,
-                                              "advancers":  4,
-                                              "adv_ratio":  67,
-                                              "limit_up":  0,
-                                              "turnover_bn":  241,
-                                              "leaders":  [
-                                                              {
-                                                                  "id":  "3324",
-                                                                  "name":  "雙鴻",
-                                                                  "close":  914,
-                                                                  "chg_pct":  3.16,
-                                                                  "val_bn":  43.95
-                                                              },
-                                                              {
-                                                                  "id":  "8996",
-                                                                  "name":  "高力",
-                                                                  "close":  1395,
-                                                                  "chg_pct":  2.57,
-                                                                  "val_bn":  54.8
-                                                              },
-                                                              {
-                                                                  "id":  "2421",
-                                                                  "name":  "建準",
-                                                                  "close":  124.5,
-                                                                  "chg_pct":  2.47,
-                                                                  "val_bn":  1.08
-                                                              }
-                                                          ]
-                                          },
-                                          {
-                                              "name":  "AI PCB / 載板",
-                                              "count":  8,
-                                              "avg_chg_pct":  0.7,
-                                              "advancers":  5,
-                                              "adv_ratio":  62,
-                                              "limit_up":  0,
-                                              "turnover_bn":  494.1,
-                                              "leaders":  [
-                                                              {
-                                                                  "id":  "3189",
-                                                                  "name":  "景碩",
-                                                                  "close":  431,
-                                                                  "chg_pct":  4.87,
-                                                                  "val_bn":  91.99
-                                                              },
-                                                              {
-                                                                  "id":  "3037",
-                                                                  "name":  "欣興",
-                                                                  "close":  651,
-                                                                  "chg_pct":  2.84,
-                                                                  "val_bn":  182.41
-                                                              },
-                                                              {
-                                                                  "id":  "8046",
-                                                                  "name":  "南電",
-                                                                  "close":  519,
-                                                                  "chg_pct":  2.77,
-                                                                  "val_bn":  17.6
-                                                              }
-                                                          ]
-                                          },
-                                          {
-                                              "name":  "CCL 銅箔基板",
-                                              "count":  5,
-                                              "avg_chg_pct":  -0.65,
-                                              "advancers":  2,
-                                              "adv_ratio":  40,
-                                              "limit_up":  0,
-                                              "turnover_bn":  240,
-                                              "leaders":  [
-                                                              {
-                                                                  "id":  "6274",
-                                                                  "name":  "台燿",
-                                                                  "close":  589,
-                                                                  "chg_pct":  2.26,
-                                                                  "val_bn":  13.22
-                                                              },
-                                                              {
-                                                                  "id":  "8039",
-                                                                  "name":  "台虹",
-                                                                  "close":  135,
-                                                                  "chg_pct":  1.12,
-                                                                  "val_bn":  5.18
-                                                              },
-                                                              {
-                                                                  "id":  "2383",
-                                                                  "name":  "台光電",
-                                                                  "close":  3725,
-                                                                  "chg_pct":  -1.46,
-                                                                  "val_bn":  102.71
+                                                                  "close":  95.9,
+                                                                  "chg_pct":  -0.62,
+                                                                  "val_bn":  19.65
                                                               }
                                                           ]
                                           },
                                           {
                                               "name":  "高階玻纖布/銅箔",
                                               "count":  6,
-                                              "avg_chg_pct":  -1.28,
-                                              "advancers":  1,
-                                              "adv_ratio":  17,
+                                              "avg_chg_pct":  -2.9,
+                                              "advancers":  0,
+                                              "adv_ratio":  0,
                                               "limit_up":  0,
-                                              "turnover_bn":  121.7,
+                                              "turnover_bn":  112.8,
                                               "leaders":  [
                                                               {
                                                                   "id":  "4989",
                                                                   "name":  "榮科",
-                                                                  "close":  37.95,
-                                                                  "chg_pct":  0.53,
-                                                                  "val_bn":  0.55
+                                                                  "close":  37.3,
+                                                                  "chg_pct":  -1.71,
+                                                                  "val_bn":  0.59
                                                               },
                                                               {
                                                                   "id":  "1802",
                                                                   "name":  "台玻",
-                                                                  "close":  54,
-                                                                  "chg_pct":  -0.18,
-                                                                  "val_bn":  51.87
+                                                                  "close":  53,
+                                                                  "chg_pct":  -1.85,
+                                                                  "val_bn":  53.82
                                                               },
                                                               {
-                                                                  "id":  "1815",
-                                                                  "name":  "富喬",
-                                                                  "close":  99.2,
-                                                                  "chg_pct":  -0.8,
-                                                                  "val_bn":  37.21
+                                                                  "id":  "5340",
+                                                                  "name":  "建榮",
+                                                                  "close":  66.7,
+                                                                  "chg_pct":  -2.34,
+                                                                  "val_bn":  0.64
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "半導體先進封裝 CoWoS",
+                                              "count":  8,
+                                              "avg_chg_pct":  -3.25,
+                                              "advancers":  1,
+                                              "adv_ratio":  12,
+                                              "limit_up":  0,
+                                              "turnover_bn":  663.1,
+                                              "leaders":  [
+                                                              {
+                                                                  "id":  "3680",
+                                                                  "name":  "家登",
+                                                                  "close":  378.5,
+                                                                  "chg_pct":  0.26,
+                                                                  "val_bn":  1.67
+                                                              },
+                                                              {
+                                                                  "id":  "2330",
+                                                                  "name":  "台積電",
+                                                                  "close":  2145,
+                                                                  "chg_pct":  -2.28,
+                                                                  "val_bn":  497.99
+                                                              },
+                                                              {
+                                                                  "id":  "3711",
+                                                                  "name":  "日月光投控",
+                                                                  "close":  530,
+                                                                  "chg_pct":  -3.28,
+                                                                  "val_bn":  73.47
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "AI PCB / 載板",
+                                              "count":  8,
+                                              "avg_chg_pct":  -4.46,
+                                              "advancers":  1,
+                                              "adv_ratio":  12,
+                                              "limit_up":  0,
+                                              "turnover_bn":  512.2,
+                                              "leaders":  [
+                                                              {
+                                                                  "id":  "2313",
+                                                                  "name":  "華通",
+                                                                  "close":  181,
+                                                                  "chg_pct":  0.56,
+                                                                  "val_bn":  90.46
+                                                              },
+                                                              {
+                                                                  "id":  "2368",
+                                                                  "name":  "金像電",
+                                                                  "close":  646,
+                                                                  "chg_pct":  -2.71,
+                                                                  "val_bn":  89.7
+                                                              },
+                                                              {
+                                                                  "id":  "5439",
+                                                                  "name":  "高技",
+                                                                  "close":  103.5,
+                                                                  "chg_pct":  -2.82,
+                                                                  "val_bn":  0.75
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "AI 散熱 / 水冷",
+                                              "count":  6,
+                                              "avg_chg_pct":  -5.34,
+                                              "advancers":  0,
+                                              "adv_ratio":  0,
+                                              "limit_up":  0,
+                                              "turnover_bn":  171.7,
+                                              "leaders":  [
+                                                              {
+                                                                  "id":  "2421",
+                                                                  "name":  "建準",
+                                                                  "close":  123,
+                                                                  "chg_pct":  -1.2,
+                                                                  "val_bn":  0.82
+                                                              },
+                                                              {
+                                                                  "id":  "6230",
+                                                                  "name":  "尼得科超眾",
+                                                                  "close":  77.6,
+                                                                  "chg_pct":  -2.39,
+                                                                  "val_bn":  0.02
+                                                              },
+                                                              {
+                                                                  "id":  "3653",
+                                                                  "name":  "健策",
+                                                                  "close":  4945,
+                                                                  "chg_pct":  -5.27,
+                                                                  "val_bn":  45.23
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "CCL 銅箔基板",
+                                              "count":  5,
+                                              "avg_chg_pct":  -5.48,
+                                              "advancers":  0,
+                                              "adv_ratio":  0,
+                                              "limit_up":  0,
+                                              "turnover_bn":  291.3,
+                                              "leaders":  [
+                                                              {
+                                                                  "id":  "6274",
+                                                                  "name":  "台燿",
+                                                                  "close":  565,
+                                                                  "chg_pct":  -4.07,
+                                                                  "val_bn":  12.94
+                                                              },
+                                                              {
+                                                                  "id":  "6672",
+                                                                  "name":  "騰輝電子-KY",
+                                                                  "close":  335.5,
+                                                                  "chg_pct":  -4.14,
+                                                                  "val_bn":  11.83
+                                                              },
+                                                              {
+                                                                  "id":  "6213",
+                                                                  "name":  "聯茂",
+                                                                  "close":  435.5,
+                                                                  "chg_pct":  -5.02,
+                                                                  "val_bn":  99.33
                                                               }
                                                           ]
                                           }
                                       ],
                            "top_industries":  [
                                                   {
-                                                      "industry":  "資訊服務業",
-                                                      "count":  39,
-                                                      "avg_chg_pct":  4.66,
-                                                      "advancers":  32,
-                                                      "adv_ratio":  82,
+                                                      "industry":  "數位雲端類",
+                                                      "count":  24,
+                                                      "avg_chg_pct":  2.22,
+                                                      "advancers":  16,
+                                                      "adv_ratio":  67,
+                                                      "limit_up":  4,
+                                                      "turnover_bn":  54.5,
+                                                      "leaders":  [
+                                                                      {
+                                                                          "id":  "7805",
+                                                                          "name":  "威聯通",
+                                                                          "close":  436.5,
+                                                                          "chg_pct":  9.95,
+                                                                          "val_bn":  0.64
+                                                                      },
+                                                                      {
+                                                                          "id":  "8477",
+                                                                          "name":  "創業家",
+                                                                          "close":  15,
+                                                                          "chg_pct":  9.89,
+                                                                          "val_bn":  0.01
+                                                                      },
+                                                                      {
+                                                                          "id":  "6865",
+                                                                          "name":  "偉康科技",
+                                                                          "close":  60.1,
+                                                                          "chg_pct":  9.87,
+                                                                          "val_bn":  1.01
+                                                                      }
+                                                                  ]
+                                                  },
+                                                  {
+                                                      "industry":  "通信網路業",
+                                                      "count":  56,
+                                                      "avg_chg_pct":  2.05,
+                                                      "advancers":  35,
+                                                      "adv_ratio":  62,
                                                       "limit_up":  7,
-                                                      "turnover_bn":  75.4,
+                                                      "turnover_bn":  644.1,
+                                                      "leaders":  [
+                                                                      {
+                                                                          "id":  "3664",
+                                                                          "name":  "安瑞-KY",
+                                                                          "close":  7.04,
+                                                                          "chg_pct":  10,
+                                                                          "val_bn":  0.01
+                                                                      },
+                                                                      {
+                                                                          "id":  "8089",
+                                                                          "name":  "康全電訊",
+                                                                          "close":  26.05,
+                                                                          "chg_pct":  9.92,
+                                                                          "val_bn":  0.51
+                                                                      },
+                                                                      {
+                                                                          "id":  "5388",
+                                                                          "name":  "中磊",
+                                                                          "close":  93.2,
+                                                                          "chg_pct":  9.91,
+                                                                          "val_bn":  38.12
+                                                                      }
+                                                                  ]
+                                                  },
+                                                  {
+                                                      "industry":  "資訊服務業",
+                                                      "count":  41,
+                                                      "avg_chg_pct":  1.53,
+                                                      "advancers":  24,
+                                                      "adv_ratio":  59,
+                                                      "limit_up":  7,
+                                                      "turnover_bn":  88.2,
                                                       "leaders":  [
                                                                       {
                                                                           "id":  "7801",
                                                                           "name":  "華芸科技",
-                                                                          "close":  71.1,
-                                                                          "chg_pct":  54.57,
-                                                                          "val_bn":  0.53
-                                                                      },
-                                                                      {
-                                                                          "id":  "6240",
-                                                                          "name":  "松崗",
-                                                                          "close":  26.95,
-                                                                          "chg_pct":  10,
-                                                                          "val_bn":  0.03
+                                                                          "close":  91.5,
+                                                                          "chg_pct":  28.69,
+                                                                          "val_bn":  0.94
                                                                       },
                                                                       {
                                                                           "id":  "5212",
                                                                           "name":  "凌網",
-                                                                          "close":  64,
-                                                                          "chg_pct":  9.97,
-                                                                          "val_bn":  0.66
+                                                                          "close":  70.4,
+                                                                          "chg_pct":  10,
+                                                                          "val_bn":  1.35
+                                                                      },
+                                                                      {
+                                                                          "id":  "6898",
+                                                                          "name":  "程曦資訊",
+                                                                          "close":  73.7,
+                                                                          "chg_pct":  10,
+                                                                          "val_bn":  0.27
+                                                                      }
+                                                                  ]
+                                                  },
+                                                  {
+                                                      "industry":  "綠能環保類",
+                                                      "count":  16,
+                                                      "avg_chg_pct":  0.9,
+                                                      "advancers":  9,
+                                                      "adv_ratio":  56,
+                                                      "limit_up":  0,
+                                                      "turnover_bn":  1,
+                                                      "leaders":  [
+                                                                      {
+                                                                          "id":  "3713",
+                                                                          "name":  "新晶投控",
+                                                                          "close":  13.55,
+                                                                          "chg_pct":  5.86,
+                                                                          "val_bn":  0.01
+                                                                      },
+                                                                      {
+                                                                          "id":  "5432",
+                                                                          "name":  "新門",
+                                                                          "close":  153.5,
+                                                                          "chg_pct":  4.42,
+                                                                          "val_bn":  0.45
+                                                                      },
+                                                                      {
+                                                                          "id":  "6692",
+                                                                          "name":  "進能服",
+                                                                          "close":  20.2,
+                                                                          "chg_pct":  3.86,
+                                                                          "val_bn":  0
+                                                                      }
+                                                                  ]
+                                                  },
+                                                  {
+                                                      "industry":  "生技醫療業",
+                                                      "count":  144,
+                                                      "avg_chg_pct":  0.89,
+                                                      "advancers":  83,
+                                                      "adv_ratio":  58,
+                                                      "limit_up":  6,
+                                                      "turnover_bn":  74.3,
+                                                      "leaders":  [
+                                                                      {
+                                                                          "id":  "4174",
+                                                                          "name":  "浩鼎",
+                                                                          "close":  132.5,
+                                                                          "chg_pct":  9.96,
+                                                                          "val_bn":  2.4
+                                                                      },
+                                                                      {
+                                                                          "id":  "4726",
+                                                                          "name":  "永昕",
+                                                                          "close":  22.7,
+                                                                          "chg_pct":  9.93,
+                                                                          "val_bn":  0.1
+                                                                      },
+                                                                      {
+                                                                          "id":  "4147",
+                                                                          "name":  "中裕",
+                                                                          "close":  69.8,
+                                                                          "chg_pct":  9.92,
+                                                                          "val_bn":  3.92
+                                                                      }
+                                                                  ]
+                                                  },
+                                                  {
+                                                      "industry":  "貿易百貨",
+                                                      "count":  18,
+                                                      "avg_chg_pct":  0.74,
+                                                      "advancers":  8,
+                                                      "adv_ratio":  44,
+                                                      "limit_up":  0,
+                                                      "turnover_bn":  4.3,
+                                                      "leaders":  [
+                                                                      {
+                                                                          "id":  "5907",
+                                                                          "name":  "大洋-KY",
+                                                                          "close":  3.65,
+                                                                          "chg_pct":  7.35,
+                                                                          "val_bn":  0.06
+                                                                      },
+                                                                      {
+                                                                          "id":  "2939",
+                                                                          "name":  "永邑-KY",
+                                                                          "close":  32.1,
+                                                                          "chg_pct":  2.39,
+                                                                          "val_bn":  0.05
+                                                                      },
+                                                                      {
+                                                                          "id":  "2929",
+                                                                          "name":  "淘帝-KY",
+                                                                          "close":  5.73,
+                                                                          "chg_pct":  1.6,
+                                                                          "val_bn":  0
+                                                                      }
+                                                                  ]
+                                                  },
+                                                  {
+                                                      "industry":  "汽車工業",
+                                                      "count":  42,
+                                                      "avg_chg_pct":  0.71,
+                                                      "advancers":  24,
+                                                      "adv_ratio":  57,
+                                                      "limit_up":  1,
+                                                      "turnover_bn":  14.7,
+                                                      "leaders":  [
+                                                                      {
+                                                                          "id":  "2233",
+                                                                          "name":  "宇隆",
+                                                                          "close":  123,
+                                                                          "chg_pct":  9.82,
+                                                                          "val_bn":  2.75
+                                                                      },
+                                                                      {
+                                                                          "id":  "1563",
+                                                                          "name":  "巧新",
+                                                                          "close":  55.7,
+                                                                          "chg_pct":  7.12,
+                                                                          "val_bn":  0.6
+                                                                      },
+                                                                      {
+                                                                          "id":  "6605",
+                                                                          "name":  "帝寶",
+                                                                          "close":  135.5,
+                                                                          "chg_pct":  3.44,
+                                                                          "val_bn":  0.63
                                                                       }
                                                                   ]
                                                   },
                                                   {
                                                       "industry":  "數位雲端",
                                                       "count":  13,
-                                                      "avg_chg_pct":  3.77,
-                                                      "advancers":  11,
-                                                      "adv_ratio":  85,
+                                                      "avg_chg_pct":  0.66,
+                                                      "advancers":  4,
+                                                      "adv_ratio":  31,
                                                       "limit_up":  2,
-                                                      "turnover_bn":  38.9,
+                                                      "turnover_bn":  88.3,
                                                       "leaders":  [
                                                                       {
                                                                           "id":  "7823",
                                                                           "name":  "奧義賽博-KY創",
-                                                                          "close":  110,
+                                                                          "close":  121,
                                                                           "chg_pct":  10,
-                                                                          "val_bn":  0.27
+                                                                          "val_bn":  0.12
+                                                                      },
+                                                                      {
+                                                                          "id":  "6902",
+                                                                          "name":  "GOGOLOOK",
+                                                                          "close":  141,
+                                                                          "chg_pct":  9.73,
+                                                                          "val_bn":  1.75
                                                                       },
                                                                       {
                                                                           "id":  "7765",
                                                                           "name":  "中華資安",
-                                                                          "close":  567,
-                                                                          "chg_pct":  9.88,
-                                                                          "val_bn":  33.06
-                                                                      },
-                                                                      {
-                                                                          "id":  "6614",
-                                                                          "name":  "資拓宏宇",
-                                                                          "close":  83.9,
-                                                                          "chg_pct":  7.43,
-                                                                          "val_bn":  2.78
-                                                                      }
-                                                                  ]
-                                                  },
-                                                  {
-                                                      "industry":  "通信網路業",
-                                                      "count":  55,
-                                                      "avg_chg_pct":  3.34,
-                                                      "advancers":  40,
-                                                      "adv_ratio":  73,
-                                                      "limit_up":  12,
-                                                      "turnover_bn":  330.9,
-                                                      "leaders":  [
-                                                                      {
-                                                                          "id":  "6245",
-                                                                          "name":  "立端",
-                                                                          "close":  154,
-                                                                          "chg_pct":  10,
-                                                                          "val_bn":  2.99
-                                                                      },
-                                                                      {
-                                                                          "id":  "3163",
-                                                                          "name":  "波若威",
-                                                                          "close":  379.5,
-                                                                          "chg_pct":  10,
-                                                                          "val_bn":  14.91
-                                                                      },
-                                                                      {
-                                                                          "id":  "4979",
-                                                                          "name":  "華星光",
-                                                                          "close":  297,
-                                                                          "chg_pct":  10,
-                                                                          "val_bn":  14.79
-                                                                      }
-                                                                  ]
-                                                  },
-                                                  {
-                                                      "industry":  "電子工業",
-                                                      "count":  250,
-                                                      "avg_chg_pct":  3.18,
-                                                      "advancers":  223,
-                                                      "adv_ratio":  89,
-                                                      "limit_up":  16,
-                                                      "turnover_bn":  3479.6,
-                                                      "leaders":  [
-                                                                      {
-                                                                          "id":  "7843",
-                                                                          "name":  "英柏得",
-                                                                          "close":  44.3,
-                                                                          "chg_pct":  13.3,
-                                                                          "val_bn":  0.32
-                                                                      },
-                                                                      {
-                                                                          "id":  "6183",
-                                                                          "name":  "關貿",
-                                                                          "close":  115.5,
-                                                                          "chg_pct":  10,
-                                                                          "val_bn":  1.91
-                                                                      },
-                                                                      {
-                                                                          "id":  "5388",
-                                                                          "name":  "中磊",
-                                                                          "close":  84.8,
-                                                                          "chg_pct":  9.99,
-                                                                          "val_bn":  8.88
-                                                                      }
-                                                                  ]
-                                                  },
-                                                  {
-                                                      "industry":  "數位雲端類",
-                                                      "count":  24,
-                                                      "avg_chg_pct":  2.94,
-                                                      "advancers":  14,
-                                                      "adv_ratio":  58,
-                                                      "limit_up":  6,
-                                                      "turnover_bn":  37.9,
-                                                      "leaders":  [
-                                                                      {
-                                                                          "id":  "7805",
-                                                                          "name":  "威聯通",
-                                                                          "close":  397,
-                                                                          "chg_pct":  9.97,
-                                                                          "val_bn":  0.57
-                                                                      },
-                                                                      {
-                                                                          "id":  "6865",
-                                                                          "name":  "偉康科技",
-                                                                          "close":  54.7,
-                                                                          "chg_pct":  9.95,
-                                                                          "val_bn":  0.2
-                                                                      },
-                                                                      {
-                                                                          "id":  "6690",
-                                                                          "name":  "安碁資訊",
-                                                                          "close":  366,
-                                                                          "chg_pct":  9.91,
-                                                                          "val_bn":  18.44
-                                                                      }
-                                                                  ]
-                                                  },
-                                                  {
-                                                      "industry":  "半導體業",
-                                                      "count":  125,
-                                                      "avg_chg_pct":  2.55,
-                                                      "advancers":  103,
-                                                      "adv_ratio":  82,
-                                                      "limit_up":  4,
-                                                      "turnover_bn":  718.8,
-                                                      "leaders":  [
-                                                                      {
-                                                                          "id":  "7872",
-                                                                          "name":  "登豐",
-                                                                          "close":  33.2,
-                                                                          "chg_pct":  22.96,
-                                                                          "val_bn":  0.17
-                                                                      },
-                                                                      {
-                                                                          "id":  "3259",
-                                                                          "name":  "鑫創",
-                                                                          "close":  9.17,
-                                                                          "chg_pct":  9.95,
-                                                                          "val_bn":  0
-                                                                      },
-                                                                      {
-                                                                          "id":  "3529",
-                                                                          "name":  "力旺",
-                                                                          "close":  3815,
-                                                                          "chg_pct":  9.94,
-                                                                          "val_bn":  64.66
+                                                                          "close":  614,
+                                                                          "chg_pct":  8.29,
+                                                                          "val_bn":  81.99
                                                                       }
                                                                   ]
                                                   },
                                                   {
                                                       "industry":  "航運業",
-                                                      "count":  33,
-                                                      "avg_chg_pct":  2.49,
-                                                      "advancers":  29,
-                                                      "adv_ratio":  88,
+                                                      "count":  34,
+                                                      "avg_chg_pct":  0.66,
+                                                      "advancers":  19,
+                                                      "adv_ratio":  56,
                                                       "limit_up":  0,
-                                                      "turnover_bn":  124.5,
+                                                      "turnover_bn":  84.4,
                                                       "leaders":  [
                                                                       {
-                                                                          "id":  "2605",
-                                                                          "name":  "新興",
-                                                                          "close":  32.35,
-                                                                          "chg_pct":  8.56,
-                                                                          "val_bn":  2
+                                                                          "id":  "6753",
+                                                                          "name":  "龍德造船",
+                                                                          "close":  125,
+                                                                          "chg_pct":  5.04,
+                                                                          "val_bn":  2.18
                                                                       },
                                                                       {
-                                                                          "id":  "2618",
-                                                                          "name":  "長榮航",
-                                                                          "close":  47.65,
-                                                                          "chg_pct":  5.77,
-                                                                          "val_bn":  37.31
+                                                                          "id":  "2634",
+                                                                          "name":  "漢翔",
+                                                                          "close":  56.6,
+                                                                          "chg_pct":  3.47,
+                                                                          "val_bn":  9.58
                                                                       },
                                                                       {
-                                                                          "id":  "2615",
-                                                                          "name":  "萬海",
-                                                                          "close":  104,
-                                                                          "chg_pct":  5.58,
-                                                                          "val_bn":  13.75
+                                                                          "id":  "5608",
+                                                                          "name":  "四維航",
+                                                                          "close":  15.1,
+                                                                          "chg_pct":  3.42,
+                                                                          "val_bn":  0.29
                                                                       }
                                                                   ]
                                                   },
                                                   {
-                                                      "industry":  "電腦及週邊設備業",
-                                                      "count":  102,
-                                                      "avg_chg_pct":  2.14,
-                                                      "advancers":  75,
-                                                      "adv_ratio":  74,
-                                                      "limit_up":  4,
-                                                      "turnover_bn":  734.9,
+                                                      "industry":  "化學工業",
+                                                      "count":  21,
+                                                      "avg_chg_pct":  0.64,
+                                                      "advancers":  10,
+                                                      "adv_ratio":  48,
+                                                      "limit_up":  1,
+                                                      "turnover_bn":  7.4,
                                                       "leaders":  [
                                                                       {
-                                                                          "id":  "3005",
-                                                                          "name":  "神基",
-                                                                          "close":  121,
-                                                                          "chg_pct":  10,
-                                                                          "val_bn":  10.56
+                                                                          "id":  "4741",
+                                                                          "name":  "泓瀚",
+                                                                          "close":  36.7,
+                                                                          "chg_pct":  9.88,
+                                                                          "val_bn":  0.12
                                                                       },
                                                                       {
-                                                                          "id":  "2395",
-                                                                          "name":  "研華",
-                                                                          "close":  853,
-                                                                          "chg_pct":  9.92,
-                                                                          "val_bn":  93.19
+                                                                          "id":  "4755",
+                                                                          "name":  "三福化",
+                                                                          "close":  113,
+                                                                          "chg_pct":  5.12,
+                                                                          "val_bn":  0.44
                                                                       },
                                                                       {
-                                                                          "id":  "6166",
-                                                                          "name":  "凌華",
-                                                                          "close":  139.5,
-                                                                          "chg_pct":  9.84,
-                                                                          "val_bn":  19.34
+                                                                          "id":  "4772",
+                                                                          "name":  "台特化",
+                                                                          "close":  178.5,
+                                                                          "chg_pct":  2.29,
+                                                                          "val_bn":  0.64
                                                                       }
                                                                   ]
                                                   },
                                                   {
-                                                      "industry":  "其他電子業",
-                                                      "count":  8,
-                                                      "avg_chg_pct":  2.01,
-                                                      "advancers":  7,
-                                                      "adv_ratio":  88,
+                                                      "industry":  "居家生活",
+                                                      "count":  12,
+                                                      "avg_chg_pct":  0.55,
+                                                      "advancers":  6,
+                                                      "adv_ratio":  50,
                                                       "limit_up":  0,
-                                                      "turnover_bn":  5.6,
+                                                      "turnover_bn":  2.4,
                                                       "leaders":  [
                                                                       {
-                                                                          "id":  "2312",
-                                                                          "name":  "金寶",
-                                                                          "close":  24.8,
-                                                                          "chg_pct":  4.86,
-                                                                          "val_bn":  3.23
+                                                                          "id":  "8482",
+                                                                          "name":  "商億-KY",
+                                                                          "close":  48,
+                                                                          "chg_pct":  6.43,
+                                                                          "val_bn":  0
                                                                       },
                                                                       {
-                                                                          "id":  "2390",
-                                                                          "name":  "云辰",
-                                                                          "close":  8.92,
-                                                                          "chg_pct":  4.33,
-                                                                          "val_bn":  0.03
+                                                                          "id":  "6754",
+                                                                          "name":  "匯僑設計",
+                                                                          "close":  40.75,
+                                                                          "chg_pct":  2.77,
+                                                                          "val_bn":  0.01
                                                                       },
                                                                       {
-                                                                          "id":  "6743",
-                                                                          "name":  "安普新",
-                                                                          "close":  35.4,
-                                                                          "chg_pct":  3.81,
-                                                                          "val_bn":  0.49
-                                                                      }
-                                                                  ]
-                                                  },
-                                                  {
-                                                      "industry":  "化學生技醫療",
-                                                      "count":  32,
-                                                      "avg_chg_pct":  1.74,
-                                                      "advancers":  28,
-                                                      "adv_ratio":  88,
-                                                      "limit_up":  0,
-                                                      "turnover_bn":  33.4,
-                                                      "leaders":  [
-                                                                      {
-                                                                          "id":  "4763",
-                                                                          "name":  "材料*-KY",
-                                                                          "close":  32.7,
-                                                                          "chg_pct":  5.65,
-                                                                          "val_bn":  3
-                                                                      },
-                                                                      {
-                                                                          "id":  "6446",
-                                                                          "name":  "藥華藥",
-                                                                          "close":  1290,
-                                                                          "chg_pct":  5.31,
-                                                                          "val_bn":  23.01
-                                                                      },
-                                                                      {
-                                                                          "id":  "6534",
-                                                                          "name":  "正瀚-創",
-                                                                          "close":  75.8,
-                                                                          "chg_pct":  4.84,
-                                                                          "val_bn":  0.04
-                                                                      }
-                                                                  ]
-                                                  },
-                                                  {
-                                                      "industry":  "金融業",
-                                                      "count":  9,
-                                                      "avg_chg_pct":  1.68,
-                                                      "advancers":  8,
-                                                      "adv_ratio":  89,
-                                                      "limit_up":  0,
-                                                      "turnover_bn":  0.8,
-                                                      "leaders":  [
-                                                                      {
-                                                                          "id":  "5864",
-                                                                          "name":  "致和證",
-                                                                          "close":  20.5,
-                                                                          "chg_pct":  3.27,
-                                                                          "val_bn":  0.23
-                                                                      },
-                                                                      {
-                                                                          "id":  "6021",
-                                                                          "name":  "美好證",
-                                                                          "close":  39.2,
-                                                                          "chg_pct":  2.75,
-                                                                          "val_bn":  0.03
-                                                                      },
-                                                                      {
-                                                                          "id":  "6016",
-                                                                          "name":  "康和證",
-                                                                          "close":  15.55,
-                                                                          "chg_pct":  2.64,
+                                                                          "id":  "7867",
+                                                                          "name":  "特力屋",
+                                                                          "close":  48.2,
+                                                                          "chg_pct":  2.12,
                                                                           "val_bn":  0.15
                                                                       }
                                                                   ]
                                                   },
                                                   {
-                                                      "industry":  "其他電子類",
-                                                      "count":  49,
-                                                      "avg_chg_pct":  1.41,
-                                                      "advancers":  38,
-                                                      "adv_ratio":  78,
-                                                      "limit_up":  1,
-                                                      "turnover_bn":  63.6,
+                                                      "industry":  "電機機械",
+                                                      "count":  97,
+                                                      "avg_chg_pct":  0.47,
+                                                      "advancers":  52,
+                                                      "adv_ratio":  54,
+                                                      "limit_up":  2,
+                                                      "turnover_bn":  372.7,
                                                       "leaders":  [
                                                                       {
-                                                                          "id":  "7825",
-                                                                          "name":  "和亞智慧",
-                                                                          "close":  42.35,
-                                                                          "chg_pct":  10,
-                                                                          "val_bn":  0.03
+                                                                          "id":  "4555",
+                                                                          "name":  "氣立",
+                                                                          "close":  38.75,
+                                                                          "chg_pct":  9.93,
+                                                                          "val_bn":  0.15
                                                                       },
                                                                       {
-                                                                          "id":  "5489",
-                                                                          "name":  "彩富",
-                                                                          "close":  44.6,
-                                                                          "chg_pct":  6.44,
-                                                                          "val_bn":  0.09
+                                                                          "id":  "7750",
+                                                                          "name":  "新代",
+                                                                          "close":  1790,
+                                                                          "chg_pct":  9.82,
+                                                                          "val_bn":  34.91
                                                                       },
                                                                       {
-                                                                          "id":  "5536",
-                                                                          "name":  "聖暉*",
-                                                                          "close":  715,
-                                                                          "chg_pct":  4.69,
-                                                                          "val_bn":  5.35
+                                                                          "id":  "1597",
+                                                                          "name":  "直得",
+                                                                          "close":  135.5,
+                                                                          "chg_pct":  8.4,
+                                                                          "val_bn":  9.9
                                                                       }
                                                                   ]
                                                   }
                                               ],
                            "bottom_industries":  [
                                                      {
-                                                         "industry":  "居家生活類",
-                                                         "count":  24,
-                                                         "avg_chg_pct":  -0.01,
-                                                         "advancers":  15,
-                                                         "adv_ratio":  62,
-                                                         "limit_up":  1,
-                                                         "turnover_bn":  1.5,
+                                                         "industry":  "金融保險",
+                                                         "count":  31,
+                                                         "avg_chg_pct":  -1.09,
+                                                         "advancers":  5,
+                                                         "adv_ratio":  16,
+                                                         "limit_up":  0,
+                                                         "turnover_bn":  409.3,
                                                          "leaders":  [
                                                                          {
-                                                                             "id":  "2230",
-                                                                             "name":  "泰茂",
-                                                                             "close":  16.4,
-                                                                             "chg_pct":  9.7,
+                                                                             "id":  "2852",
+                                                                             "name":  "第一保",
+                                                                             "close":  28,
+                                                                             "chg_pct":  0.9,
+                                                                             "val_bn":  0.05
+                                                                         },
+                                                                         {
+                                                                             "id":  "2836",
+                                                                             "name":  "高雄銀",
+                                                                             "close":  11.15,
+                                                                             "chg_pct":  0.45,
+                                                                             "val_bn":  0.1
+                                                                         },
+                                                                         {
+                                                                             "id":  "6024",
+                                                                             "name":  "群益期",
+                                                                             "close":  56.2,
+                                                                             "chg_pct":  0.36,
+                                                                             "val_bn":  0.08
+                                                                         }
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "industry":  "金融業",
+                                                         "count":  9,
+                                                         "avg_chg_pct":  -0.88,
+                                                         "advancers":  1,
+                                                         "adv_ratio":  11,
+                                                         "limit_up":  0,
+                                                         "turnover_bn":  0.7,
+                                                         "leaders":  [
+                                                                         {
+                                                                             "id":  "6021",
+                                                                             "name":  "美好證",
+                                                                             "close":  39.3,
+                                                                             "chg_pct":  0.26,
                                                                              "val_bn":  0.02
                                                                          },
                                                                          {
-                                                                             "id":  "3067",
-                                                                             "name":  "全域",
-                                                                             "close":  15.65,
-                                                                             "chg_pct":  2.96,
-                                                                             "val_bn":  0
+                                                                             "id":  "6026",
+                                                                             "name":  "福邦證",
+                                                                             "close":  14.05,
+                                                                             "chg_pct":  0,
+                                                                             "val_bn":  0.04
                                                                          },
                                                                          {
-                                                                             "id":  "2947",
-                                                                             "name":  "振宇五金",
-                                                                             "close":  56.8,
-                                                                             "chg_pct":  2.9,
-                                                                             "val_bn":  0.01
+                                                                             "id":  "6023",
+                                                                             "name":  "元大期",
+                                                                             "close":  84.5,
+                                                                             "chg_pct":  -0.12,
+                                                                             "val_bn":  0.19
                                                                          }
                                                                      ]
                                                      },
                                                      {
-                                                         "industry":  "電器電纜",
-                                                         "count":  17,
-                                                         "avg_chg_pct":  0.35,
-                                                         "advancers":  9,
-                                                         "adv_ratio":  53,
+                                                         "industry":  "水泥工業",
+                                                         "count":  7,
+                                                         "avg_chg_pct":  -0.7,
+                                                         "advancers":  1,
+                                                         "adv_ratio":  14,
                                                          "limit_up":  0,
-                                                         "turnover_bn":  4.7,
+                                                         "turnover_bn":  3.3,
                                                          "leaders":  [
                                                                          {
-                                                                             "id":  "1604",
-                                                                             "name":  "聲寶",
-                                                                             "close":  21.05,
-                                                                             "chg_pct":  2.68,
-                                                                             "val_bn":  0.03
+                                                                             "id":  "1108",
+                                                                             "name":  "幸福",
+                                                                             "close":  10.5,
+                                                                             "chg_pct":  0.96,
+                                                                             "val_bn":  0.02
                                                                          },
                                                                          {
-                                                                             "id":  "1605",
-                                                                             "name":  "華新",
-                                                                             "close":  29.6,
-                                                                             "chg_pct":  2.42,
-                                                                             "val_bn":  3.3
-                                                                         },
-                                                                         {
-                                                                             "id":  "1618",
-                                                                             "name":  "合機",
-                                                                             "close":  30.5,
-                                                                             "chg_pct":  2.35,
-                                                                             "val_bn":  0.07
-                                                                         }
-                                                                     ]
-                                                     },
-                                                     {
-                                                         "industry":  "電機機械",
-                                                         "count":  102,
-                                                         "avg_chg_pct":  0.36,
-                                                         "advancers":  57,
-                                                         "adv_ratio":  56,
-                                                         "limit_up":  3,
-                                                         "turnover_bn":  387.6,
-                                                         "leaders":  [
-                                                                         {
-                                                                             "id":  "4565",
-                                                                             "name":  "宏偉",
-                                                                             "close":  93,
-                                                                             "chg_pct":  10.19,
-                                                                             "val_bn":  0.43
-                                                                         },
-                                                                         {
-                                                                             "id":  "2049",
-                                                                             "name":  "上銀",
-                                                                             "close":  382.5,
-                                                                             "chg_pct":  9.91,
-                                                                             "val_bn":  93.53
-                                                                         },
-                                                                         {
-                                                                             "id":  "4534",
-                                                                             "name":  "慶騰",
-                                                                             "close":  29.6,
-                                                                             "chg_pct":  9.83,
-                                                                             "val_bn":  0.07
-                                                                         }
-                                                                     ]
-                                                     },
-                                                     {
-                                                         "industry":  "運動休閒",
-                                                         "count":  18,
-                                                         "avg_chg_pct":  0.42,
-                                                         "advancers":  10,
-                                                         "adv_ratio":  56,
-                                                         "limit_up":  0,
-                                                         "turnover_bn":  16.2,
-                                                         "leaders":  [
-                                                                         {
-                                                                             "id":  "1736",
-                                                                             "name":  "喬山",
-                                                                             "close":  113.5,
-                                                                             "chg_pct":  7.08,
-                                                                             "val_bn":  0.58
-                                                                         },
-                                                                         {
-                                                                             "id":  "1432",
-                                                                             "name":  "大魯閣",
-                                                                             "close":  13.25,
-                                                                             "chg_pct":  1.53,
+                                                                             "id":  "1110",
+                                                                             "name":  "東泥",
+                                                                             "close":  14.6,
+                                                                             "chg_pct":  0,
                                                                              "val_bn":  0.01
                                                                          },
                                                                          {
-                                                                             "id":  "4536",
-                                                                             "name":  "拓凱",
-                                                                             "close":  139.5,
-                                                                             "chg_pct":  1.45,
-                                                                             "val_bn":  0.07
+                                                                             "id":  "1102",
+                                                                             "name":  "亞泥",
+                                                                             "close":  32.1,
+                                                                             "chg_pct":  -0.16,
+                                                                             "val_bn":  1.07
                                                                          }
                                                                      ]
                                                      },
                                                      {
-                                                         "industry":  "綠能環保類",
-                                                         "count":  19,
-                                                         "avg_chg_pct":  0.52,
-                                                         "advancers":  11,
-                                                         "adv_ratio":  58,
+                                                         "industry":  "建材營造",
+                                                         "count":  86,
+                                                         "avg_chg_pct":  -0.6,
+                                                         "advancers":  23,
+                                                         "adv_ratio":  27,
                                                          "limit_up":  0,
-                                                         "turnover_bn":  1,
+                                                         "turnover_bn":  20.4,
                                                          "leaders":  [
                                                                          {
-                                                                             "id":  "5432",
-                                                                             "name":  "新門",
-                                                                             "close":  147,
-                                                                             "chg_pct":  4.63,
-                                                                             "val_bn":  0.33
+                                                                             "id":  "2548",
+                                                                             "name":  "華固",
+                                                                             "close":  110.5,
+                                                                             "chg_pct":  3.27,
+                                                                             "val_bn":  8.35
                                                                          },
                                                                          {
-                                                                             "id":  "6624",
-                                                                             "name":  "萬年清",
-                                                                             "close":  31.85,
-                                                                             "chg_pct":  4.43,
+                                                                             "id":  "6198",
+                                                                             "name":  "瑞築",
+                                                                             "close":  19.75,
+                                                                             "chg_pct":  2.86,
+                                                                             "val_bn":  0.01
+                                                                         },
+                                                                         {
+                                                                             "id":  "2543",
+                                                                             "name":  "皇昌",
+                                                                             "close":  27.8,
+                                                                             "chg_pct":  2.21,
+                                                                             "val_bn":  0.36
+                                                                         }
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "industry":  "運動休閒類",
+                                                         "count":  8,
+                                                         "avg_chg_pct":  -0.58,
+                                                         "advancers":  1,
+                                                         "adv_ratio":  12,
+                                                         "limit_up":  0,
+                                                         "turnover_bn":  0,
+                                                         "leaders":  [
+                                                                         {
+                                                                             "id":  "7811",
+                                                                             "name":  "民盛",
+                                                                             "close":  72.9,
+                                                                             "chg_pct":  0.14,
                                                                              "val_bn":  0
                                                                          },
                                                                          {
-                                                                             "id":  "4924",
-                                                                             "name":  "欣厚-KY",
-                                                                             "close":  16.5,
-                                                                             "chg_pct":  4.1,
-                                                                             "val_bn":  0.03
+                                                                             "id":  "6804",
+                                                                             "name":  "明係",
+                                                                             "close":  15.4,
+                                                                             "chg_pct":  0,
+                                                                             "val_bn":  0
+                                                                         },
+                                                                         {
+                                                                             "id":  "5348",
+                                                                             "name":  "正能量智能",
+                                                                             "close":  16.35,
+                                                                             "chg_pct":  -0.3,
+                                                                             "val_bn":  0
                                                                          }
                                                                      ]
                                                      }
                                                  ],
                            "top_movers":  [
                                               {
-                                                  "id":  "3691",
-                                                  "name":  "碩禾",
-                                                  "market":  "TPEx",
-                                                  "industry":  "光電業",
-                                                  "close":  132,
-                                                  "chg_pct":  10,
-                                                  "val_bn":  6.06
-                                              },
-                                              {
-                                                  "id":  "3005",
-                                                  "name":  "神基",
-                                                  "market":  "TWSE",
-                                                  "industry":  "電腦及週邊設備業",
-                                                  "close":  121,
-                                                  "chg_pct":  10,
-                                                  "val_bn":  10.56
-                                              },
-                                              {
-                                                  "id":  "4979",
-                                                  "name":  "華星光",
-                                                  "market":  "TPEx",
-                                                  "industry":  "通信網路業",
-                                                  "close":  297,
-                                                  "chg_pct":  10,
-                                                  "val_bn":  14.79
-                                              },
-                                              {
-                                                  "id":  "3163",
-                                                  "name":  "波若威",
-                                                  "market":  "TPEx",
-                                                  "industry":  "通信網路業",
-                                                  "close":  379.5,
-                                                  "chg_pct":  10,
-                                                  "val_bn":  14.91
-                                              },
-                                              {
-                                                  "id":  "5388",
-                                                  "name":  "中磊",
+                                                  "id":  "6526",
+                                                  "name":  "達發",
                                                   "market":  "TWSE",
                                                   "industry":  "電子工業",
-                                                  "close":  84.8,
+                                                  "close":  925,
                                                   "chg_pct":  9.99,
-                                                  "val_bn":  8.88
+                                                  "val_bn":  76.46
                                               },
                                               {
-                                                  "id":  "6263",
-                                                  "name":  "普萊德",
-                                                  "market":  "TPEx",
-                                                  "industry":  "通信網路業",
-                                                  "close":  198.5,
-                                                  "chg_pct":  9.97,
-                                                  "val_bn":  6.79
-                                              },
-                                              {
-                                                  "id":  "3450",
-                                                  "name":  "聯鈞",
+                                                  "id":  "2374",
+                                                  "name":  "佳能",
                                                   "market":  "TWSE",
                                                   "industry":  "電子工業",
-                                                  "close":  287,
-                                                  "chg_pct":  9.96,
-                                                  "val_bn":  15.85
+                                                  "close":  64,
+                                                  "chg_pct":  9.97,
+                                                  "val_bn":  14.57
                                               },
                                               {
                                                   "id":  "2379",
                                                   "name":  "瑞昱",
                                                   "market":  "TWSE",
                                                   "industry":  "電子工業",
-                                                  "close":  773,
+                                                  "close":  850,
                                                   "chg_pct":  9.96,
-                                                  "val_bn":  71.89
+                                                  "val_bn":  175.65
                                               },
                                               {
-                                                  "id":  "3529",
-                                                  "name":  "力旺",
-                                                  "market":  "TPEx",
-                                                  "industry":  "半導體業",
-                                                  "close":  3815,
-                                                  "chg_pct":  9.94,
-                                                  "val_bn":  64.66
-                                              },
-                                              {
-                                                  "id":  "6526",
-                                                  "name":  "達發",
+                                                  "id":  "6183",
+                                                  "name":  "關貿",
                                                   "market":  "TWSE",
-                                                  "industry":  "電子工業",
-                                                  "close":  841,
-                                                  "chg_pct":  9.93,
-                                                  "val_bn":  16.49
+                                                  "industry":  "資訊服務業",
+                                                  "close":  127,
+                                                  "chg_pct":  9.96,
+                                                  "val_bn":  6.07
                                               },
                                               {
-                                                  "id":  "2395",
-                                                  "name":  "研華",
-                                                  "market":  "TWSE",
-                                                  "industry":  "電腦及週邊設備業",
-                                                  "close":  853,
-                                                  "chg_pct":  9.92,
-                                                  "val_bn":  93.19
-                                              },
-                                              {
-                                                  "id":  "6285",
-                                                  "name":  "啟碁",
+                                                  "id":  "5388",
+                                                  "name":  "中磊",
                                                   "market":  "TWSE",
                                                   "industry":  "通信網路業",
-                                                  "close":  277,
-                                                  "chg_pct":  9.92,
-                                                  "val_bn":  136.31
-                                              },
-                                              {
-                                                  "id":  "6690",
-                                                  "name":  "安碁資訊",
-                                                  "market":  "TPEx",
-                                                  "industry":  "數位雲端類",
-                                                  "close":  366,
+                                                  "close":  93.2,
                                                   "chg_pct":  9.91,
-                                                  "val_bn":  18.44
+                                                  "val_bn":  38.12
                                               },
                                               {
-                                                  "id":  "2049",
-                                                  "name":  "上銀",
+                                                  "id":  "8033",
+                                                  "name":  "雷虎",
                                                   "market":  "TWSE",
-                                                  "industry":  "電機機械",
-                                                  "close":  382.5,
-                                                  "chg_pct":  9.91,
-                                                  "val_bn":  93.53
+                                                  "industry":  "其他",
+                                                  "close":  144.5,
+                                                  "chg_pct":  9.89,
+                                                  "val_bn":  9.36
                                               },
                                               {
-                                                  "id":  "6214",
-                                                  "name":  "精誠",
+                                                  "id":  "3596",
+                                                  "name":  "智易",
                                                   "market":  "TWSE",
                                                   "industry":  "電子工業",
-                                                  "close":  211,
-                                                  "chg_pct":  9.9,
-                                                  "val_bn":  6.18
+                                                  "close":  189.5,
+                                                  "chg_pct":  9.86,
+                                                  "val_bn":  27.34
+                                              },
+                                              {
+                                                  "id":  "3704",
+                                                  "name":  "合勤控",
+                                                  "market":  "TWSE",
+                                                  "industry":  "電子工業",
+                                                  "close":  55.8,
+                                                  "chg_pct":  9.84,
+                                                  "val_bn":  35.35
+                                              },
+                                              {
+                                                  "id":  "6263",
+                                                  "name":  "普萊德",
+                                                  "market":  "TPEx",
+                                                  "industry":  "通信網路業",
+                                                  "close":  218,
+                                                  "chg_pct":  9.82,
+                                                  "val_bn":  5.64
+                                              },
+                                              {
+                                                  "id":  "7750",
+                                                  "name":  "新代",
+                                                  "market":  "TWSE",
+                                                  "industry":  "電機機械",
+                                                  "close":  1790,
+                                                  "chg_pct":  9.82,
+                                                  "val_bn":  34.91
+                                              },
+                                              {
+                                                  "id":  "4919",
+                                                  "name":  "新唐",
+                                                  "market":  "TWSE",
+                                                  "industry":  "電子工業",
+                                                  "close":  123.5,
+                                                  "chg_pct":  9.78,
+                                                  "val_bn":  31.37
+                                              },
+                                              {
+                                                  "id":  "2316",
+                                                  "name":  "楠梓電",
+                                                  "market":  "TWSE",
+                                                  "industry":  "電子零組件業",
+                                                  "close":  146,
+                                                  "chg_pct":  9.77,
+                                                  "val_bn":  18.23
+                                              },
+                                              {
+                                                  "id":  "1597",
+                                                  "name":  "直得",
+                                                  "market":  "TWSE",
+                                                  "industry":  "電機機械",
+                                                  "close":  135.5,
+                                                  "chg_pct":  8.4,
+                                                  "val_bn":  9.9
+                                              },
+                                              {
+                                                  "id":  "7765",
+                                                  "name":  "中華資安",
+                                                  "market":  "TWSE",
+                                                  "industry":  "數位雲端",
+                                                  "close":  614,
+                                                  "chg_pct":  8.29,
+                                                  "val_bn":  81.99
+                                              },
+                                              {
+                                                  "id":  "5490",
+                                                  "name":  "同亨",
+                                                  "market":  "TPEx",
+                                                  "industry":  "電腦及週邊設備業",
+                                                  "close":  57.2,
+                                                  "chg_pct":  7.92,
+                                                  "val_bn":  9.21
                                               }
                                           ]
                        },
@@ -1472,28 +1472,28 @@ window.CCL_DASHBOARD_DATA = {
                          {
                              "tier":  "CCL核心",
                              "count":  4,
-                             "avg_score":  72.5,
+                             "avg_score":  69.2,
                              "avg_yoy":  177.9,
                              "avg_gm":  38,
-                             "avg_chg":  -1.09,
-                             "leader":  "6213 聯茂"
+                             "avg_chg":  -5.56,
+                             "leader":  "6672 騰輝電子-KY"
                          },
                          {
                              "tier":  "上游材料",
                              "count":  4,
-                             "avg_score":  57.8,
+                             "avg_score":  57,
                              "avg_yoy":  66.3,
                              "avg_gm":  33.4,
-                             "avg_chg":  -1.72,
+                             "avg_chg":  -2.93,
                              "leader":  "1815 富喬"
                          },
                          {
                              "tier":  "下游AIPCB",
                              "count":  4,
-                             "avg_score":  64.3,
+                             "avg_score":  61.2,
                              "avg_yoy":  41,
                              "avg_gm":  31.1,
-                             "avg_chg":  -0.28,
+                             "avg_chg":  -3.18,
                              "leader":  "3044 健鼎"
                          }
                      ],
@@ -1509,36 +1509,26 @@ window.CCL_DASHBOARD_DATA = {
                                            "DDR5記憶體模組板",
                                            "高現金殖利率與穩健ROE"
                                        ],
-                       "trade_date":  "2026-12-21",
+                       "trade_date":  "2026-12-22",
                        "price":  {
-                                     "close":  524,
-                                     "spread":  0,
-                                     "change_pct":  0,
-                                     "vol_lots":  2684,
-                                     "val_bn":  14.3,
-                                     "ma5":  510.3,
-                                     "ma20":  503.08,
-                                     "ma60":  515.88,
-                                     "ma120":  486.43,
-                                     "bias20_pct":  4.16,
-                                     "bias60_pct":  1.57,
-                                     "ret_5d":  7.93,
-                                     "ret_20d":  18.42,
-                                     "ret_60d":  0,
-                                     "rs_20d":  11.06,
+                                     "close":  502,
+                                     "spread":  -22,
+                                     "change_pct":  -4.2,
+                                     "vol_lots":  2155,
+                                     "val_bn":  11.08,
+                                     "ma5":  515.8,
+                                     "ma20":  503.85,
+                                     "ma60":  515.27,
+                                     "ma120":  486.45,
+                                     "bias20_pct":  -0.37,
+                                     "bias60_pct":  -2.58,
+                                     "ret_5d":  5.8,
+                                     "ret_20d":  3.19,
+                                     "ret_60d":  -6.86,
+                                     "rs_20d":  6.82,
                                      "high_60d":  604,
-                                     "dd_60d_pct":  -13.25,
+                                     "dd_60d_pct":  -16.89,
                                      "history_60d":  [
-                                                         {
-                                                             "date":  "2026-09-22",
-                                                             "open":  534,
-                                                             "high":  545,
-                                                             "low":  533,
-                                                             "close":  539,
-                                                             "vol":  4201,
-                                                             "ma20":  500.7,
-                                                             "ma60":  457.64
-                                                         },
                                                          {
                                                              "date":  "2026-09-23",
                                                              "open":  541,
@@ -2128,6 +2118,16 @@ window.CCL_DASHBOARD_DATA = {
                                                              "vol":  2684,
                                                              "ma20":  503.08,
                                                              "ma60":  515.88
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  518,
+                                                             "high":  536,
+                                                             "low":  500,
+                                                             "close":  502,
+                                                             "vol":  2155,
+                                                             "ma20":  503.85,
+                                                             "ma60":  515.27
                                                          }
                                                      ]
                                  },
@@ -2269,43 +2269,36 @@ window.CCL_DASHBOARD_DATA = {
                                                         ]
                                       },
                        "valuation":  {
-                                         "per":  17.67,
-                                         "annualized_pe":  11,
-                                         "pbr":  4.42,
-                                         "div_yield_pct":  2.42,
+                                         "per":  16.93,
+                                         "annualized_pe":  10.5,
+                                         "pbr":  4.23,
+                                         "div_yield_pct":  2.53,
                                          "pe_min_1y":  13.57,
                                          "pe_max_1y":  27.84,
-                                         "pe_pct_1y":  22
+                                         "pe_pct_1y":  17.1
                                      },
                        "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  36,
-                                     "trust_1d":  -202,
-                                     "dealer_1d":  45,
-                                     "total_1d":  -121,
-                                     "foreign_5d":  553,
-                                     "trust_5d":  481,
-                                     "dealer_5d":  506,
-                                     "total_5d":  1540,
-                                     "foreign_20d":  -297,
-                                     "trust_20d":  4064,
-                                     "dealer_20d":  1148,
-                                     "total_20d":  4915,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  5222,
-                                     "margin_chg_1d":  -138,
-                                     "margin_chg_5d":  -589,
-                                     "margin_usage":  3.97,
-                                     "short_bal":  29,
-                                     "short_ratio":  0.56,
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  167,
+                                     "trust_1d":  -245,
+                                     "dealer_1d":  -9,
+                                     "total_1d":  -87,
+                                     "foreign_5d":  959,
+                                     "trust_5d":  7,
+                                     "dealer_5d":  275,
+                                     "total_5d":  1241,
+                                     "foreign_20d":  185,
+                                     "trust_20d":  4264,
+                                     "dealer_20d":  1007,
+                                     "total_20d":  5456,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  5347,
+                                     "margin_chg_1d":  125,
+                                     "margin_chg_5d":  -390,
+                                     "margin_usage":  4.07,
+                                     "short_bal":  33,
+                                     "short_ratio":  0.62,
                                      "history_20d":  [
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  -315,
-                                                             "trust":  -445,
-                                                             "dealer":  133,
-                                                             "total":  -627
-                                                         },
                                                          {
                                                              "date":  "2026-11-25",
                                                              "foreign":  -654,
@@ -2438,15 +2431,22 @@ window.CCL_DASHBOARD_DATA = {
                                                              "trust":  -202,
                                                              "dealer":  45,
                                                              "total":  -121
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  167,
+                                                             "trust":  -245,
+                                                             "dealer":  -9,
+                                                             "total":  -87
                                                          }
                                                      ]
                                  },
                        "scores":  {
-                                      "total":  92.1,
+                                      "total":  83.7,
                                       "fundamental":  31.7,
-                                      "valuation":  18.2,
+                                      "valuation":  18.6,
                                       "chips":  23,
-                                      "technical":  19.2,
+                                      "technical":  10.4,
                                       "grade":  "A+ 強力關注"
                                   },
                        "tags":  [
@@ -2457,1937 +2457,10 @@ window.CCL_DASHBOARD_DATA = {
                                     "外資投信同買",
                                     "融資減肥清洗",
                                     "強於大盤(RS+)",
-                                    "年化PE\u003c20x"
-                                ],
-                       "rank":  1
-                   },
-                   {
-                       "id":  "6213",
-                       "name":  "聯茂",
-                       "market":  "TWSE",
-                       "tier":  "CCL核心",
-                       "role":  "漲價受惠與M7/M8升級黑馬（毛利率跳升彈性最大）",
-                       "key_drivers":  [
-                                           "中低階與高階板材全面漲價",
-                                           "M7/M8伺服器材料升級",
-                                           "泰國新廠量產",
-                                           "AI伺服器滲透率提升"
-                                       ],
-                       "trade_date":  "2026-12-21",
-                       "price":  {
-                                     "close":  458.5,
-                                     "spread":  -12.5,
-                                     "change_pct":  -2.65,
-                                     "vol_lots":  22996,
-                                     "val_bn":  106.15,
-                                     "ma5":  469,
-                                     "ma20":  478.9,
-                                     "ma60":  586.23,
-                                     "ma120":  507.08,
-                                     "bias20_pct":  -4.26,
-                                     "bias60_pct":  -21.79,
-                                     "ret_5d":  6.63,
-                                     "ret_20d":  17.26,
-                                     "ret_60d":  -15.41,
-                                     "rs_20d":  9.9,
-                                     "high_60d":  885,
-                                     "dd_60d_pct":  -48.19,
-                                     "history_60d":  [
-                                                         {
-                                                             "date":  "2026-09-22",
-                                                             "open":  545,
-                                                             "high":  574,
-                                                             "low":  539,
-                                                             "close":  543,
-                                                             "vol":  21327,
-                                                             "ma20":  531.7,
-                                                             "ma60":  431.24
-                                                         },
-                                                         {
-                                                             "date":  "2026-09-23",
-                                                             "open":  542,
-                                                             "high":  547,
-                                                             "low":  525,
-                                                             "close":  541,
-                                                             "vol":  11528,
-                                                             "ma20":  529.6,
-                                                             "ma60":  434.08
-                                                         },
-                                                         {
-                                                             "date":  "2026-09-24",
-                                                             "open":  595,
-                                                             "high":  595,
-                                                             "low":  592,
-                                                             "close":  595,
-                                                             "vol":  16800,
-                                                             "ma20":  531.2,
-                                                             "ma60":  438
-                                                         },
-                                                         {
-                                                             "date":  "2026-09-29",
-                                                             "open":  620,
-                                                             "high":  628,
-                                                             "low":  588,
-                                                             "close":  620,
-                                                             "vol":  27479,
-                                                             "ma20":  533.1,
-                                                             "ma60":  442.36
-                                                         },
-                                                         {
-                                                             "date":  "2026-09-30",
-                                                             "open":  624,
-                                                             "high":  649,
-                                                             "low":  622,
-                                                             "close":  623,
-                                                             "vol":  23593,
-                                                             "ma20":  536.85,
-                                                             "ma60":  446.18
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-01",
-                                                             "open":  623,
-                                                             "high":  643,
-                                                             "low":  611,
-                                                             "close":  642,
-                                                             "vol":  14505,
-                                                             "ma20":  541.45,
-                                                             "ma60":  450.28
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-02",
-                                                             "open":  646,
-                                                             "high":  700,
-                                                             "low":  639,
-                                                             "close":  683,
-                                                             "vol":  24367,
-                                                             "ma20":  548.8,
-                                                             "ma60":  455.34
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-05",
-                                                             "open":  690,
-                                                             "high":  751,
-                                                             "low":  682,
-                                                             "close":  751,
-                                                             "vol":  20064,
-                                                             "ma20":  560.75,
-                                                             "ma60":  461.3
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-06",
-                                                             "open":  797,
-                                                             "high":  818,
-                                                             "low":  762,
-                                                             "close":  787,
-                                                             "vol":  32340,
-                                                             "ma20":  574.25,
-                                                             "ma60":  468
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-07",
-                                                             "open":  787,
-                                                             "high":  813,
-                                                             "low":  780,
-                                                             "close":  796,
-                                                             "vol":  15951,
-                                                             "ma20":  588.4,
-                                                             "ma60":  475.28
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-08",
-                                                             "open":  786,
-                                                             "high":  806,
-                                                             "low":  763,
-                                                             "close":  806,
-                                                             "vol":  5221,
-                                                             "ma20":  603.2,
-                                                             "ma60":  482.9
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-12",
-                                                             "open":  804,
-                                                             "high":  825,
-                                                             "low":  803,
-                                                             "close":  812,
-                                                             "vol":  3444,
-                                                             "ma20":  617.65,
-                                                             "ma60":  490.85
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-13",
-                                                             "open":  793,
-                                                             "high":  801,
-                                                             "low":  731,
-                                                             "close":  795,
-                                                             "vol":  7988,
-                                                             "ma20":  631.45,
-                                                             "ma60":  498.68
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-14",
-                                                             "open":  813,
-                                                             "high":  858,
-                                                             "low":  813,
-                                                             "close":  856,
-                                                             "vol":  4870,
-                                                             "ma20":  648.8,
-                                                             "ma60":  507.63
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-15",
-                                                             "open":  801,
-                                                             "high":  836,
-                                                             "low":  779,
-                                                             "close":  799,
-                                                             "vol":  6909,
-                                                             "ma20":  663,
-                                                             "ma60":  515.58
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-16",
-                                                             "open":  809,
-                                                             "high":  809,
-                                                             "low":  746,
-                                                             "close":  774,
-                                                             "vol":  4948,
-                                                             "ma20":  675.75,
-                                                             "ma60":  522.57
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-19",
-                                                             "open":  728,
-                                                             "high":  785,
-                                                             "low":  721,
-                                                             "close":  767,
-                                                             "vol":  4563,
-                                                             "ma20":  686.6,
-                                                             "ma60":  529.23
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-20",
-                                                             "open":  779,
-                                                             "high":  792,
-                                                             "low":  740,
-                                                             "close":  749,
-                                                             "vol":  16550,
-                                                             "ma20":  699.3,
-                                                             "ma60":  535.99
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-21",
-                                                             "open":  820,
-                                                             "high":  823,
-                                                             "low":  820,
-                                                             "close":  823,
-                                                             "vol":  4239,
-                                                             "ma20":  715.2,
-                                                             "ma60":  544.55
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-22",
-                                                             "open":  863,
-                                                             "high":  885,
-                                                             "low":  770,
-                                                             "close":  777,
-                                                             "vol":  38696,
-                                                             "ma20":  726.95,
-                                                             "ma60":  552.38
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-27",
-                                                             "open":  834,
-                                                             "high":  854,
-                                                             "low":  737,
-                                                             "close":  746,
-                                                             "vol":  37155,
-                                                             "ma20":  737.1,
-                                                             "ma60":  560.21
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-28",
-                                                             "open":  789,
-                                                             "high":  804,
-                                                             "low":  744,
-                                                             "close":  778,
-                                                             "vol":  19554,
-                                                             "ma20":  748.95,
-                                                             "ma60":  569.02
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-29",
-                                                             "open":  773,
-                                                             "high":  815,
-                                                             "low":  742,
-                                                             "close":  745,
-                                                             "vol":  26067,
-                                                             "ma20":  756.45,
-                                                             "ma60":  577.45
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-30",
-                                                             "open":  692,
-                                                             "high":  715,
-                                                             "low":  672,
-                                                             "close":  687,
-                                                             "vol":  20609,
-                                                             "ma20":  759.8,
-                                                             "ma60":  584.52
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-02",
-                                                             "open":  634,
-                                                             "high":  679,
-                                                             "low":  631,
-                                                             "close":  656,
-                                                             "vol":  20498,
-                                                             "ma20":  761.45,
-                                                             "ma60":  590.63
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-03",
-                                                             "open":  631,
-                                                             "high":  662,
-                                                             "low":  597,
-                                                             "close":  600,
-                                                             "vol":  25062,
-                                                             "ma20":  759.35,
-                                                             "ma60":  595.47
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-04",
-                                                             "open":  630,
-                                                             "high":  652,
-                                                             "low":  560,
-                                                             "close":  612,
-                                                             "vol":  42886,
-                                                             "ma20":  755.8,
-                                                             "ma60":  599.98
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-05",
-                                                             "open":  563,
-                                                             "high":  563,
-                                                             "low":  551,
-                                                             "close":  551,
-                                                             "vol":  5295,
-                                                             "ma20":  745.8,
-                                                             "ma60":  602.92
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-06",
-                                                             "open":  496,
-                                                             "high":  496,
-                                                             "low":  496,
-                                                             "close":  496,
-                                                             "vol":  6365,
-                                                             "ma20":  731.25,
-                                                             "ma60":  604.7
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-09",
-                                                             "open":  495.5,
-                                                             "high":  538,
-                                                             "low":  481.5,
-                                                             "close":  531,
-                                                             "vol":  6905,
-                                                             "ma20":  718,
-                                                             "ma60":  606.42
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-10",
-                                                             "open":  546,
-                                                             "high":  584,
-                                                             "low":  520,
-                                                             "close":  528,
-                                                             "vol":  5612,
-                                                             "ma20":  704.1,
-                                                             "ma60":  607.69
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-11",
-                                                             "open":  541,
-                                                             "high":  580,
-                                                             "low":  538,
-                                                             "close":  580,
-                                                             "vol":  6500,
-                                                             "ma20":  692.5,
-                                                             "ma60":  609.62
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-12",
-                                                             "open":  595,
-                                                             "high":  602,
-                                                             "low":  522,
-                                                             "close":  522,
-                                                             "vol":  42181,
-                                                             "ma20":  678.85,
-                                                             "ma60":  610.51
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-13",
-                                                             "open":  538,
-                                                             "high":  573,
-                                                             "low":  528,
-                                                             "close":  533,
-                                                             "vol":  21885,
-                                                             "ma20":  662.7,
-                                                             "ma60":  611.39
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-16",
-                                                             "open":  518,
-                                                             "high":  519,
-                                                             "low":  480,
-                                                             "close":  480,
-                                                             "vol":  11109,
-                                                             "ma20":  646.75,
-                                                             "ma60":  611.38
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-17",
-                                                             "open":  432,
-                                                             "high":  460.5,
-                                                             "low":  432,
-                                                             "close":  432,
-                                                             "vol":  17149,
-                                                             "ma20":  629.65,
-                                                             "ma60":  610.44
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-18",
-                                                             "open":  447,
-                                                             "high":  450.5,
-                                                             "low":  397,
-                                                             "close":  438.5,
-                                                             "vol":  27418,
-                                                             "ma20":  613.22,
-                                                             "ma60":  609.68
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-19",
-                                                             "open":  430,
-                                                             "high":  435,
-                                                             "low":  395,
-                                                             "close":  395,
-                                                             "vol":  10758,
-                                                             "ma20":  595.52,
-                                                             "ma60":  607.77
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-20",
-                                                             "open":  355.5,
-                                                             "high":  355.5,
-                                                             "low":  355.5,
-                                                             "close":  355.5,
-                                                             "vol":  1515,
-                                                             "ma20":  572.15,
-                                                             "ma60":  605.14
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-23",
-                                                             "open":  337,
-                                                             "high":  391,
-                                                             "low":  321.5,
-                                                             "close":  391,
-                                                             "vol":  27929,
-                                                             "ma20":  552.85,
-                                                             "ma60":  603.62
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "open":  430,
-                                                             "high":  430,
-                                                             "low":  430,
-                                                             "close":  430,
-                                                             "vol":  481,
-                                                             "ma20":  537.05,
-                                                             "ma60":  601.95
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-25",
-                                                             "open":  411.5,
-                                                             "high":  439,
-                                                             "low":  387,
-                                                             "close":  390,
-                                                             "vol":  31902,
-                                                             "ma20":  517.65,
-                                                             "ma60":  598.73
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-26",
-                                                             "open":  418,
-                                                             "high":  429,
-                                                             "low":  402,
-                                                             "close":  429,
-                                                             "vol":  19833,
-                                                             "ma20":  501.85,
-                                                             "ma60":  596.5
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-27",
-                                                             "open":  438,
-                                                             "high":  438.5,
-                                                             "low":  410,
-                                                             "close":  416,
-                                                             "vol":  15149,
-                                                             "ma20":  488.3,
-                                                             "ma60":  593.73
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-30",
-                                                             "open":  439,
-                                                             "high":  453,
-                                                             "low":  423.5,
-                                                             "close":  447,
-                                                             "vol":  23900,
-                                                             "ma20":  477.85,
-                                                             "ma60":  592.05
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-01",
-                                                             "open":  447,
-                                                             "high":  491.5,
-                                                             "low":  446.5,
-                                                             "close":  479,
-                                                             "vol":  25652,
-                                                             "ma20":  471.8,
-                                                             "ma60":  590.87
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-02",
-                                                             "open":  496,
-                                                             "high":  526,
-                                                             "low":  492.5,
-                                                             "close":  516,
-                                                             "vol":  52742,
-                                                             "ma20":  467,
-                                                             "ma60":  590.53
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-03",
-                                                             "open":  520,
-                                                             "high":  567,
-                                                             "low":  517,
-                                                             "close":  567,
-                                                             "vol":  24244,
-                                                             "ma20":  467.8,
-                                                             "ma60":  591.45
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-04",
-                                                             "open":  606,
-                                                             "high":  623,
-                                                             "low":  585,
-                                                             "close":  586,
-                                                             "vol":  50162,
-                                                             "ma20":  472.3,
-                                                             "ma60":  592.6
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-07",
-                                                             "open":  558,
-                                                             "high":  566,
-                                                             "low":  528,
-                                                             "close":  528,
-                                                             "vol":  42084,
-                                                             "ma20":  472.15,
-                                                             "ma60":  592.85
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-08",
-                                                             "open":  517,
-                                                             "high":  535,
-                                                             "low":  500,
-                                                             "close":  514,
-                                                             "vol":  4215,
-                                                             "ma20":  471.45,
-                                                             "ma60":  592.92
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-09",
-                                                             "open":  499,
-                                                             "high":  530,
-                                                             "low":  491,
-                                                             "close":  524,
-                                                             "vol":  3248,
-                                                             "ma20":  468.65,
-                                                             "ma60":  592.93
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-10",
-                                                             "open":  552,
-                                                             "high":  553,
-                                                             "low":  500,
-                                                             "close":  514,
-                                                             "vol":  3630,
-                                                             "ma20":  468.25,
-                                                             "ma60":  592.85
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-11",
-                                                             "open":  463,
-                                                             "high":  463,
-                                                             "low":  463,
-                                                             "close":  463,
-                                                             "vol":  2238,
-                                                             "ma20":  464.75,
-                                                             "ma60":  592.08
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-14",
-                                                             "open":  455,
-                                                             "high":  458,
-                                                             "low":  417.5,
-                                                             "close":  430,
-                                                             "vol":  6104,
-                                                             "ma20":  462.25,
-                                                             "ma60":  590.67
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-15",
-                                                             "open":  420,
-                                                             "high":  438,
-                                                             "low":  401.5,
-                                                             "close":  428,
-                                                             "vol":  3402,
-                                                             "ma20":  462.05,
-                                                             "ma60":  589.15
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-16",
-                                                             "open":  419.5,
-                                                             "high":  470.5,
-                                                             "low":  385.5,
-                                                             "close":  470.5,
-                                                             "vol":  4823,
-                                                             "ma20":  463.65,
-                                                             "ma60":  587.83
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-17",
-                                                             "open":  517,
-                                                             "high":  517,
-                                                             "low":  508,
-                                                             "close":  517,
-                                                             "vol":  8240,
-                                                             "ma20":  469.75,
-                                                             "ma60":  588.19
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-18",
-                                                             "open":  550,
-                                                             "high":  558,
-                                                             "low":  465.5,
-                                                             "close":  471,
-                                                             "vol":  39518,
-                                                             "ma20":  475.52,
-                                                             "ma60":  587.62
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-21",
-                                                             "open":  478,
-                                                             "high":  488,
-                                                             "low":  448,
-                                                             "close":  458.5,
-                                                             "vol":  22996,
-                                                             "ma20":  478.9,
-                                                             "ma60":  586.23
-                                                         }
-                                                     ]
-                                 },
-                       "revenue":  {
-                                       "latest_ym":  "2026-11",
-                                       "latest_bn":  63.9,
-                                       "mom_pct":  5.87,
-                                       "yoy_pct":  113.24,
-                                       "ytd_bn":  487.17,
-                                       "ytd_yoy_pct":  62.78,
-                                       "is_12m_high":  true,
-                                       "history_12m":  [
-                                                           {
-                                                               "ym":  "2025-12",
-                                                               "rev_bn":  31.71,
-                                                               "yoy":  30.16
-                                                           },
-                                                           {
-                                                               "ym":  "2026-01",
-                                                               "rev_bn":  31.64,
-                                                               "yoy":  42.19
-                                                           },
-                                                           {
-                                                               "ym":  "2026-02",
-                                                               "rev_bn":  26.1,
-                                                               "yoy":  9.01
-                                                           },
-                                                           {
-                                                               "ym":  "2026-03",
-                                                               "rev_bn":  33.7,
-                                                               "yoy":  13.8
-                                                           },
-                                                           {
-                                                               "ym":  "2026-04",
-                                                               "rev_bn":  35.13,
-                                                               "yoy":  13.78
-                                                           },
-                                                           {
-                                                               "ym":  "2026-05",
-                                                               "rev_bn":  38.03,
-                                                               "yoy":  29.31
-                                                           },
-                                                           {
-                                                               "ym":  "2026-06",
-                                                               "rev_bn":  42.14,
-                                                               "yoy":  47.94
-                                                           },
-                                                           {
-                                                               "ym":  "2026-07",
-                                                               "rev_bn":  47.49,
-                                                               "yoy":  96.88
-                                                           },
-                                                           {
-                                                               "ym":  "2026-08",
-                                                               "rev_bn":  50.44,
-                                                               "yoy":  97.93
-                                                           },
-                                                           {
-                                                               "ym":  "2026-09",
-                                                               "rev_bn":  58.24,
-                                                               "yoy":  110.74
-                                                           },
-                                                           {
-                                                               "ym":  "2026-10",
-                                                               "rev_bn":  60.36,
-                                                               "yoy":  119.53
-                                                           },
-                                                           {
-                                                               "ym":  "2026-11",
-                                                               "rev_bn":  63.9,
-                                                               "yoy":  113.24
-                                                           }
-                                                       ]
-                                   },
-                       "financials":  {
-                                          "latest_quarter":  "2026Q3",
-                                          "gm_pct":  34.33,
-                                          "gm_qoq_pp":  12.31,
-                                          "om_pct":  27.75,
-                                          "nm_pct":  19.58,
-                                          "q_eps":  8.41,
-                                          "ytd_eps":  12.8,
-                                          "triple_up":  true,
-                                          "history_q":  [
-                                                            {
-                                                                "date":  "2025-06-30",
-                                                                "quarter":  "2025Q2",
-                                                                "rev_bn":  88.77,
-                                                                "gm":  15.59,
-                                                                "om":  8.88,
-                                                                "nm":  4.74,
-                                                                "eps":  1.16
-                                                            },
-                                                            {
-                                                                "date":  "2025-09-30",
-                                                                "quarter":  "2025Q3",
-                                                                "rev_bn":  77.24,
-                                                                "gm":  13.73,
-                                                                "om":  5.77,
-                                                                "nm":  4.2,
-                                                                "eps":  0.89
-                                                            },
-                                                            {
-                                                                "date":  "2025-12-31",
-                                                                "quarter":  "2025Q4",
-                                                                "rev_bn":  89.17,
-                                                                "gm":  14.14,
-                                                                "om":  7.04,
-                                                                "nm":  4.8,
-                                                                "eps":  1.18
-                                                            },
-                                                            {
-                                                                "date":  "2026-03-31",
-                                                                "quarter":  "2026Q1",
-                                                                "rev_bn":  91.43,
-                                                                "gm":  11.42,
-                                                                "om":  4.64,
-                                                                "nm":  3.44,
-                                                                "eps":  0.87
-                                                            },
-                                                            {
-                                                                "date":  "2026-06-30",
-                                                                "quarter":  "2026Q2",
-                                                                "rev_bn":  115.3,
-                                                                "gm":  22.02,
-                                                                "om":  16.03,
-                                                                "nm":  11.1,
-                                                                "eps":  3.52
-                                                            },
-                                                            {
-                                                                "date":  "2026-09-30",
-                                                                "quarter":  "2026Q3",
-                                                                "rev_bn":  156.17,
-                                                                "gm":  34.33,
-                                                                "om":  27.75,
-                                                                "nm":  19.58,
-                                                                "eps":  8.41
-                                                            }
-                                                        ]
-                                      },
-                       "valuation":  {
-                                         "per":  32.82,
-                                         "annualized_pe":  13.6,
-                                         "pbr":  6.44,
-                                         "div_yield_pct":  0.65,
-                                         "pe_min_1y":  25.45,
-                                         "pe_max_1y":  132.71,
-                                         "pe_pct_1y":  20.4
-                                     },
-                       "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  -4754,
-                                     "trust_1d":  2856,
-                                     "dealer_1d":  -253,
-                                     "total_1d":  -2151,
-                                     "foreign_5d":  -14136,
-                                     "trust_5d":  7717,
-                                     "dealer_5d":  -355,
-                                     "total_5d":  -6774,
-                                     "foreign_20d":  -12474,
-                                     "trust_20d":  10579,
-                                     "dealer_20d":  -233,
-                                     "total_20d":  -2128,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  15327,
-                                     "margin_chg_1d":  1993,
-                                     "margin_chg_5d":  -448,
-                                     "margin_usage":  16.86,
-                                     "short_bal":  159,
-                                     "short_ratio":  1.04,
-                                     "history_20d":  [
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  -281,
-                                                             "trust":  0,
-                                                             "dealer":  4,
-                                                             "total":  -277
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-25",
-                                                             "foreign":  -3399,
-                                                             "trust":  1578,
-                                                             "dealer":  -81,
-                                                             "total":  -1902
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-26",
-                                                             "foreign":  461,
-                                                             "trust":  125,
-                                                             "dealer":  59,
-                                                             "total":  645
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-27",
-                                                             "foreign":  -1455,
-                                                             "trust":  12,
-                                                             "dealer":  -160,
-                                                             "total":  -1603
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-30",
-                                                             "foreign":  932,
-                                                             "trust":  -1241,
-                                                             "dealer":  219,
-                                                             "total":  -90
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-01",
-                                                             "foreign":  539,
-                                                             "trust":  277,
-                                                             "dealer":  -20,
-                                                             "total":  796
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-02",
-                                                             "foreign":  -4291,
-                                                             "trust":  430,
-                                                             "dealer":  -217,
-                                                             "total":  -4078
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-03",
-                                                             "foreign":  876,
-                                                             "trust":  235,
-                                                             "dealer":  108,
-                                                             "total":  1218
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-04",
-                                                             "foreign":  2504,
-                                                             "trust":  641,
-                                                             "dealer":  549,
-                                                             "total":  3694
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-07",
-                                                             "foreign":  2218,
-                                                             "trust":  2251,
-                                                             "dealer":  -551,
-                                                             "total":  3918
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-08",
-                                                             "foreign":  -298,
-                                                             "trust":  0,
-                                                             "dealer":  93,
-                                                             "total":  -206
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-09",
-                                                             "foreign":  558,
-                                                             "trust":  -4,
-                                                             "dealer":  29,
-                                                             "total":  583
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-10",
-                                                             "foreign":  -388,
-                                                             "trust":  -247,
-                                                             "dealer":  -166,
-                                                             "total":  -801
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-11",
-                                                             "foreign":  1336,
-                                                             "trust":  3,
-                                                             "dealer":  -138,
-                                                             "total":  1201
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-14",
-                                                             "foreign":  2351,
-                                                             "trust":  -1198,
-                                                             "dealer":  395,
-                                                             "total":  1548
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-15",
-                                                             "foreign":  986,
-                                                             "trust":  -147,
-                                                             "dealer":  17,
-                                                             "total":  856
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-16",
-                                                             "foreign":  734,
-                                                             "trust":  -323,
-                                                             "dealer":  56,
-                                                             "total":  467
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-17",
-                                                             "foreign":  -947,
-                                                             "trust":  -26,
-                                                             "dealer":  29,
-                                                             "total":  -944
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-18",
-                                                             "foreign":  -10156,
-                                                             "trust":  5357,
-                                                             "dealer":  -204,
-                                                             "total":  -5004
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-21",
-                                                             "foreign":  -4754,
-                                                             "trust":  2856,
-                                                             "dealer":  -253,
-                                                             "total":  -2151
-                                                         }
-                                                     ]
-                                 },
-                       "scores":  {
-                                      "total":  75.6,
-                                      "fundamental":  30.8,
-                                      "valuation":  18.3,
-                                      "chips":  17.5,
-                                      "technical":  9,
-                                      "grade":  "A 優質首選"
-                                  },
-                       "tags":  [
-                                    "營收創12月新高",
-                                    "營收YoY爆發",
-                                    "三率三升",
-                                    "高毛利(\u003e34%)",
-                                    "投信近5日承接",
-                                    "融資減肥清洗",
-                                    "強於大盤(RS+)",
                                     "波段回檔\u003e15%",
                                     "年化PE\u003c20x"
                                 ],
-                       "rank":  2
-                   },
-                   {
-                       "id":  "2383",
-                       "name":  "台光電",
-                       "market":  "TWSE",
-                       "tier":  "CCL核心",
-                       "role":  "全球AI高階CCL絕對龍頭（M7/M8/M9、GPU與CSP ASIC雙通吃）",
-                       "key_drivers":  [
-                                           "NVIDIA Vera Rubin / GB300",
-                                           "CSP ASIC (AWS/Google/Meta)",
-                                           "800G/1.6T 交換器",
-                                           "昆山/馬來西亞擴產"
-                                       ],
-                       "trade_date":  "2026-12-21",
-                       "price":  {
-                                     "close":  3725,
-                                     "spread":  -55,
-                                     "change_pct":  -1.46,
-                                     "vol_lots":  2738,
-                                     "val_bn":  102.71,
-                                     "ma5":  3768,
-                                     "ma20":  3867.75,
-                                     "ma60":  4428.08,
-                                     "ma120":  4857.71,
-                                     "bias20_pct":  -3.69,
-                                     "bias60_pct":  -15.88,
-                                     "ret_5d":  1.78,
-                                     "ret_20d":  20.55,
-                                     "ret_60d":  -23.9,
-                                     "rs_20d":  13.19,
-                                     "high_60d":  6325,
-                                     "dd_60d_pct":  -41.11,
-                                     "history_60d":  [
-                                                         {
-                                                             "date":  "2026-09-22",
-                                                             "open":  5100,
-                                                             "high":  5100,
-                                                             "low":  4855,
-                                                             "close":  4860,
-                                                             "vol":  2101,
-                                                             "ma20":  5299.75,
-                                                             "ma60":  5277.5
-                                                         },
-                                                         {
-                                                             "date":  "2026-09-23",
-                                                             "open":  4910,
-                                                             "high":  5110,
-                                                             "low":  4860,
-                                                             "close":  5020,
-                                                             "vol":  2451,
-                                                             "ma20":  5256,
-                                                             "ma60":  5271.33
-                                                         },
-                                                         {
-                                                             "date":  "2026-09-24",
-                                                             "open":  5025,
-                                                             "high":  5170,
-                                                             "low":  4980,
-                                                             "close":  5050,
-                                                             "vol":  2347,
-                                                             "ma20":  5233.5,
-                                                             "ma60":  5263.25
-                                                         },
-                                                         {
-                                                             "date":  "2026-09-29",
-                                                             "open":  4910,
-                                                             "high":  5055,
-                                                             "low":  4870,
-                                                             "close":  4920,
-                                                             "vol":  2147,
-                                                             "ma20":  5205,
-                                                             "ma60":  5251
-                                                         },
-                                                         {
-                                                             "date":  "2026-09-30",
-                                                             "open":  4990,
-                                                             "high":  5030,
-                                                             "low":  4935,
-                                                             "close":  4935,
-                                                             "vol":  1549,
-                                                             "ma20":  5177.5,
-                                                             "ma60":  5231.92
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-01",
-                                                             "open":  4950,
-                                                             "high":  4975,
-                                                             "low":  4855,
-                                                             "close":  4975,
-                                                             "vol":  1363,
-                                                             "ma20":  5144.25,
-                                                             "ma60":  5223.58
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-02",
-                                                             "open":  5040,
-                                                             "high":  5190,
-                                                             "low":  4975,
-                                                             "close":  5185,
-                                                             "vol":  2397,
-                                                             "ma20":  5131.25,
-                                                             "ma60":  5223
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-05",
-                                                             "open":  5630,
-                                                             "high":  5700,
-                                                             "low":  5600,
-                                                             "close":  5700,
-                                                             "vol":  1316,
-                                                             "ma20":  5151.75,
-                                                             "ma60":  5229.42
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-06",
-                                                             "open":  6040,
-                                                             "high":  6115,
-                                                             "low":  5820,
-                                                             "close":  5995,
-                                                             "vol":  5087,
-                                                             "ma20":  5180.75,
-                                                             "ma60":  5241.08
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-07",
-                                                             "open":  6015,
-                                                             "high":  6325,
-                                                             "low":  5950,
-                                                             "close":  5950,
-                                                             "vol":  2969,
-                                                             "ma20":  5203.5,
-                                                             "ma60":  5254.83
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-08",
-                                                             "open":  5910,
-                                                             "high":  6065,
-                                                             "low":  5745,
-                                                             "close":  6000,
-                                                             "vol":  1859,
-                                                             "ma20":  5236.5,
-                                                             "ma60":  5272
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-12",
-                                                             "open":  5885,
-                                                             "high":  6190,
-                                                             "low":  5815,
-                                                             "close":  6150,
-                                                             "vol":  2345,
-                                                             "ma20":  5275.25,
-                                                             "ma60":  5289.83
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-13",
-                                                             "open":  5915,
-                                                             "high":  5930,
-                                                             "low":  5535,
-                                                             "close":  5545,
-                                                             "vol":  4882,
-                                                             "ma20":  5283.75,
-                                                             "ma60":  5299.08
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-14",
-                                                             "open":  5545,
-                                                             "high":  5645,
-                                                             "low":  5510,
-                                                             "close":  5520,
-                                                             "vol":  2326,
-                                                             "ma20":  5291.5,
-                                                             "ma60":  5316.17
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-15",
-                                                             "open":  5010,
-                                                             "high":  5330,
-                                                             "low":  4980,
-                                                             "close":  5120,
-                                                             "vol":  5904,
-                                                             "ma20":  5280.25,
-                                                             "ma60":  5328.25
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-16",
-                                                             "open":  5155,
-                                                             "high":  5260,
-                                                             "low":  5005,
-                                                             "close":  5165,
-                                                             "vol":  2773,
-                                                             "ma20":  5282.75,
-                                                             "ma60":  5333.83
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-19",
-                                                             "open":  5010,
-                                                             "high":  5165,
-                                                             "low":  4955,
-                                                             "close":  5125,
-                                                             "vol":  1749,
-                                                             "ma20":  5284.75,
-                                                             "ma60":  5333.83
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-20",
-                                                             "open":  5050,
-                                                             "high":  5200,
-                                                             "low":  4930,
-                                                             "close":  4945,
-                                                             "vol":  1814,
-                                                             "ma20":  5297.25,
-                                                             "ma60":  5331.33
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-21",
-                                                             "open":  5135,
-                                                             "high":  5205,
-                                                             "low":  4965,
-                                                             "close":  4990,
-                                                             "vol":  2723,
-                                                             "ma20":  5302.25,
-                                                             "ma60":  5335.25
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-22",
-                                                             "open":  5335,
-                                                             "high":  5485,
-                                                             "low":  5060,
-                                                             "close":  5070,
-                                                             "vol":  4751,
-                                                             "ma20":  5311,
-                                                             "ma60":  5339.5
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-27",
-                                                             "open":  5200,
-                                                             "high":  5200,
-                                                             "low":  4685,
-                                                             "close":  4750,
-                                                             "vol":  4969,
-                                                             "ma20":  5305.5,
-                                                             "ma60":  5345.17
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-28",
-                                                             "open":  4975,
-                                                             "high":  5065,
-                                                             "low":  4830,
-                                                             "close":  5025,
-                                                             "vol":  3562,
-                                                             "ma20":  5305.75,
-                                                             "ma60":  5360.58
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-29",
-                                                             "open":  5200,
-                                                             "high":  5295,
-                                                             "low":  4935,
-                                                             "close":  5010,
-                                                             "vol":  3827,
-                                                             "ma20":  5303.75,
-                                                             "ma60":  5372.17
-                                                         },
-                                                         {
-                                                             "date":  "2026-10-30",
-                                                             "open":  4570,
-                                                             "high":  4760,
-                                                             "low":  4560,
-                                                             "close":  4675,
-                                                             "vol":  3862,
-                                                             "ma20":  5291.5,
-                                                             "ma60":  5371
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-02",
-                                                             "open":  4500,
-                                                             "high":  4835,
-                                                             "low":  4500,
-                                                             "close":  4705,
-                                                             "vol":  3375,
-                                                             "ma20":  5280,
-                                                             "ma60":  5366.42
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-03",
-                                                             "open":  4560,
-                                                             "high":  4780,
-                                                             "low":  4355,
-                                                             "close":  4395,
-                                                             "vol":  3441,
-                                                             "ma20":  5251,
-                                                             "ma60":  5354
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-04",
-                                                             "open":  4610,
-                                                             "high":  4680,
-                                                             "low":  4300,
-                                                             "close":  4555,
-                                                             "vol":  5803,
-                                                             "ma20":  5219.5,
-                                                             "ma60":  5342.5
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-05",
-                                                             "open":  4335,
-                                                             "high":  4335,
-                                                             "low":  4100,
-                                                             "close":  4100,
-                                                             "vol":  4701,
-                                                             "ma20":  5139.5,
-                                                             "ma60":  5322.42
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-06",
-                                                             "open":  3690,
-                                                             "high":  3920,
-                                                             "low":  3690,
-                                                             "close":  3820,
-                                                             "vol":  6291,
-                                                             "ma20":  5030.75,
-                                                             "ma60":  5298.75
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-09",
-                                                             "open":  3920,
-                                                             "high":  4170,
-                                                             "low":  3785,
-                                                             "close":  4070,
-                                                             "vol":  4937,
-                                                             "ma20":  4936.75,
-                                                             "ma60":  5278.42
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-10",
-                                                             "open":  4370,
-                                                             "high":  4475,
-                                                             "low":  4160,
-                                                             "close":  4365,
-                                                             "vol":  5988,
-                                                             "ma20":  4855,
-                                                             "ma60":  5258.92
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-11",
-                                                             "open":  4470,
-                                                             "high":  4565,
-                                                             "low":  4310,
-                                                             "close":  4500,
-                                                             "vol":  3933,
-                                                             "ma20":  4772.5,
-                                                             "ma60":  5238.42
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-12",
-                                                             "open":  4540,
-                                                             "high":  4550,
-                                                             "low":  4065,
-                                                             "close":  4105,
-                                                             "vol":  4591,
-                                                             "ma20":  4700.5,
-                                                             "ma60":  5212
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-13",
-                                                             "open":  4310,
-                                                             "high":  4510,
-                                                             "low":  4180,
-                                                             "close":  4215,
-                                                             "vol":  3590,
-                                                             "ma20":  4635.25,
-                                                             "ma60":  5179.5
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-16",
-                                                             "open":  4195,
-                                                             "high":  4195,
-                                                             "low":  3795,
-                                                             "close":  3795,
-                                                             "vol":  2999,
-                                                             "ma20":  4569,
-                                                             "ma60":  5136.92
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-17",
-                                                             "open":  3420,
-                                                             "high":  3715,
-                                                             "low":  3420,
-                                                             "close":  3540,
-                                                             "vol":  5854,
-                                                             "ma20":  4487.75,
-                                                             "ma60":  5092.5
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-18",
-                                                             "open":  3640,
-                                                             "high":  3680,
-                                                             "low":  3275,
-                                                             "close":  3465,
-                                                             "vol":  6718,
-                                                             "ma20":  4404.75,
-                                                             "ma60":  5052.25
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-19",
-                                                             "open":  3465,
-                                                             "high":  3485,
-                                                             "low":  3120,
-                                                             "close":  3120,
-                                                             "vol":  3393,
-                                                             "ma20":  4313.5,
-                                                             "ma60":  5004.5
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-20",
-                                                             "open":  2845,
-                                                             "high":  2860,
-                                                             "low":  2810,
-                                                             "close":  2810,
-                                                             "vol":  3328,
-                                                             "ma20":  4204.5,
-                                                             "ma60":  4956.67
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-23",
-                                                             "open":  2600,
-                                                             "high":  3090,
-                                                             "low":  2560,
-                                                             "close":  3090,
-                                                             "vol":  8687,
-                                                             "ma20":  4105.5,
-                                                             "ma60":  4917.67
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "open":  3395,
-                                                             "high":  3395,
-                                                             "low":  3395,
-                                                             "close":  3395,
-                                                             "vol":  134,
-                                                             "ma20":  4037.75,
-                                                             "ma60":  4881
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-25",
-                                                             "open":  3235,
-                                                             "high":  3590,
-                                                             "low":  3100,
-                                                             "close":  3355,
-                                                             "vol":  8861,
-                                                             "ma20":  3954.25,
-                                                             "ma60":  4838.67
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-26",
-                                                             "open":  3515,
-                                                             "high":  3690,
-                                                             "low":  3485,
-                                                             "close":  3660,
-                                                             "vol":  8741,
-                                                             "ma20":  3886.75,
-                                                             "ma60":  4808
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-27",
-                                                             "open":  3680,
-                                                             "high":  3720,
-                                                             "low":  3520,
-                                                             "close":  3605,
-                                                             "vol":  4483,
-                                                             "ma20":  3833.25,
-                                                             "ma60":  4776.58
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-30",
-                                                             "open":  3865,
-                                                             "high":  3965,
-                                                             "low":  3765,
-                                                             "close":  3965,
-                                                             "vol":  5236,
-                                                             "ma20":  3796.25,
-                                                             "ma60":  4751.25
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-01",
-                                                             "open":  4360,
-                                                             "high":  4360,
-                                                             "low":  4010,
-                                                             "close":  4150,
-                                                             "vol":  10150,
-                                                             "ma20":  3784,
-                                                             "ma60":  4726.42
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-02",
-                                                             "open":  4395,
-                                                             "high":  4510,
-                                                             "low":  4120,
-                                                             "close":  4180,
-                                                             "vol":  6971,
-                                                             "ma20":  3765.25,
-                                                             "ma60":  4705.33
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-03",
-                                                             "open":  4265,
-                                                             "high":  4595,
-                                                             "low":  4245,
-                                                             "close":  4595,
-                                                             "vol":  5813,
-                                                             "ma20":  3790,
-                                                             "ma60":  4693.75
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-04",
-                                                             "open":  4790,
-                                                             "high":  4815,
-                                                             "low":  4455,
-                                                             "close":  4470,
-                                                             "vol":  6586,
-                                                             "ma20":  3822.5,
-                                                             "ma60":  4678
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-07",
-                                                             "open":  4230,
-                                                             "high":  4315,
-                                                             "low":  4025,
-                                                             "close":  4025,
-                                                             "vol":  5229,
-                                                             "ma20":  3820.25,
-                                                             "ma60":  4653.5
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-08",
-                                                             "open":  3835,
-                                                             "high":  4145,
-                                                             "low":  3825,
-                                                             "close":  3980,
-                                                             "vol":  4613,
-                                                             "ma20":  3801,
-                                                             "ma60":  4630.83
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-09",
-                                                             "open":  3890,
-                                                             "high":  4040,
-                                                             "low":  3830,
-                                                             "close":  3915,
-                                                             "vol":  3040,
-                                                             "ma20":  3771.75,
-                                                             "ma60":  4606.5
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-10",
-                                                             "open":  4165,
-                                                             "high":  4215,
-                                                             "low":  3945,
-                                                             "close":  3970,
-                                                             "vol":  4152,
-                                                             "ma20":  3765,
-                                                             "ma60":  4583.08
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-11",
-                                                             "open":  3650,
-                                                             "high":  3710,
-                                                             "low":  3575,
-                                                             "close":  3590,
-                                                             "vol":  2857,
-                                                             "ma20":  3733.75,
-                                                             "ma60":  4553.5
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-14",
-                                                             "open":  3700,
-                                                             "high":  3730,
-                                                             "low":  3595,
-                                                             "close":  3660,
-                                                             "vol":  3469,
-                                                             "ma20":  3727,
-                                                             "ma60":  4525.42
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-15",
-                                                             "open":  3640,
-                                                             "high":  3660,
-                                                             "low":  3455,
-                                                             "close":  3550,
-                                                             "vol":  2909,
-                                                             "ma20":  3727.5,
-                                                             "ma60":  4499.33
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-16",
-                                                             "open":  3550,
-                                                             "high":  3800,
-                                                             "low":  3265,
-                                                             "close":  3775,
-                                                             "vol":  6028,
-                                                             "ma20":  3743,
-                                                             "ma60":  4477.5
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-17",
-                                                             "open":  4040,
-                                                             "high":  4095,
-                                                             "low":  3955,
-                                                             "close":  4010,
-                                                             "vol":  4236,
-                                                             "ma20":  3787.5,
-                                                             "ma60":  4466.08
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-18",
-                                                             "open":  4210,
-                                                             "high":  4240,
-                                                             "low":  3700,
-                                                             "close":  3780,
-                                                             "vol":  4649,
-                                                             "ma20":  3836,
-                                                             "ma60":  4447.58
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-21",
-                                                             "open":  3920,
-                                                             "high":  3920,
-                                                             "low":  3660,
-                                                             "close":  3725,
-                                                             "vol":  2738,
-                                                             "ma20":  3867.75,
-                                                             "ma60":  4428.08
-                                                         }
-                                                     ]
-                                 },
-                       "revenue":  {
-                                       "latest_ym":  "2026-11",
-                                       "latest_bn":  265.12,
-                                       "mom_pct":  8.33,
-                                       "yoy_pct":  226.14,
-                                       "ytd_bn":  1922.12,
-                                       "ytd_yoy_pct":  124.71,
-                                       "is_12m_high":  true,
-                                       "history_12m":  [
-                                                           {
-                                                               "ym":  "2025-12",
-                                                               "rev_bn":  87.05,
-                                                               "yoy":  35.79
-                                                           },
-                                                           {
-                                                               "ym":  "2026-01",
-                                                               "rev_bn":  108.63,
-                                                               "yoy":  55.49
-                                                           },
-                                                           {
-                                                               "ym":  "2026-02",
-                                                               "rev_bn":  101.94,
-                                                               "yoy":  45.01
-                                                           },
-                                                           {
-                                                               "ym":  "2026-03",
-                                                               "rev_bn":  120.11,
-                                                               "yoy":  56.63
-                                                           },
-                                                           {
-                                                               "ym":  "2026-04",
-                                                               "rev_bn":  139.24,
-                                                               "yoy":  93.62
-                                                           },
-                                                           {
-                                                               "ym":  "2026-05",
-                                                               "rev_bn":  156.19,
-                                                               "yoy":  114.63
-                                                           },
-                                                           {
-                                                               "ym":  "2026-06",
-                                                               "rev_bn":  177.33,
-                                                               "yoy":  120.69
-                                                           },
-                                                           {
-                                                               "ym":  "2026-07",
-                                                               "rev_bn":  192.07,
-                                                               "yoy":  129.4
-                                                           },
-                                                           {
-                                                               "ym":  "2026-08",
-                                                               "rev_bn":  201.46,
-                                                               "yoy":  129.85
-                                                           },
-                                                           {
-                                                               "ym":  "2026-09",
-                                                               "rev_bn":  215.32,
-                                                               "yoy":  168.87
-                                                           },
-                                                           {
-                                                               "ym":  "2026-10",
-                                                               "rev_bn":  244.73,
-                                                               "yoy":  203.08
-                                                           },
-                                                           {
-                                                               "ym":  "2026-11",
-                                                               "rev_bn":  265.12,
-                                                               "yoy":  226.14
-                                                           }
-                                                       ]
-                                   },
-                       "financials":  {
-                                          "latest_quarter":  "2026Q3",
-                                          "gm_pct":  37.7,
-                                          "gm_qoq_pp":  3.85,
-                                          "om_pct":  30.69,
-                                          "nm_pct":  23.81,
-                                          "q_eps":  40.47,
-                                          "ytd_eps":  82.92,
-                                          "triple_up":  true,
-                                          "history_q":  [
-                                                            {
-                                                                "date":  "2025-06-30",
-                                                                "quarter":  "2025Q2",
-                                                                "rev_bn":  225.08,
-                                                                "gm":  30.34,
-                                                                "om":  20.63,
-                                                                "nm":  15.45,
-                                                                "eps":  10.02
-                                                            },
-                                                            {
-                                                                "date":  "2025-09-30",
-                                                                "quarter":  "2025Q3",
-                                                                "rev_bn":  251.46,
-                                                                "gm":  30.13,
-                                                                "om":  19.84,
-                                                                "nm":  15.76,
-                                                                "eps":  11.19
-                                                            },
-                                                            {
-                                                                "date":  "2025-12-31",
-                                                                "quarter":  "2025Q4",
-                                                                "rev_bn":  249.27,
-                                                                "gm":  28.58,
-                                                                "om":  19.8,
-                                                                "nm":  14.99,
-                                                                "eps":  10.44
-                                                            },
-                                                            {
-                                                                "date":  "2026-03-31",
-                                                                "quarter":  "2026Q1",
-                                                                "rev_bn":  330.67,
-                                                                "gm":  29.42,
-                                                                "om":  21.56,
-                                                                "nm":  16.15,
-                                                                "eps":  14.9
-                                                            },
-                                                            {
-                                                                "date":  "2026-06-30",
-                                                                "quarter":  "2026Q2",
-                                                                "rev_bn":  472.75,
-                                                                "gm":  33.85,
-                                                                "om":  26.94,
-                                                                "nm":  20.88,
-                                                                "eps":  27.55
-                                                            },
-                                                            {
-                                                                "date":  "2026-09-30",
-                                                                "quarter":  "2026Q3",
-                                                                "rev_bn":  608.85,
-                                                                "gm":  37.7,
-                                                                "om":  30.69,
-                                                                "nm":  23.81,
-                                                                "eps":  40.47
-                                                            }
-                                                        ]
-                                      },
-                       "valuation":  {
-                                         "per":  39.9,
-                                         "annualized_pe":  23,
-                                         "pbr":  18.17,
-                                         "div_yield_pct":  0.67,
-                                         "pe_min_1y":  30.1,
-                                         "pe_max_1y":  131.89,
-                                         "pe_pct_1y":  6.5
-                                     },
-                       "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  -54,
-                                     "trust_1d":  -79,
-                                     "dealer_1d":  4,
-                                     "total_1d":  -129,
-                                     "foreign_5d":  -1142,
-                                     "trust_5d":  79,
-                                     "dealer_5d":  139,
-                                     "total_5d":  -924,
-                                     "foreign_20d":  -9982,
-                                     "trust_20d":  6831,
-                                     "dealer_20d":  -53,
-                                     "total_20d":  -3204,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  2702,
-                                     "margin_chg_1d":  -29,
-                                     "margin_chg_5d":  325,
-                                     "margin_usage":  3.02,
-                                     "short_bal":  8,
-                                     "short_ratio":  0.3,
-                                     "history_20d":  [
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  -48,
-                                                             "trust":  -7,
-                                                             "dealer":  7,
-                                                             "total":  -48
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-25",
-                                                             "foreign":  -2362,
-                                                             "trust":  1778,
-                                                             "dealer":  -166,
-                                                             "total":  -749
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-26",
-                                                             "foreign":  -2289,
-                                                             "trust":  784,
-                                                             "dealer":  110,
-                                                             "total":  -1396
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-27",
-                                                             "foreign":  -138,
-                                                             "trust":  106,
-                                                             "dealer":  0,
-                                                             "total":  -33
-                                                         },
-                                                         {
-                                                             "date":  "2026-11-30",
-                                                             "foreign":  -1755,
-                                                             "trust":  492,
-                                                             "dealer":  46,
-                                                             "total":  -1217
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-01",
-                                                             "foreign":  -352,
-                                                             "trust":  1108,
-                                                             "dealer":  -58,
-                                                             "total":  698
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-02",
-                                                             "foreign":  -148,
-                                                             "trust":  770,
-                                                             "dealer":  -25,
-                                                             "total":  598
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-03",
-                                                             "foreign":  -426,
-                                                             "trust":  733,
-                                                             "dealer":  -29,
-                                                             "total":  278
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-04",
-                                                             "foreign":  -397,
-                                                             "trust":  675,
-                                                             "dealer":  7,
-                                                             "total":  285
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-07",
-                                                             "foreign":  -575,
-                                                             "trust":  70,
-                                                             "dealer":  -41,
-                                                             "total":  -546
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-08",
-                                                             "foreign":  -566,
-                                                             "trust":  81,
-                                                             "dealer":  19,
-                                                             "total":  -466
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-09",
-                                                             "foreign":  10,
-                                                             "trust":  55,
-                                                             "dealer":  0,
-                                                             "total":  66
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-10",
-                                                             "foreign":  -606,
-                                                             "trust":  116,
-                                                             "dealer":  23,
-                                                             "total":  -467
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-11",
-                                                             "foreign":  349,
-                                                             "trust":  -66,
-                                                             "dealer":  -67,
-                                                             "total":  215
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-14",
-                                                             "foreign":  462,
-                                                             "trust":  56,
-                                                             "dealer":  -17,
-                                                             "total":  501
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-15",
-                                                             "foreign":  41,
-                                                             "trust":  -102,
-                                                             "dealer":  23,
-                                                             "total":  -38
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-16",
-                                                             "foreign":  -468,
-                                                             "trust":  -40,
-                                                             "dealer":  133,
-                                                             "total":  -375
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-17",
-                                                             "foreign":  -570,
-                                                             "trust":  186,
-                                                             "dealer":  85,
-                                                             "total":  -299
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-18",
-                                                             "foreign":  -90,
-                                                             "trust":  115,
-                                                             "dealer":  -106,
-                                                             "total":  -81
-                                                         },
-                                                         {
-                                                             "date":  "2026-12-21",
-                                                             "foreign":  -54,
-                                                             "trust":  -79,
-                                                             "dealer":  4,
-                                                             "total":  -130
-                                                         }
-                                                     ]
-                                 },
-                       "scores":  {
-                                      "total":  75.5,
-                                      "fundamental":  33.8,
-                                      "valuation":  16.6,
-                                      "chips":  15.5,
-                                      "technical":  9.6,
-                                      "grade":  "A 優質首選"
-                                  },
-                       "tags":  [
-                                    "營收創12月新高",
-                                    "營收YoY爆發",
-                                    "三率三升",
-                                    "高毛利(\u003e34%)",
-                                    "投信近5日承接",
-                                    "強於大盤(RS+)",
-                                    "波段回檔\u003e15%"
-                                ],
-                       "rank":  3
+                       "rank":  1
                    },
                    {
                        "id":  "6672",
@@ -4400,36 +2473,26 @@ window.CCL_DASHBOARD_DATA = {
                                            "軍工航太與車用散熱",
                                            "AI高速特殊板材放量"
                                        ],
-                       "trade_date":  "2026-12-21",
+                       "trade_date":  "2026-12-22",
                        "price":  {
-                                     "close":  350,
-                                     "spread":  -9,
-                                     "change_pct":  -2.51,
-                                     "vol_lots":  3614,
-                                     "val_bn":  12.76,
-                                     "ma5":  348.2,
-                                     "ma20":  386.32,
-                                     "ma60":  449.74,
-                                     "ma120":  358.23,
-                                     "bias20_pct":  -9.4,
-                                     "bias60_pct":  -22.18,
-                                     "ret_5d":  6.87,
-                                     "ret_20d":  -2.78,
-                                     "ret_60d":  12.9,
-                                     "rs_20d":  -10.14,
+                                     "close":  335.5,
+                                     "spread":  -14.5,
+                                     "change_pct":  -4.14,
+                                     "vol_lots":  3451,
+                                     "val_bn":  11.83,
+                                     "ma5":  352.9,
+                                     "ma20":  383.3,
+                                     "ma60":  450.3,
+                                     "ma120":  358.68,
+                                     "bias20_pct":  -12.47,
+                                     "bias60_pct":  -25.49,
+                                     "ret_5d":  7.53,
+                                     "ret_20d":  -15.28,
+                                     "ret_60d":  11.09,
+                                     "rs_20d":  -11.65,
                                      "high_60d":  677,
-                                     "dd_60d_pct":  -48.3,
+                                     "dd_60d_pct":  -50.44,
                                      "history_60d":  [
-                                                         {
-                                                             "date":  "2026-09-22",
-                                                             "open":  315,
-                                                             "high":  315,
-                                                             "low":  300,
-                                                             "close":  302,
-                                                             "vol":  4972,
-                                                             "ma20":  290.3,
-                                                             "ma60":  267.07
-                                                         },
                                                          {
                                                              "date":  "2026-09-23",
                                                              "open":  302,
@@ -5019,6 +3082,16 @@ window.CCL_DASHBOARD_DATA = {
                                                              "vol":  3614,
                                                              "ma20":  386.32,
                                                              "ma60":  449.74
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  349.5,
+                                                             "high":  358,
+                                                             "low":  328.5,
+                                                             "close":  335.5,
+                                                             "vol":  3451,
+                                                             "ma20":  383.3,
+                                                             "ma60":  450.3
                                                          }
                                                      ]
                                  },
@@ -5160,43 +3233,36 @@ window.CCL_DASHBOARD_DATA = {
                                                         ]
                                       },
                        "valuation":  {
-                                         "per":  30.33,
-                                         "annualized_pe":  14.6,
-                                         "pbr":  5.35,
-                                         "div_yield_pct":  0.96,
+                                         "per":  29.07,
+                                         "annualized_pe":  14,
+                                         "pbr":  5.13,
+                                         "div_yield_pct":  1,
                                          "pe_min_1y":  18.55,
                                          "pe_max_1y":  94.71,
-                                         "pe_pct_1y":  31
+                                         "pe_pct_1y":  29
                                      },
                        "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  -327,
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  193,
                                      "trust_1d":  0,
-                                     "dealer_1d":  -17,
-                                     "total_1d":  -344,
-                                     "foreign_5d":  1196,
-                                     "trust_5d":  -11,
-                                     "dealer_5d":  77,
-                                     "total_5d":  1262,
-                                     "foreign_20d":  -2406,
+                                     "dealer_1d":  -65,
+                                     "total_1d":  128,
+                                     "foreign_5d":  530,
+                                     "trust_5d":  -5,
+                                     "dealer_5d":  28,
+                                     "total_5d":  553,
+                                     "foreign_20d":  -2076,
                                      "trust_20d":  176,
-                                     "dealer_20d":  -89,
-                                     "total_20d":  -2319,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  6207,
-                                     "margin_chg_1d":  -38,
-                                     "margin_chg_5d":  -543,
-                                     "margin_usage":  30.16,
-                                     "short_bal":  44,
-                                     "short_ratio":  0.71,
+                                     "dealer_20d":  -167,
+                                     "total_20d":  -2067,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  6228,
+                                     "margin_chg_1d":  21,
+                                     "margin_chg_5d":  -357,
+                                     "margin_usage":  30.27,
+                                     "short_bal":  43,
+                                     "short_ratio":  0.69,
                                      "history_20d":  [
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  -137,
-                                                             "trust":  0,
-                                                             "dealer":  13,
-                                                             "total":  -124
-                                                         },
                                                          {
                                                              "date":  "2026-11-25",
                                                              "foreign":  559,
@@ -5329,15 +3395,22 @@ window.CCL_DASHBOARD_DATA = {
                                                              "trust":  0,
                                                              "dealer":  -17,
                                                              "total":  -344
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  193,
+                                                             "trust":  0,
+                                                             "dealer":  -65,
+                                                             "total":  128
                                                          }
                                                      ]
                                  },
                        "scores":  {
-                                      "total":  73.1,
+                                      "total":  75.2,
                                       "fundamental":  35,
-                                      "valuation":  17.1,
-                                      "chips":  16,
-                                      "technical":  5,
+                                      "valuation":  17.5,
+                                      "chips":  18,
+                                      "technical":  4.7,
                                       "grade":  "A 優質首選"
                                   },
                        "tags":  [
@@ -5350,1931 +3423,1933 @@ window.CCL_DASHBOARD_DATA = {
                                     "波段回檔\u003e15%",
                                     "年化PE\u003c20x"
                                 ],
-                       "rank":  4
+                       "rank":  2
                    },
                    {
-                       "id":  "6274",
-                       "name":  "台燿",
-                       "market":  "TPEx",
+                       "id":  "6213",
+                       "name":  "聯茂",
+                       "market":  "TWSE",
                        "tier":  "CCL核心",
-                       "role":  "高階交換器（800G/1.6T）與ASIC伺服器CCL主力戰將",
+                       "role":  "漲價受惠與M7/M8升級黑馬（毛利率跳升彈性最大）",
                        "key_drivers":  [
-                                           "800G/1.6T 高速交換器",
-                                           "美系ASIC專案與M9升級",
-                                           "泰國新廠產能開出",
-                                           "低軌衛星世代交接"
+                                           "中低階與高階板材全面漲價",
+                                           "M7/M8伺服器材料升級",
+                                           "泰國新廠量產",
+                                           "AI伺服器滲透率提升"
                                        ],
-                       "trade_date":  "2026-12-21",
+                       "trade_date":  "2026-12-22",
                        "price":  {
-                                     "close":  589,
-                                     "spread":  13,
-                                     "change_pct":  2.26,
-                                     "vol_lots":  2374,
-                                     "val_bn":  13.89,
-                                     "ma5":  583,
-                                     "ma20":  698.55,
-                                     "ma60":  1099.85,
-                                     "ma120":  1264.09,
-                                     "bias20_pct":  -15.68,
-                                     "bias60_pct":  -46.45,
-                                     "ret_5d":  4.25,
-                                     "ret_20d":  -14.01,
-                                     "ret_60d":  -58.95,
-                                     "rs_20d":  -21.37,
-                                     "high_60d":  1835,
-                                     "dd_60d_pct":  -67.9,
+                                     "close":  435.5,
+                                     "spread":  -23,
+                                     "change_pct":  -5.02,
+                                     "vol_lots":  22026,
+                                     "val_bn":  99.33,
+                                     "ma5":  470.5,
+                                     "ma20":  479.18,
+                                     "ma60":  584.44,
+                                     "ma120":  507.84,
+                                     "bias20_pct":  -9.12,
+                                     "bias60_pct":  -25.48,
+                                     "ret_5d":  1.75,
+                                     "ret_20d":  1.28,
+                                     "ret_60d":  -19.8,
+                                     "rs_20d":  4.91,
+                                     "high_60d":  885,
+                                     "dd_60d_pct":  -50.79,
                                      "history_60d":  [
                                                          {
-                                                             "date":  "2026-09-22",
-                                                             "open":  1480,
-                                                             "high":  1510,
-                                                             "low":  1395,
-                                                             "close":  1440,
-                                                             "vol":  11765,
-                                                             "ma20":  1402.5,
-                                                             "ma60":  1426.42
-                                                         },
-                                                         {
                                                              "date":  "2026-09-23",
-                                                             "open":  1440,
-                                                             "high":  1485,
-                                                             "low":  1420,
-                                                             "close":  1460,
-                                                             "vol":  6869,
-                                                             "ma20":  1399,
-                                                             "ma60":  1422.75
+                                                             "open":  542,
+                                                             "high":  547,
+                                                             "low":  525,
+                                                             "close":  541,
+                                                             "vol":  11528,
+                                                             "ma20":  529.6,
+                                                             "ma60":  434.08
                                                          },
                                                          {
                                                              "date":  "2026-09-24",
-                                                             "open":  1485,
-                                                             "high":  1530,
-                                                             "low":  1475,
-                                                             "close":  1495,
-                                                             "vol":  10538,
-                                                             "ma20":  1401.5,
-                                                             "ma60":  1419.5
+                                                             "open":  595,
+                                                             "high":  595,
+                                                             "low":  592,
+                                                             "close":  595,
+                                                             "vol":  16800,
+                                                             "ma20":  531.2,
+                                                             "ma60":  438
                                                          },
                                                          {
                                                              "date":  "2026-09-29",
-                                                             "open":  1495,
-                                                             "high":  1515,
-                                                             "low":  1465,
-                                                             "close":  1485,
-                                                             "vol":  5928,
-                                                             "ma20":  1401.25,
-                                                             "ma60":  1416.08
+                                                             "open":  620,
+                                                             "high":  628,
+                                                             "low":  588,
+                                                             "close":  620,
+                                                             "vol":  27479,
+                                                             "ma20":  533.1,
+                                                             "ma60":  442.36
                                                          },
                                                          {
                                                              "date":  "2026-09-30",
-                                                             "open":  1500,
-                                                             "high":  1550,
-                                                             "low":  1485,
-                                                             "close":  1520,
-                                                             "vol":  6268,
-                                                             "ma20":  1405.5,
-                                                             "ma60":  1411.58
+                                                             "open":  624,
+                                                             "high":  649,
+                                                             "low":  622,
+                                                             "close":  623,
+                                                             "vol":  23593,
+                                                             "ma20":  536.85,
+                                                             "ma60":  446.18
                                                          },
                                                          {
                                                              "date":  "2026-10-01",
-                                                             "open":  1530,
-                                                             "high":  1540,
-                                                             "low":  1500,
-                                                             "close":  1535,
-                                                             "vol":  4683,
-                                                             "ma20":  1409.75,
-                                                             "ma60":  1410
+                                                             "open":  623,
+                                                             "high":  643,
+                                                             "low":  611,
+                                                             "close":  642,
+                                                             "vol":  14505,
+                                                             "ma20":  541.45,
+                                                             "ma60":  450.28
                                                          },
                                                          {
                                                              "date":  "2026-10-02",
-                                                             "open":  1540,
-                                                             "high":  1685,
-                                                             "low":  1530,
-                                                             "close":  1620,
-                                                             "vol":  12357,
-                                                             "ma20":  1420.25,
-                                                             "ma60":  1410.75
+                                                             "open":  646,
+                                                             "high":  700,
+                                                             "low":  639,
+                                                             "close":  683,
+                                                             "vol":  24367,
+                                                             "ma20":  548.8,
+                                                             "ma60":  455.34
                                                          },
                                                          {
                                                              "date":  "2026-10-05",
-                                                             "open":  1695,
-                                                             "high":  1780,
-                                                             "low":  1680,
-                                                             "close":  1780,
-                                                             "vol":  12194,
-                                                             "ma20":  1442,
-                                                             "ma60":  1413
+                                                             "open":  690,
+                                                             "high":  751,
+                                                             "low":  682,
+                                                             "close":  751,
+                                                             "vol":  20064,
+                                                             "ma20":  560.75,
+                                                             "ma60":  461.3
                                                          },
                                                          {
                                                              "date":  "2026-10-06",
-                                                             "open":  1775,
-                                                             "high":  1775,
-                                                             "low":  1680,
-                                                             "close":  1755,
-                                                             "vol":  17508,
-                                                             "ma20":  1461.5,
-                                                             "ma60":  1416.08
+                                                             "open":  797,
+                                                             "high":  818,
+                                                             "low":  762,
+                                                             "close":  787,
+                                                             "vol":  32340,
+                                                             "ma20":  574.25,
+                                                             "ma60":  468
                                                          },
                                                          {
                                                              "date":  "2026-10-07",
-                                                             "open":  1740,
-                                                             "high":  1835,
-                                                             "low":  1710,
-                                                             "close":  1720,
-                                                             "vol":  12221,
-                                                             "ma20":  1479,
-                                                             "ma60":  1418.92
+                                                             "open":  787,
+                                                             "high":  813,
+                                                             "low":  780,
+                                                             "close":  796,
+                                                             "vol":  15951,
+                                                             "ma20":  588.4,
+                                                             "ma60":  475.28
                                                          },
                                                          {
                                                              "date":  "2026-10-08",
-                                                             "open":  1705,
-                                                             "high":  1750,
-                                                             "low":  1645,
-                                                             "close":  1740,
-                                                             "vol":  7917,
-                                                             "ma20":  1498.75,
-                                                             "ma60":  1424.67
+                                                             "open":  786,
+                                                             "high":  806,
+                                                             "low":  763,
+                                                             "close":  806,
+                                                             "vol":  5221,
+                                                             "ma20":  603.2,
+                                                             "ma60":  482.9
                                                          },
                                                          {
                                                              "date":  "2026-10-12",
-                                                             "open":  1700,
-                                                             "high":  1740,
-                                                             "low":  1685,
-                                                             "close":  1735,
-                                                             "vol":  4147,
-                                                             "ma20":  1518.25,
-                                                             "ma60":  1429.67
+                                                             "open":  804,
+                                                             "high":  825,
+                                                             "low":  803,
+                                                             "close":  812,
+                                                             "vol":  3444,
+                                                             "ma20":  617.65,
+                                                             "ma60":  490.85
                                                          },
                                                          {
                                                              "date":  "2026-10-13",
-                                                             "open":  1680,
-                                                             "high":  1715,
-                                                             "low":  1595,
-                                                             "close":  1655,
-                                                             "vol":  10012,
-                                                             "ma20":  1531.25,
-                                                             "ma60":  1435.67
+                                                             "open":  793,
+                                                             "high":  801,
+                                                             "low":  731,
+                                                             "close":  795,
+                                                             "vol":  7988,
+                                                             "ma20":  631.45,
+                                                             "ma60":  498.68
                                                          },
                                                          {
                                                              "date":  "2026-10-14",
-                                                             "open":  1690,
-                                                             "high":  1745,
-                                                             "low":  1660,
-                                                             "close":  1735,
-                                                             "vol":  9726,
-                                                             "ma20":  1549.75,
-                                                             "ma60":  1445.08
+                                                             "open":  813,
+                                                             "high":  858,
+                                                             "low":  813,
+                                                             "close":  856,
+                                                             "vol":  4870,
+                                                             "ma20":  648.8,
+                                                             "ma60":  507.63
                                                          },
                                                          {
                                                              "date":  "2026-10-15",
-                                                             "open":  1620,
-                                                             "high":  1730,
-                                                             "low":  1605,
-                                                             "close":  1625,
-                                                             "vol":  14252,
-                                                             "ma20":  1560.5,
-                                                             "ma60":  1453.42
+                                                             "open":  801,
+                                                             "high":  836,
+                                                             "low":  779,
+                                                             "close":  799,
+                                                             "vol":  6909,
+                                                             "ma20":  663,
+                                                             "ma60":  515.58
                                                          },
                                                          {
                                                              "date":  "2026-10-16",
-                                                             "open":  1660,
-                                                             "high":  1665,
-                                                             "low":  1570,
-                                                             "close":  1615,
-                                                             "vol":  10991,
-                                                             "ma20":  1572.75,
-                                                             "ma60":  1459.75
+                                                             "open":  809,
+                                                             "high":  809,
+                                                             "low":  746,
+                                                             "close":  774,
+                                                             "vol":  4948,
+                                                             "ma20":  675.75,
+                                                             "ma60":  522.57
                                                          },
                                                          {
                                                              "date":  "2026-10-19",
-                                                             "open":  1525,
-                                                             "high":  1640,
-                                                             "low":  1500,
-                                                             "close":  1630,
-                                                             "vol":  10236,
-                                                             "ma20":  1583.5,
-                                                             "ma60":  1464.33
+                                                             "open":  728,
+                                                             "high":  785,
+                                                             "low":  721,
+                                                             "close":  767,
+                                                             "vol":  4563,
+                                                             "ma20":  686.6,
+                                                             "ma60":  529.23
                                                          },
                                                          {
                                                              "date":  "2026-10-20",
-                                                             "open":  1625,
-                                                             "high":  1650,
-                                                             "low":  1535,
-                                                             "close":  1550,
-                                                             "vol":  9283,
-                                                             "ma20":  1595,
-                                                             "ma60":  1467.92
+                                                             "open":  779,
+                                                             "high":  792,
+                                                             "low":  740,
+                                                             "close":  749,
+                                                             "vol":  16550,
+                                                             "ma20":  699.3,
+                                                             "ma60":  535.99
                                                          },
                                                          {
                                                              "date":  "2026-10-21",
-                                                             "open":  1610,
-                                                             "high":  1635,
-                                                             "low":  1475,
-                                                             "close":  1500,
-                                                             "vol":  20818,
-                                                             "ma20":  1601.5,
-                                                             "ma60":  1472.08
+                                                             "open":  820,
+                                                             "high":  823,
+                                                             "low":  820,
+                                                             "close":  823,
+                                                             "vol":  4239,
+                                                             "ma20":  715.2,
+                                                             "ma60":  544.55
                                                          },
                                                          {
                                                              "date":  "2026-10-22",
-                                                             "open":  1520,
-                                                             "high":  1615,
-                                                             "low":  1410,
-                                                             "close":  1420,
-                                                             "vol":  18732,
-                                                             "ma20":  1600.75,
-                                                             "ma60":  1474.83
+                                                             "open":  863,
+                                                             "high":  885,
+                                                             "low":  770,
+                                                             "close":  777,
+                                                             "vol":  38696,
+                                                             "ma20":  726.95,
+                                                             "ma60":  552.38
                                                          },
                                                          {
                                                              "date":  "2026-10-27",
-                                                             "open":  1450,
-                                                             "high":  1450,
-                                                             "low":  1280,
-                                                             "close":  1280,
-                                                             "vol":  16390,
-                                                             "ma20":  1592.75,
-                                                             "ma60":  1477.33
+                                                             "open":  834,
+                                                             "high":  854,
+                                                             "low":  737,
+                                                             "close":  746,
+                                                             "vol":  37155,
+                                                             "ma20":  737.1,
+                                                             "ma60":  560.21
                                                          },
                                                          {
                                                              "date":  "2026-10-28",
-                                                             "open":  1350,
-                                                             "high":  1380,
-                                                             "low":  1315,
-                                                             "close":  1375,
-                                                             "vol":  8595,
-                                                             "ma20":  1588.5,
-                                                             "ma60":  1483.25
+                                                             "open":  789,
+                                                             "high":  804,
+                                                             "low":  744,
+                                                             "close":  778,
+                                                             "vol":  19554,
+                                                             "ma20":  748.95,
+                                                             "ma60":  569.02
                                                          },
                                                          {
                                                              "date":  "2026-10-29",
-                                                             "open":  1395,
-                                                             "high":  1450,
-                                                             "low":  1345,
-                                                             "close":  1390,
-                                                             "vol":  10234,
-                                                             "ma20":  1583.25,
-                                                             "ma60":  1489.58
+                                                             "open":  773,
+                                                             "high":  815,
+                                                             "low":  742,
+                                                             "close":  745,
+                                                             "vol":  26067,
+                                                             "ma20":  756.45,
+                                                             "ma60":  577.45
                                                          },
                                                          {
                                                              "date":  "2026-10-30",
-                                                             "open":  1280,
-                                                             "high":  1315,
-                                                             "low":  1255,
-                                                             "close":  1265,
-                                                             "vol":  10940,
-                                                             "ma20":  1572.25,
-                                                             "ma60":  1492.17
+                                                             "open":  692,
+                                                             "high":  715,
+                                                             "low":  672,
+                                                             "close":  687,
+                                                             "vol":  20609,
+                                                             "ma20":  759.8,
+                                                             "ma60":  584.52
                                                          },
                                                          {
                                                              "date":  "2026-11-02",
-                                                             "open":  1175,
-                                                             "high":  1245,
-                                                             "low":  1175,
-                                                             "close":  1210,
-                                                             "vol":  13390,
-                                                             "ma20":  1556.75,
-                                                             "ma60":  1492
+                                                             "open":  634,
+                                                             "high":  679,
+                                                             "low":  631,
+                                                             "close":  656,
+                                                             "vol":  20498,
+                                                             "ma20":  761.45,
+                                                             "ma60":  590.63
                                                          },
                                                          {
                                                              "date":  "2026-11-03",
-                                                             "open":  1155,
-                                                             "high":  1205,
-                                                             "low":  1090,
-                                                             "close":  1090,
-                                                             "vol":  11675,
-                                                             "ma20":  1534.5,
-                                                             "ma60":  1487.83
+                                                             "open":  631,
+                                                             "high":  662,
+                                                             "low":  597,
+                                                             "close":  600,
+                                                             "vol":  25062,
+                                                             "ma20":  759.35,
+                                                             "ma60":  595.47
                                                          },
                                                          {
                                                              "date":  "2026-11-04",
-                                                             "open":  1130,
-                                                             "high":  1145,
-                                                             "low":  1010,
-                                                             "close":  1115,
-                                                             "vol":  19040,
-                                                             "ma20":  1509.25,
-                                                             "ma60":  1481.92
+                                                             "open":  630,
+                                                             "high":  652,
+                                                             "low":  560,
+                                                             "close":  612,
+                                                             "vol":  42886,
+                                                             "ma20":  755.8,
+                                                             "ma60":  599.98
                                                          },
                                                          {
                                                              "date":  "2026-11-05",
-                                                             "open":  1030,
-                                                             "high":  1045,
-                                                             "low":  1005,
-                                                             "close":  1005,
-                                                             "vol":  10925,
-                                                             "ma20":  1470.5,
-                                                             "ma60":  1473.17
+                                                             "open":  563,
+                                                             "high":  563,
+                                                             "low":  551,
+                                                             "close":  551,
+                                                             "vol":  5295,
+                                                             "ma20":  745.8,
+                                                             "ma60":  602.92
                                                          },
                                                          {
                                                              "date":  "2026-11-06",
-                                                             "open":  905,
-                                                             "high":  928,
-                                                             "low":  905,
-                                                             "close":  906,
-                                                             "vol":  10682,
-                                                             "ma20":  1428.05,
-                                                             "ma60":  1464.27
+                                                             "open":  496,
+                                                             "high":  496,
+                                                             "low":  496,
+                                                             "close":  496,
+                                                             "vol":  6365,
+                                                             "ma20":  731.25,
+                                                             "ma60":  604.7
                                                          },
                                                          {
                                                              "date":  "2026-11-09",
-                                                             "open":  918,
-                                                             "high":  972,
-                                                             "low":  897,
-                                                             "close":  962,
-                                                             "vol":  16658,
-                                                             "ma20":  1390.15,
-                                                             "ma60":  1455.97
+                                                             "open":  495.5,
+                                                             "high":  538,
+                                                             "low":  481.5,
+                                                             "close":  531,
+                                                             "vol":  6905,
+                                                             "ma20":  718,
+                                                             "ma60":  606.42
                                                          },
                                                          {
                                                              "date":  "2026-11-10",
-                                                             "open":  995,
-                                                             "high":  1050,
-                                                             "low":  947,
-                                                             "close":  982,
-                                                             "vol":  19547,
-                                                             "ma20":  1352.25,
-                                                             "ma60":  1445.58
+                                                             "open":  546,
+                                                             "high":  584,
+                                                             "low":  520,
+                                                             "close":  528,
+                                                             "vol":  5612,
+                                                             "ma20":  704.1,
+                                                             "ma60":  607.69
                                                          },
                                                          {
                                                              "date":  "2026-11-11",
-                                                             "open":  1000,
-                                                             "high":  1070,
-                                                             "low":  992,
-                                                             "close":  1060,
-                                                             "vol":  12373,
-                                                             "ma20":  1318.5,
-                                                             "ma60":  1436.58
+                                                             "open":  541,
+                                                             "high":  580,
+                                                             "low":  538,
+                                                             "close":  580,
+                                                             "vol":  6500,
+                                                             "ma20":  692.5,
+                                                             "ma60":  609.62
                                                          },
                                                          {
                                                              "date":  "2026-11-12",
-                                                             "open":  1055,
-                                                             "high":  1080,
-                                                             "low":  954,
-                                                             "close":  956,
-                                                             "vol":  15640,
-                                                             "ma20":  1283.55,
-                                                             "ma60":  1425.85
+                                                             "open":  595,
+                                                             "high":  602,
+                                                             "low":  522,
+                                                             "close":  522,
+                                                             "vol":  42181,
+                                                             "ma20":  678.85,
+                                                             "ma60":  610.51
                                                          },
                                                          {
                                                              "date":  "2026-11-13",
-                                                             "open":  998,
-                                                             "high":  1030,
-                                                             "low":  960,
-                                                             "close":  974,
-                                                             "vol":  11119,
-                                                             "ma20":  1245.5,
-                                                             "ma60":  1414.17
+                                                             "open":  538,
+                                                             "high":  573,
+                                                             "low":  528,
+                                                             "close":  533,
+                                                             "vol":  21885,
+                                                             "ma20":  662.7,
+                                                             "ma60":  611.39
                                                          },
                                                          {
                                                              "date":  "2026-11-16",
-                                                             "open":  962,
-                                                             "high":  962,
-                                                             "low":  877,
-                                                             "close":  877,
-                                                             "vol":  6187,
-                                                             "ma20":  1208.1,
-                                                             "ma60":  1402.12
+                                                             "open":  518,
+                                                             "high":  519,
+                                                             "low":  480,
+                                                             "close":  480,
+                                                             "vol":  11109,
+                                                             "ma20":  646.75,
+                                                             "ma60":  611.38
                                                          },
                                                          {
                                                              "date":  "2026-11-17",
-                                                             "open":  791,
-                                                             "high":  824,
-                                                             "low":  790,
-                                                             "close":  790,
-                                                             "vol":  9115,
-                                                             "ma20":  1166.85,
-                                                             "ma60":  1389.53
+                                                             "open":  432,
+                                                             "high":  460.5,
+                                                             "low":  432,
+                                                             "close":  432,
+                                                             "vol":  17149,
+                                                             "ma20":  629.65,
+                                                             "ma60":  610.44
                                                          },
                                                          {
                                                              "date":  "2026-11-18",
-                                                             "open":  812,
-                                                             "high":  816,
-                                                             "low":  720,
-                                                             "close":  768,
-                                                             "vol":  19973,
-                                                             "ma20":  1123.75,
-                                                             "ma60":  1377.33
+                                                             "open":  447,
+                                                             "high":  450.5,
+                                                             "low":  397,
+                                                             "close":  438.5,
+                                                             "vol":  27418,
+                                                             "ma20":  613.22,
+                                                             "ma60":  609.68
                                                          },
                                                          {
                                                              "date":  "2026-11-19",
-                                                             "open":  766,
-                                                             "high":  775,
-                                                             "low":  692,
-                                                             "close":  692,
-                                                             "vol":  9497,
-                                                             "ma20":  1080.85,
-                                                             "ma60":  1362.62
+                                                             "open":  430,
+                                                             "high":  435,
+                                                             "low":  395,
+                                                             "close":  395,
+                                                             "vol":  10758,
+                                                             "ma20":  595.52,
+                                                             "ma60":  607.77
                                                          },
                                                          {
                                                              "date":  "2026-11-20",
-                                                             "open":  623,
-                                                             "high":  623,
-                                                             "low":  623,
-                                                             "close":  623,
-                                                             "vol":  2100,
-                                                             "ma20":  1037,
-                                                             "ma60":  1348.08
+                                                             "open":  355.5,
+                                                             "high":  355.5,
+                                                             "low":  355.5,
+                                                             "close":  355.5,
+                                                             "vol":  1515,
+                                                             "ma20":  572.15,
+                                                             "ma60":  605.14
                                                          },
                                                          {
                                                              "date":  "2026-11-23",
-                                                             "open":  600,
-                                                             "high":  685,
-                                                             "low":  585,
-                                                             "close":  685,
-                                                             "vol":  18372,
-                                                             "ma20":  1000.25,
-                                                             "ma60":  1335.25
+                                                             "open":  337,
+                                                             "high":  391,
+                                                             "low":  321.5,
+                                                             "close":  391,
+                                                             "vol":  27929,
+                                                             "ma20":  552.85,
+                                                             "ma60":  603.62
                                                          },
                                                          {
                                                              "date":  "2026-11-24",
-                                                             "open":  753,
-                                                             "high":  753,
-                                                             "low":  753,
-                                                             "close":  753,
-                                                             "vol":  295,
-                                                             "ma20":  973.9,
-                                                             "ma60":  1323.05
+                                                             "open":  430,
+                                                             "high":  430,
+                                                             "low":  430,
+                                                             "close":  430,
+                                                             "vol":  481,
+                                                             "ma20":  537.05,
+                                                             "ma60":  601.95
                                                          },
                                                          {
                                                              "date":  "2026-11-25",
-                                                             "open":  740,
-                                                             "high":  801,
-                                                             "low":  685,
-                                                             "close":  739,
-                                                             "vol":  28166,
-                                                             "ma20":  942.1,
-                                                             "ma60":  1309.87
+                                                             "open":  411.5,
+                                                             "high":  439,
+                                                             "low":  387,
+                                                             "close":  390,
+                                                             "vol":  31902,
+                                                             "ma20":  517.65,
+                                                             "ma60":  598.73
                                                          },
                                                          {
                                                              "date":  "2026-11-26",
-                                                             "open":  787,
-                                                             "high":  812,
-                                                             "low":  756,
-                                                             "close":  794,
-                                                             "vol":  16870,
-                                                             "ma20":  912.3,
-                                                             "ma60":  1299.02
+                                                             "open":  418,
+                                                             "high":  429,
+                                                             "low":  402,
+                                                             "close":  429,
+                                                             "vol":  19833,
+                                                             "ma20":  501.85,
+                                                             "ma60":  596.5
                                                          },
                                                          {
                                                              "date":  "2026-11-27",
-                                                             "open":  788,
-                                                             "high":  802,
-                                                             "low":  752,
-                                                             "close":  759,
-                                                             "vol":  13335,
-                                                             "ma20":  887,
-                                                             "ma60":  1286.83
+                                                             "open":  438,
+                                                             "high":  438.5,
+                                                             "low":  410,
+                                                             "close":  416,
+                                                             "vol":  15149,
+                                                             "ma20":  488.3,
+                                                             "ma60":  593.73
                                                          },
                                                          {
                                                              "date":  "2026-11-30",
-                                                             "open":  799,
-                                                             "high":  819,
-                                                             "low":  763,
-                                                             "close":  800,
-                                                             "vol":  47770,
-                                                             "ma20":  866.5,
-                                                             "ma60":  1276.25
+                                                             "open":  439,
+                                                             "high":  453,
+                                                             "low":  423.5,
+                                                             "close":  447,
+                                                             "vol":  23900,
+                                                             "ma20":  477.85,
+                                                             "ma60":  592.05
                                                          },
                                                          {
                                                              "date":  "2026-12-01",
-                                                             "open":  808,
-                                                             "high":  880,
-                                                             "low":  800,
-                                                             "close":  822,
-                                                             "vol":  28102,
-                                                             "ma20":  853.1,
-                                                             "ma60":  1265.78
+                                                             "open":  447,
+                                                             "high":  491.5,
+                                                             "low":  446.5,
+                                                             "close":  479,
+                                                             "vol":  25652,
+                                                             "ma20":  471.8,
+                                                             "ma60":  590.87
                                                          },
                                                          {
                                                              "date":  "2026-12-02",
-                                                             "open":  859,
-                                                             "high":  861,
-                                                             "low":  770,
-                                                             "close":  784,
-                                                             "vol":  19766,
-                                                             "ma20":  836.55,
-                                                             "ma60":  1255.35
+                                                             "open":  496,
+                                                             "high":  526,
+                                                             "low":  492.5,
+                                                             "close":  516,
+                                                             "vol":  52742,
+                                                             "ma20":  467,
+                                                             "ma60":  590.53
                                                          },
                                                          {
                                                              "date":  "2026-12-03",
-                                                             "open":  792,
-                                                             "high":  862,
-                                                             "low":  789,
-                                                             "close":  862,
-                                                             "vol":  20747,
-                                                             "ma20":  829.4,
-                                                             "ma60":  1247.3
+                                                             "open":  520,
+                                                             "high":  567,
+                                                             "low":  517,
+                                                             "close":  567,
+                                                             "vol":  24244,
+                                                             "ma20":  467.8,
+                                                             "ma60":  591.45
                                                          },
                                                          {
                                                              "date":  "2026-12-04",
-                                                             "open":  875,
-                                                             "high":  879,
-                                                             "low":  827,
-                                                             "close":  828,
-                                                             "vol":  23791,
-                                                             "ma20":  825.5,
-                                                             "ma60":  1238.35
+                                                             "open":  606,
+                                                             "high":  623,
+                                                             "low":  585,
+                                                             "close":  586,
+                                                             "vol":  50162,
+                                                             "ma20":  472.3,
+                                                             "ma60":  592.6
                                                          },
                                                          {
                                                              "date":  "2026-12-07",
-                                                             "open":  760,
-                                                             "high":  777,
-                                                             "low":  746,
-                                                             "close":  746,
-                                                             "vol":  4050,
-                                                             "ma20":  814.7,
-                                                             "ma60":  1227.95
+                                                             "open":  558,
+                                                             "high":  566,
+                                                             "low":  528,
+                                                             "close":  528,
+                                                             "vol":  42084,
+                                                             "ma20":  472.15,
+                                                             "ma60":  592.85
                                                          },
                                                          {
                                                              "date":  "2026-12-08",
-                                                             "open":  689,
-                                                             "high":  720,
-                                                             "low":  675,
-                                                             "close":  693,
-                                                             "vol":  15811,
-                                                             "ma20":  800.25,
-                                                             "ma60":  1217.08
+                                                             "open":  517,
+                                                             "high":  535,
+                                                             "low":  500,
+                                                             "close":  514,
+                                                             "vol":  4215,
+                                                             "ma20":  471.45,
+                                                             "ma60":  592.92
                                                          },
                                                          {
                                                              "date":  "2026-12-09",
-                                                             "open":  684,
-                                                             "high":  696,
-                                                             "low":  626,
-                                                             "close":  651,
-                                                             "vol":  14437,
-                                                             "ma20":  779.8,
-                                                             "ma60":  1205.52
+                                                             "open":  499,
+                                                             "high":  530,
+                                                             "low":  491,
+                                                             "close":  524,
+                                                             "vol":  3248,
+                                                             "ma20":  468.65,
+                                                             "ma60":  592.93
                                                          },
                                                          {
                                                              "date":  "2026-12-10",
-                                                             "open":  681,
-                                                             "high":  716,
-                                                             "low":  652,
-                                                             "close":  663,
-                                                             "vol":  18286,
-                                                             "ma20":  765.15,
-                                                             "ma60":  1193.32
+                                                             "open":  552,
+                                                             "high":  553,
+                                                             "low":  500,
+                                                             "close":  514,
+                                                             "vol":  3630,
+                                                             "ma20":  468.25,
+                                                             "ma60":  592.85
                                                          },
                                                          {
                                                              "date":  "2026-12-11",
-                                                             "open":  601,
-                                                             "high":  612,
-                                                             "low":  597,
-                                                             "close":  597,
-                                                             "vol":  4296,
-                                                             "ma20":  746.3,
-                                                             "ma60":  1180.52
+                                                             "open":  463,
+                                                             "high":  463,
+                                                             "low":  463,
+                                                             "close":  463,
+                                                             "vol":  2238,
+                                                             "ma20":  464.75,
+                                                             "ma60":  592.08
                                                          },
                                                          {
                                                              "date":  "2026-12-14",
-                                                             "open":  586,
-                                                             "high":  595,
-                                                             "low":  550,
-                                                             "close":  565,
-                                                             "vol":  14061,
-                                                             "ma20":  730.7,
-                                                             "ma60":  1166.43
+                                                             "open":  455,
+                                                             "high":  458,
+                                                             "low":  417.5,
+                                                             "close":  430,
+                                                             "vol":  6104,
+                                                             "ma20":  462.25,
+                                                             "ma60":  590.67
                                                          },
                                                          {
                                                              "date":  "2026-12-15",
-                                                             "open":  555,
-                                                             "high":  580,
-                                                             "low":  530,
-                                                             "close":  553,
-                                                             "vol":  13499,
-                                                             "ma20":  718.85,
-                                                             "ma60":  1152.82
+                                                             "open":  420,
+                                                             "high":  438,
+                                                             "low":  401.5,
+                                                             "close":  428,
+                                                             "vol":  3402,
+                                                             "ma20":  462.05,
+                                                             "ma60":  589.15
                                                          },
                                                          {
                                                              "date":  "2026-12-16",
-                                                             "open":  536,
-                                                             "high":  575,
-                                                             "low":  498,
-                                                             "close":  570,
-                                                             "vol":  4769,
-                                                             "ma20":  708.95,
-                                                             "ma60":  1138.73
+                                                             "open":  419.5,
+                                                             "high":  470.5,
+                                                             "low":  385.5,
+                                                             "close":  470.5,
+                                                             "vol":  4823,
+                                                             "ma20":  463.65,
+                                                             "ma60":  587.83
                                                          },
                                                          {
                                                              "date":  "2026-12-17",
-                                                             "open":  608,
-                                                             "high":  627,
-                                                             "low":  606,
-                                                             "close":  627,
-                                                             "vol":  3852,
-                                                             "ma20":  705.7,
-                                                             "ma60":  1127.18
+                                                             "open":  517,
+                                                             "high":  517,
+                                                             "low":  508,
+                                                             "close":  517,
+                                                             "vol":  8240,
+                                                             "ma20":  469.75,
+                                                             "ma60":  588.19
                                                          },
                                                          {
                                                              "date":  "2026-12-18",
-                                                             "open":  640,
-                                                             "high":  642,
-                                                             "low":  575,
-                                                             "close":  576,
-                                                             "vol":  4164,
-                                                             "ma20":  703.35,
-                                                             "ma60":  1113.95
+                                                             "open":  550,
+                                                             "high":  558,
+                                                             "low":  465.5,
+                                                             "close":  471,
+                                                             "vol":  39518,
+                                                             "ma20":  475.52,
+                                                             "ma60":  587.62
                                                          },
                                                          {
                                                              "date":  "2026-12-21",
-                                                             "open":  587,
-                                                             "high":  593,
-                                                             "low":  576,
-                                                             "close":  589,
-                                                             "vol":  2374,
-                                                             "ma20":  698.55,
-                                                             "ma60":  1099.85
+                                                             "open":  478,
+                                                             "high":  488,
+                                                             "low":  448,
+                                                             "close":  458.5,
+                                                             "vol":  22996,
+                                                             "ma20":  478.9,
+                                                             "ma60":  586.23
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  454.5,
+                                                             "high":  479,
+                                                             "low":  422,
+                                                             "close":  435.5,
+                                                             "vol":  22026,
+                                                             "ma20":  479.18,
+                                                             "ma60":  584.44
                                                          }
                                                      ]
                                  },
                        "revenue":  {
                                        "latest_ym":  "2026-11",
-                                       "latest_bn":  64.11,
-                                       "mom_pct":  -1.05,
-                                       "yoy_pct":  111.94,
-                                       "ytd_bn":  551.93,
-                                       "ytd_yoy_pct":  103.71,
-                                       "is_12m_high":  false,
+                                       "latest_bn":  63.9,
+                                       "mom_pct":  5.87,
+                                       "yoy_pct":  113.24,
+                                       "ytd_bn":  487.17,
+                                       "ytd_yoy_pct":  62.78,
+                                       "is_12m_high":  true,
                                        "history_12m":  [
                                                            {
                                                                "ym":  "2025-12",
-                                                               "rev_bn":  32.5,
-                                                               "yoy":  60.99
+                                                               "rev_bn":  31.71,
+                                                               "yoy":  30.16
                                                            },
                                                            {
                                                                "ym":  "2026-01",
-                                                               "rev_bn":  35.33,
-                                                               "yoy":  74.82
+                                                               "rev_bn":  31.64,
+                                                               "yoy":  42.19
                                                            },
                                                            {
                                                                "ym":  "2026-02",
-                                                               "rev_bn":  27.41,
-                                                               "yoy":  27.28
+                                                               "rev_bn":  26.1,
+                                                               "yoy":  9.01
                                                            },
                                                            {
                                                                "ym":  "2026-03",
-                                                               "rev_bn":  37.82,
-                                                               "yoy":  72.34
+                                                               "rev_bn":  33.7,
+                                                               "yoy":  13.8
                                                            },
                                                            {
                                                                "ym":  "2026-04",
-                                                               "rev_bn":  46.1,
-                                                               "yoy":  97.97
+                                                               "rev_bn":  35.13,
+                                                               "yoy":  13.78
                                                            },
                                                            {
                                                                "ym":  "2026-05",
-                                                               "rev_bn":  47.94,
-                                                               "yoy":  128.49
+                                                               "rev_bn":  38.03,
+                                                               "yoy":  29.31
                                                            },
                                                            {
                                                                "ym":  "2026-06",
-                                                               "rev_bn":  48.95,
-                                                               "yoy":  107.72
+                                                               "rev_bn":  42.14,
+                                                               "yoy":  47.94
                                                            },
                                                            {
                                                                "ym":  "2026-07",
-                                                               "rev_bn":  59.08,
-                                                               "yoy":  121.52
+                                                               "rev_bn":  47.49,
+                                                               "yoy":  96.88
                                                            },
                                                            {
                                                                "ym":  "2026-08",
-                                                               "rev_bn":  59.15,
-                                                               "yoy":  132.48
+                                                               "rev_bn":  50.44,
+                                                               "yoy":  97.93
                                                            },
                                                            {
                                                                "ym":  "2026-09",
-                                                               "rev_bn":  61.26,
-                                                               "yoy":  114.8
+                                                               "rev_bn":  58.24,
+                                                               "yoy":  110.74
                                                            },
                                                            {
                                                                "ym":  "2026-10",
-                                                               "rev_bn":  64.78,
-                                                               "yoy":  127
+                                                               "rev_bn":  60.36,
+                                                               "yoy":  119.53
                                                            },
                                                            {
                                                                "ym":  "2026-11",
-                                                               "rev_bn":  64.11,
-                                                               "yoy":  111.94
+                                                               "rev_bn":  63.9,
+                                                               "yoy":  113.24
                                                            }
                                                        ]
                                    },
                        "financials":  {
                                           "latest_quarter":  "2026Q3",
-                                          "gm_pct":  36.93,
-                                          "gm_qoq_pp":  7.21,
-                                          "om_pct":  31.02,
-                                          "nm_pct":  21.49,
-                                          "q_eps":  12.88,
-                                          "ytd_eps":  25.26,
+                                          "gm_pct":  34.33,
+                                          "gm_qoq_pp":  12.31,
+                                          "om_pct":  27.75,
+                                          "nm_pct":  19.58,
+                                          "q_eps":  8.41,
+                                          "ytd_eps":  12.8,
                                           "triple_up":  true,
                                           "history_q":  [
                                                             {
                                                                 "date":  "2025-06-30",
                                                                 "quarter":  "2025Q2",
-                                                                "rev_bn":  67.8,
-                                                                "gm":  21.17,
-                                                                "om":  12.57,
-                                                                "nm":  9.61,
-                                                                "eps":  2.36
+                                                                "rev_bn":  88.77,
+                                                                "gm":  15.59,
+                                                                "om":  8.88,
+                                                                "nm":  4.74,
+                                                                "eps":  1.16
                                                             },
                                                             {
                                                                 "date":  "2025-09-30",
                                                                 "quarter":  "2025Q3",
-                                                                "rev_bn":  80.63,
-                                                                "gm":  23.75,
-                                                                "om":  15.7,
-                                                                "nm":  12.43,
-                                                                "eps":  3.58
+                                                                "rev_bn":  77.24,
+                                                                "gm":  13.73,
+                                                                "om":  5.77,
+                                                                "nm":  4.2,
+                                                                "eps":  0.89
                                                             },
                                                             {
                                                                 "date":  "2025-12-31",
                                                                 "quarter":  "2025Q4",
-                                                                "rev_bn":  91.25,
-                                                                "gm":  22.08,
-                                                                "om":  14.14,
-                                                                "nm":  11.87,
-                                                                "eps":  3.76
+                                                                "rev_bn":  89.17,
+                                                                "gm":  14.14,
+                                                                "om":  7.04,
+                                                                "nm":  4.8,
+                                                                "eps":  1.18
                                                             },
                                                             {
                                                                 "date":  "2026-03-31",
                                                                 "quarter":  "2026Q1",
-                                                                "rev_bn":  100.54,
-                                                                "gm":  25.15,
-                                                                "om":  18.18,
-                                                                "nm":  12.53,
-                                                                "eps":  4.36
+                                                                "rev_bn":  91.43,
+                                                                "gm":  11.42,
+                                                                "om":  4.64,
+                                                                "nm":  3.44,
+                                                                "eps":  0.87
                                                             },
                                                             {
                                                                 "date":  "2026-06-30",
                                                                 "quarter":  "2026Q2",
-                                                                "rev_bn":  143.01,
-                                                                "gm":  29.72,
-                                                                "om":  23.48,
-                                                                "nm":  16.37,
-                                                                "eps":  8.02
+                                                                "rev_bn":  115.3,
+                                                                "gm":  22.02,
+                                                                "om":  16.03,
+                                                                "nm":  11.1,
+                                                                "eps":  3.52
                                                             },
                                                             {
                                                                 "date":  "2026-09-30",
                                                                 "quarter":  "2026Q3",
-                                                                "rev_bn":  179.49,
-                                                                "gm":  36.93,
-                                                                "om":  31.02,
-                                                                "nm":  21.49,
-                                                                "eps":  12.88
+                                                                "rev_bn":  156.17,
+                                                                "gm":  34.33,
+                                                                "om":  27.75,
+                                                                "nm":  19.58,
+                                                                "eps":  8.41
                                                             }
                                                         ]
                                       },
                        "valuation":  {
-                                         "per":  20.65,
-                                         "annualized_pe":  11.4,
-                                         "pbr":  6.27,
-                                         "div_yield_pct":  1.27,
-                                         "pe_min_1y":  19.39,
-                                         "pe_max_1y":  137.28,
-                                         "pe_pct_1y":  2
+                                         "per":  31.17,
+                                         "annualized_pe":  12.9,
+                                         "pbr":  6.11,
+                                         "div_yield_pct":  0.69,
+                                         "pe_min_1y":  25.45,
+                                         "pe_max_1y":  132.71,
+                                         "pe_pct_1y":  8.6
                                      },
                        "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  -429,
-                                     "trust_1d":  -19,
-                                     "dealer_1d":  134,
-                                     "total_1d":  -314,
-                                     "foreign_5d":  283,
-                                     "trust_5d":  -626,
-                                     "dealer_5d":  419,
-                                     "total_5d":  76,
-                                     "foreign_20d":  6161,
-                                     "trust_20d":  -7017,
-                                     "dealer_20d":  -900,
-                                     "total_20d":  -1756,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  11267,
-                                     "margin_chg_1d":  22,
-                                     "margin_chg_5d":  -723,
-                                     "margin_usage":  15.02,
-                                     "short_bal":  335,
-                                     "short_ratio":  2.97,
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  -1826,
+                                     "trust_1d":  2082,
+                                     "dealer_1d":  -142,
+                                     "total_1d":  114,
+                                     "foreign_5d":  -16949,
+                                     "trust_5d":  9946,
+                                     "dealer_5d":  -514,
+                                     "total_5d":  -7517,
+                                     "foreign_20d":  -14019,
+                                     "trust_20d":  12661,
+                                     "dealer_20d":  -378,
+                                     "total_20d":  -1736,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  16254,
+                                     "margin_chg_1d":  925,
+                                     "margin_chg_5d":  1974,
+                                     "margin_usage":  17.88,
+                                     "short_bal":  171,
+                                     "short_ratio":  1.05,
                                      "history_20d":  [
                                                          {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  -70,
-                                                             "trust":  0,
-                                                             "dealer":  4,
-                                                             "total":  -66
-                                                         },
-                                                         {
                                                              "date":  "2026-11-25",
-                                                             "foreign":  -2947,
-                                                             "trust":  63,
-                                                             "dealer":  -108,
-                                                             "total":  -2992
+                                                             "foreign":  -3399,
+                                                             "trust":  1578,
+                                                             "dealer":  -81,
+                                                             "total":  -1902
                                                          },
                                                          {
                                                              "date":  "2026-11-26",
-                                                             "foreign":  -998,
-                                                             "trust":  -200,
-                                                             "dealer":  121,
-                                                             "total":  -1077
+                                                             "foreign":  461,
+                                                             "trust":  125,
+                                                             "dealer":  59,
+                                                             "total":  645
                                                          },
                                                          {
                                                              "date":  "2026-11-27",
-                                                             "foreign":  1576,
-                                                             "trust":  -373,
-                                                             "dealer":  -169,
-                                                             "total":  1035
+                                                             "foreign":  -1455,
+                                                             "trust":  12,
+                                                             "dealer":  -160,
+                                                             "total":  -1603
                                                          },
                                                          {
                                                              "date":  "2026-11-30",
-                                                             "foreign":  1241,
-                                                             "trust":  -672,
-                                                             "dealer":  27,
-                                                             "total":  596
+                                                             "foreign":  932,
+                                                             "trust":  -1241,
+                                                             "dealer":  219,
+                                                             "total":  -90
                                                          },
                                                          {
                                                              "date":  "2026-12-01",
-                                                             "foreign":  -471,
-                                                             "trust":  -41,
-                                                             "dealer":  -65,
-                                                             "total":  -577
+                                                             "foreign":  539,
+                                                             "trust":  277,
+                                                             "dealer":  -20,
+                                                             "total":  796
                                                          },
                                                          {
                                                              "date":  "2026-12-02",
-                                                             "foreign":  772,
-                                                             "trust":  -759,
-                                                             "dealer":  -549,
-                                                             "total":  -536
+                                                             "foreign":  -4291,
+                                                             "trust":  430,
+                                                             "dealer":  -217,
+                                                             "total":  -4078
                                                          },
                                                          {
                                                              "date":  "2026-12-03",
-                                                             "foreign":  2542,
-                                                             "trust":  -1488,
-                                                             "dealer":  328,
-                                                             "total":  1382
+                                                             "foreign":  876,
+                                                             "trust":  235,
+                                                             "dealer":  108,
+                                                             "total":  1218
                                                          },
                                                          {
                                                              "date":  "2026-12-04",
-                                                             "foreign":  -2832,
-                                                             "trust":  -852,
-                                                             "dealer":  -89,
-                                                             "total":  -3772
+                                                             "foreign":  2504,
+                                                             "trust":  641,
+                                                             "dealer":  549,
+                                                             "total":  3694
                                                          },
                                                          {
                                                              "date":  "2026-12-07",
-                                                             "foreign":  712,
-                                                             "trust":  0,
-                                                             "dealer":  -39,
-                                                             "total":  673
+                                                             "foreign":  2218,
+                                                             "trust":  2251,
+                                                             "dealer":  -551,
+                                                             "total":  3918
                                                          },
                                                          {
                                                              "date":  "2026-12-08",
-                                                             "foreign":  569,
-                                                             "trust":  -483,
-                                                             "dealer":  -217,
-                                                             "total":  -131
+                                                             "foreign":  -298,
+                                                             "trust":  0,
+                                                             "dealer":  93,
+                                                             "total":  -206
                                                          },
                                                          {
                                                              "date":  "2026-12-09",
-                                                             "foreign":  3181,
-                                                             "trust":  -436,
-                                                             "dealer":  -213,
-                                                             "total":  2532
+                                                             "foreign":  558,
+                                                             "trust":  -4,
+                                                             "dealer":  29,
+                                                             "total":  583
                                                          },
                                                          {
                                                              "date":  "2026-12-10",
-                                                             "foreign":  788,
-                                                             "trust":  -583,
-                                                             "dealer":  -317,
-                                                             "total":  -113
+                                                             "foreign":  -388,
+                                                             "trust":  -247,
+                                                             "dealer":  -166,
+                                                             "total":  -801
                                                          },
                                                          {
                                                              "date":  "2026-12-11",
-                                                             "foreign":  -472,
-                                                             "trust":  0,
-                                                             "dealer":  -58,
-                                                             "total":  -530
+                                                             "foreign":  1336,
+                                                             "trust":  3,
+                                                             "dealer":  -138,
+                                                             "total":  1201
                                                          },
                                                          {
                                                              "date":  "2026-12-14",
-                                                             "foreign":  2287,
-                                                             "trust":  -567,
-                                                             "dealer":  24,
-                                                             "total":  1743
+                                                             "foreign":  2351,
+                                                             "trust":  -1198,
+                                                             "dealer":  395,
+                                                             "total":  1548
                                                          },
                                                          {
                                                              "date":  "2026-12-15",
-                                                             "foreign":  755,
-                                                             "trust":  -437,
-                                                             "dealer":  -1,
-                                                             "total":  317
+                                                             "foreign":  986,
+                                                             "trust":  -147,
+                                                             "dealer":  17,
+                                                             "total":  856
                                                          },
                                                          {
                                                              "date":  "2026-12-16",
-                                                             "foreign":  211,
-                                                             "trust":  -23,
-                                                             "dealer":  311,
-                                                             "total":  500
+                                                             "foreign":  734,
+                                                             "trust":  -323,
+                                                             "dealer":  56,
+                                                             "total":  467
                                                          },
                                                          {
                                                              "date":  "2026-12-17",
-                                                             "foreign":  204,
-                                                             "trust":  -41,
-                                                             "dealer":  100,
-                                                             "total":  263
+                                                             "foreign":  -947,
+                                                             "trust":  -26,
+                                                             "dealer":  29,
+                                                             "total":  -944
                                                          },
                                                          {
                                                              "date":  "2026-12-18",
-                                                             "foreign":  -458,
-                                                             "trust":  -106,
-                                                             "dealer":  -126,
-                                                             "total":  -689
+                                                             "foreign":  -10156,
+                                                             "trust":  5357,
+                                                             "dealer":  -204,
+                                                             "total":  -5004
                                                          },
                                                          {
                                                              "date":  "2026-12-21",
-                                                             "foreign":  -429,
-                                                             "trust":  -19,
-                                                             "dealer":  134,
-                                                             "total":  -314
+                                                             "foreign":  -4754,
+                                                             "trust":  2856,
+                                                             "dealer":  -253,
+                                                             "total":  -2151
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  -1826,
+                                                             "trust":  2082,
+                                                             "dealer":  -142,
+                                                             "total":  114
                                                          }
                                                      ]
                                  },
                        "scores":  {
-                                      "total":  65.8,
-                                      "fundamental":  30.5,
-                                      "valuation":  19.8,
-                                      "chips":  11.5,
-                                      "technical":  4,
-                                      "grade":  "B+ 逢回觀察"
+                                      "total":  73.6,
+                                      "fundamental":  30.8,
+                                      "valuation":  19.3,
+                                      "chips":  15.5,
+                                      "technical":  8,
+                                      "grade":  "A 優質首選"
                                   },
                        "tags":  [
+                                    "營收創12月新高",
                                     "營收YoY爆發",
                                     "三率三升",
                                     "高毛利(\u003e34%)",
-                                    "外資近5日買超",
-                                    "融資減肥清洗",
+                                    "投信近5日承接",
+                                    "強於大盤(RS+)",
                                     "波段回檔\u003e15%",
                                     "年化PE\u003c20x"
                                 ],
-                       "rank":  5
+                       "rank":  3
                    },
                    {
-                       "id":  "1815",
-                       "name":  "富喬",
-                       "market":  "TPEx",
-                       "tier":  "上游材料",
-                       "role":  "高階Low-Dk電子級玻纖布核心台廠（驗證上游缺料風向）",
+                       "id":  "2383",
+                       "name":  "台光電",
+                       "market":  "TWSE",
+                       "tier":  "CCL核心",
+                       "role":  "全球AI高階CCL絕對龍頭（M7/M8/M9、GPU與CSP ASIC雙通吃）",
                        "key_drivers":  [
-                                           "Low-Dk / Low-Dk2 玻纖布缺貨漲價",
-                                           "日東紡外溢轉單效應",
-                                           "AI伺服器與低軌衛星需求"
+                                           "NVIDIA Vera Rubin / GB300",
+                                           "CSP ASIC (AWS/Google/Meta)",
+                                           "800G/1.6T 交換器",
+                                           "昆山/馬來西亞擴產"
                                        ],
-                       "trade_date":  "2026-12-21",
+                       "trade_date":  "2026-12-22",
                        "price":  {
-                                     "close":  99.2,
-                                     "spread":  -0.8,
-                                     "change_pct":  -0.8,
-                                     "vol_lots":  37561,
-                                     "val_bn":  37.56,
-                                     "ma5":  100.24,
-                                     "ma20":  109.76,
-                                     "ma60":  122.42,
-                                     "ma120":  111.15,
-                                     "bias20_pct":  -9.62,
-                                     "bias60_pct":  -18.97,
-                                     "ret_5d":  0.1,
-                                     "ret_20d":  -3.22,
-                                     "ret_60d":  -18.02,
-                                     "rs_20d":  -10.58,
-                                     "high_60d":  161.5,
-                                     "dd_60d_pct":  -38.58,
+                                     "close":  3390,
+                                     "spread":  -335,
+                                     "change_pct":  -8.99,
+                                     "vol_lots":  4629,
+                                     "val_bn":  162.73,
+                                     "ma5":  3736,
+                                     "ma20":  3867.5,
+                                     "ma60":  4403.58,
+                                     "ma120":  4840.54,
+                                     "bias20_pct":  -12.35,
+                                     "bias60_pct":  -23.02,
+                                     "ret_5d":  -4.51,
+                                     "ret_20d":  -0.15,
+                                     "ret_60d":  -30.25,
+                                     "rs_20d":  3.48,
+                                     "high_60d":  6325,
+                                     "dd_60d_pct":  -46.4,
                                      "history_60d":  [
                                                          {
-                                                             "date":  "2026-09-22",
-                                                             "open":  125,
-                                                             "high":  129.5,
-                                                             "low":  120,
-                                                             "close":  122,
-                                                             "vol":  70516,
-                                                             "ma20":  122.85,
-                                                             "ma60":  100.23
-                                                         },
-                                                         {
                                                              "date":  "2026-09-23",
-                                                             "open":  122.5,
-                                                             "high":  124.5,
-                                                             "low":  119.5,
-                                                             "close":  120,
-                                                             "vol":  32612,
-                                                             "ma20":  122.95,
-                                                             "ma60":  100.38
+                                                             "open":  4910,
+                                                             "high":  5110,
+                                                             "low":  4860,
+                                                             "close":  5020,
+                                                             "vol":  2451,
+                                                             "ma20":  5256,
+                                                             "ma60":  5271.33
                                                          },
                                                          {
                                                              "date":  "2026-09-24",
-                                                             "open":  119.5,
-                                                             "high":  119.5,
-                                                             "low":  115,
-                                                             "close":  116,
-                                                             "vol":  28870,
-                                                             "ma20":  122.92,
-                                                             "ma60":  100.58
+                                                             "open":  5025,
+                                                             "high":  5170,
+                                                             "low":  4980,
+                                                             "close":  5050,
+                                                             "vol":  2347,
+                                                             "ma20":  5233.5,
+                                                             "ma60":  5263.25
                                                          },
                                                          {
                                                              "date":  "2026-09-29",
-                                                             "open":  115,
-                                                             "high":  117,
-                                                             "low":  113,
-                                                             "close":  116,
-                                                             "vol":  17119,
-                                                             "ma20":  122.45,
-                                                             "ma60":  100.82
+                                                             "open":  4910,
+                                                             "high":  5055,
+                                                             "low":  4870,
+                                                             "close":  4920,
+                                                             "vol":  2147,
+                                                             "ma20":  5205,
+                                                             "ma60":  5251
                                                          },
                                                          {
                                                              "date":  "2026-09-30",
-                                                             "open":  117,
-                                                             "high":  117.5,
-                                                             "low":  116,
-                                                             "close":  116,
-                                                             "vol":  16580,
-                                                             "ma20":  121.92,
-                                                             "ma60":  101.06
+                                                             "open":  4990,
+                                                             "high":  5030,
+                                                             "low":  4935,
+                                                             "close":  4935,
+                                                             "vol":  1549,
+                                                             "ma20":  5177.5,
+                                                             "ma60":  5231.92
                                                          },
                                                          {
                                                              "date":  "2026-10-01",
-                                                             "open":  117,
-                                                             "high":  119.5,
-                                                             "low":  113.5,
-                                                             "close":  116,
-                                                             "vol":  31722,
-                                                             "ma20":  121.28,
-                                                             "ma60":  101.34
+                                                             "open":  4950,
+                                                             "high":  4975,
+                                                             "low":  4855,
+                                                             "close":  4975,
+                                                             "vol":  1363,
+                                                             "ma20":  5144.25,
+                                                             "ma60":  5223.58
                                                          },
                                                          {
                                                              "date":  "2026-10-02",
-                                                             "open":  116.5,
-                                                             "high":  122,
-                                                             "low":  116,
-                                                             "close":  121,
-                                                             "vol":  43203,
-                                                             "ma20":  120.78,
-                                                             "ma60":  101.75
+                                                             "open":  5040,
+                                                             "high":  5190,
+                                                             "low":  4975,
+                                                             "close":  5185,
+                                                             "vol":  2397,
+                                                             "ma20":  5131.25,
+                                                             "ma60":  5223
                                                          },
                                                          {
                                                              "date":  "2026-10-05",
-                                                             "open":  124.5,
-                                                             "high":  128.5,
-                                                             "low":  123.5,
-                                                             "close":  128.5,
-                                                             "vol":  73508,
-                                                             "ma20":  121.2,
-                                                             "ma60":  102.28
+                                                             "open":  5630,
+                                                             "high":  5700,
+                                                             "low":  5600,
+                                                             "close":  5700,
+                                                             "vol":  1316,
+                                                             "ma20":  5151.75,
+                                                             "ma60":  5229.42
                                                          },
                                                          {
                                                              "date":  "2026-10-06",
-                                                             "open":  129,
-                                                             "high":  133.5,
-                                                             "low":  126.5,
-                                                             "close":  127,
-                                                             "vol":  74927,
-                                                             "ma20":  121.62,
-                                                             "ma60":  102.81
+                                                             "open":  6040,
+                                                             "high":  6115,
+                                                             "low":  5820,
+                                                             "close":  5995,
+                                                             "vol":  5087,
+                                                             "ma20":  5180.75,
+                                                             "ma60":  5241.08
                                                          },
                                                          {
                                                              "date":  "2026-10-07",
-                                                             "open":  127.5,
-                                                             "high":  139,
-                                                             "low":  127,
-                                                             "close":  132.5,
-                                                             "vol":  105100,
-                                                             "ma20":  121.75,
-                                                             "ma60":  103.44
+                                                             "open":  6015,
+                                                             "high":  6325,
+                                                             "low":  5950,
+                                                             "close":  5950,
+                                                             "vol":  2969,
+                                                             "ma20":  5203.5,
+                                                             "ma60":  5254.83
                                                          },
                                                          {
                                                              "date":  "2026-10-08",
-                                                             "open":  132.5,
-                                                             "high":  139.5,
-                                                             "low":  129,
-                                                             "close":  135,
-                                                             "vol":  96686,
-                                                             "ma20":  121.75,
-                                                             "ma60":  104.22
+                                                             "open":  5910,
+                                                             "high":  6065,
+                                                             "low":  5745,
+                                                             "close":  6000,
+                                                             "vol":  1859,
+                                                             "ma20":  5236.5,
+                                                             "ma60":  5272
                                                          },
                                                          {
                                                              "date":  "2026-10-12",
-                                                             "open":  133,
-                                                             "high":  137,
-                                                             "low":  130,
-                                                             "close":  133,
-                                                             "vol":  48878,
-                                                             "ma20":  122.1,
-                                                             "ma60":  104.92
+                                                             "open":  5885,
+                                                             "high":  6190,
+                                                             "low":  5815,
+                                                             "close":  6150,
+                                                             "vol":  2345,
+                                                             "ma20":  5275.25,
+                                                             "ma60":  5289.83
                                                          },
                                                          {
                                                              "date":  "2026-10-13",
-                                                             "open":  130,
-                                                             "high":  133,
-                                                             "low":  124,
-                                                             "close":  130,
-                                                             "vol":  59457,
-                                                             "ma20":  122.3,
-                                                             "ma60":  105.6
+                                                             "open":  5915,
+                                                             "high":  5930,
+                                                             "low":  5535,
+                                                             "close":  5545,
+                                                             "vol":  4882,
+                                                             "ma20":  5283.75,
+                                                             "ma60":  5299.08
                                                          },
                                                          {
                                                              "date":  "2026-10-14",
-                                                             "open":  130.5,
-                                                             "high":  140.5,
-                                                             "low":  128.5,
-                                                             "close":  134,
-                                                             "vol":  134934,
-                                                             "ma20":  122.62,
-                                                             "ma60":  106.47
+                                                             "open":  5545,
+                                                             "high":  5645,
+                                                             "low":  5510,
+                                                             "close":  5520,
+                                                             "vol":  2326,
+                                                             "ma20":  5291.5,
+                                                             "ma60":  5316.17
                                                          },
                                                          {
                                                              "date":  "2026-10-15",
-                                                             "open":  128,
-                                                             "high":  132.5,
-                                                             "low":  125,
-                                                             "close":  127.5,
-                                                             "vol":  59882,
-                                                             "ma20":  123,
-                                                             "ma60":  107.31
+                                                             "open":  5010,
+                                                             "high":  5330,
+                                                             "low":  4980,
+                                                             "close":  5120,
+                                                             "vol":  5904,
+                                                             "ma20":  5280.25,
+                                                             "ma60":  5328.25
                                                          },
                                                          {
                                                              "date":  "2026-10-16",
-                                                             "open":  129.5,
-                                                             "high":  140,
-                                                             "low":  128.5,
-                                                             "close":  140,
-                                                             "vol":  148955,
-                                                             "ma20":  124.28,
-                                                             "ma60":  108.32
+                                                             "open":  5155,
+                                                             "high":  5260,
+                                                             "low":  5005,
+                                                             "close":  5165,
+                                                             "vol":  2773,
+                                                             "ma20":  5282.75,
+                                                             "ma60":  5333.83
                                                          },
                                                          {
                                                              "date":  "2026-10-19",
-                                                             "open":  140,
-                                                             "high":  154,
-                                                             "low":  136,
-                                                             "close":  154,
-                                                             "vol":  197215,
-                                                             "ma20":  126.05,
-                                                             "ma60":  109.55
+                                                             "open":  5010,
+                                                             "high":  5165,
+                                                             "low":  4955,
+                                                             "close":  5125,
+                                                             "vol":  1749,
+                                                             "ma20":  5284.75,
+                                                             "ma60":  5333.83
                                                          },
                                                          {
                                                              "date":  "2026-10-20",
-                                                             "open":  156,
-                                                             "high":  161.5,
-                                                             "low":  150.5,
-                                                             "close":  154,
-                                                             "vol":  189090,
-                                                             "ma20":  128.15,
-                                                             "ma60":  110.8
+                                                             "open":  5050,
+                                                             "high":  5200,
+                                                             "low":  4930,
+                                                             "close":  4945,
+                                                             "vol":  1814,
+                                                             "ma20":  5297.25,
+                                                             "ma60":  5331.33
                                                          },
                                                          {
                                                              "date":  "2026-10-21",
-                                                             "open":  158,
-                                                             "high":  158.5,
-                                                             "low":  145,
-                                                             "close":  147,
-                                                             "vol":  139936,
-                                                             "ma20":  129.52,
-                                                             "ma60":  112.02
+                                                             "open":  5135,
+                                                             "high":  5205,
+                                                             "low":  4965,
+                                                             "close":  4990,
+                                                             "vol":  2723,
+                                                             "ma20":  5302.25,
+                                                             "ma60":  5335.25
                                                          },
                                                          {
                                                              "date":  "2026-10-22",
-                                                             "open":  148.5,
-                                                             "high":  156,
-                                                             "low":  137,
-                                                             "close":  139,
-                                                             "vol":  150488,
-                                                             "ma20":  130.43,
-                                                             "ma60":  113.08
+                                                             "open":  5335,
+                                                             "high":  5485,
+                                                             "low":  5060,
+                                                             "close":  5070,
+                                                             "vol":  4751,
+                                                             "ma20":  5311,
+                                                             "ma60":  5339.5
                                                          },
                                                          {
                                                              "date":  "2026-10-27",
-                                                             "open":  141,
-                                                             "high":  142,
-                                                             "low":  128.5,
-                                                             "close":  131,
-                                                             "vol":  74499,
-                                                             "ma20":  130.88,
-                                                             "ma60":  114.13
+                                                             "open":  5200,
+                                                             "high":  5200,
+                                                             "low":  4685,
+                                                             "close":  4750,
+                                                             "vol":  4969,
+                                                             "ma20":  5305.5,
+                                                             "ma60":  5345.17
                                                          },
                                                          {
                                                              "date":  "2026-10-28",
-                                                             "open":  136,
-                                                             "high":  144,
-                                                             "low":  134.5,
-                                                             "close":  144,
-                                                             "vol":  76336,
-                                                             "ma20":  132.07,
-                                                             "ma60":  115.49
+                                                             "open":  4975,
+                                                             "high":  5065,
+                                                             "low":  4830,
+                                                             "close":  5025,
+                                                             "vol":  3562,
+                                                             "ma20":  5305.75,
+                                                             "ma60":  5360.58
                                                          },
                                                          {
                                                              "date":  "2026-10-29",
-                                                             "open":  146,
-                                                             "high":  149,
-                                                             "low":  136.5,
-                                                             "close":  137,
-                                                             "vol":  112214,
-                                                             "ma20":  133.12,
-                                                             "ma60":  116.76
+                                                             "open":  5200,
+                                                             "high":  5295,
+                                                             "low":  4935,
+                                                             "close":  5010,
+                                                             "vol":  3827,
+                                                             "ma20":  5303.75,
+                                                             "ma60":  5372.17
                                                          },
                                                          {
                                                              "date":  "2026-10-30",
-                                                             "open":  132.5,
-                                                             "high":  133.5,
-                                                             "low":  124,
-                                                             "close":  126.5,
-                                                             "vol":  58882,
-                                                             "ma20":  133.65,
-                                                             "ma60":  117.77
+                                                             "open":  4570,
+                                                             "high":  4760,
+                                                             "low":  4560,
+                                                             "close":  4675,
+                                                             "vol":  3862,
+                                                             "ma20":  5291.5,
+                                                             "ma60":  5371
                                                          },
                                                          {
                                                              "date":  "2026-11-02",
-                                                             "open":  122.5,
-                                                             "high":  139,
-                                                             "low":  122,
-                                                             "close":  139,
-                                                             "vol":  89703,
-                                                             "ma20":  134.8,
-                                                             "ma60":  118.87
+                                                             "open":  4500,
+                                                             "high":  4835,
+                                                             "low":  4500,
+                                                             "close":  4705,
+                                                             "vol":  3375,
+                                                             "ma20":  5280,
+                                                             "ma60":  5366.42
                                                          },
                                                          {
                                                              "date":  "2026-11-03",
-                                                             "open":  133.5,
-                                                             "high":  137.5,
-                                                             "low":  128,
-                                                             "close":  131,
-                                                             "vol":  147450,
-                                                             "ma20":  135.55,
-                                                             "ma60":  119.72
+                                                             "open":  4560,
+                                                             "high":  4780,
+                                                             "low":  4355,
+                                                             "close":  4395,
+                                                             "vol":  3441,
+                                                             "ma20":  5251,
+                                                             "ma60":  5354
                                                          },
                                                          {
                                                              "date":  "2026-11-04",
-                                                             "open":  134,
-                                                             "high":  143.5,
-                                                             "low":  127,
-                                                             "close":  135,
-                                                             "vol":  202016,
-                                                             "ma20":  136.25,
-                                                             "ma60":  120.57
+                                                             "open":  4610,
+                                                             "high":  4680,
+                                                             "low":  4300,
+                                                             "close":  4555,
+                                                             "vol":  5803,
+                                                             "ma20":  5219.5,
+                                                             "ma60":  5342.5
                                                          },
                                                          {
                                                              "date":  "2026-11-05",
-                                                             "open":  130,
-                                                             "high":  132,
-                                                             "low":  121.5,
-                                                             "close":  121.5,
-                                                             "vol":  99744,
-                                                             "ma20":  135.9,
-                                                             "ma60":  121.15
+                                                             "open":  4335,
+                                                             "high":  4335,
+                                                             "low":  4100,
+                                                             "close":  4100,
+                                                             "vol":  4701,
+                                                             "ma20":  5139.5,
+                                                             "ma60":  5322.42
                                                          },
                                                          {
                                                              "date":  "2026-11-06",
-                                                             "open":  109.5,
-                                                             "high":  125.5,
-                                                             "low":  109.5,
-                                                             "close":  117.5,
-                                                             "vol":  109775,
-                                                             "ma20":  135.43,
-                                                             "ma60":  121.68
+                                                             "open":  3690,
+                                                             "high":  3920,
+                                                             "low":  3690,
+                                                             "close":  3820,
+                                                             "vol":  6291,
+                                                             "ma20":  5030.75,
+                                                             "ma60":  5298.75
                                                          },
                                                          {
                                                              "date":  "2026-11-09",
-                                                             "open":  121,
-                                                             "high":  129,
-                                                             "low":  121,
-                                                             "close":  129,
-                                                             "vol":  70068,
-                                                             "ma20":  135.25,
-                                                             "ma60":  122.34
+                                                             "open":  3920,
+                                                             "high":  4170,
+                                                             "low":  3785,
+                                                             "close":  4070,
+                                                             "vol":  4937,
+                                                             "ma20":  4936.75,
+                                                             "ma60":  5278.42
                                                          },
                                                          {
                                                              "date":  "2026-11-10",
-                                                             "open":  134.5,
-                                                             "high":  140.5,
-                                                             "low":  126,
-                                                             "close":  128,
-                                                             "vol":  160928,
-                                                             "ma20":  134.9,
-                                                             "ma60":  122.99
+                                                             "open":  4370,
+                                                             "high":  4475,
+                                                             "low":  4160,
+                                                             "close":  4365,
+                                                             "vol":  5988,
+                                                             "ma20":  4855,
+                                                             "ma60":  5258.92
                                                          },
                                                          {
                                                              "date":  "2026-11-11",
-                                                             "open":  133,
-                                                             "high":  140.5,
-                                                             "low":  131,
-                                                             "close":  140.5,
-                                                             "vol":  122350,
-                                                             "ma20":  135.28,
-                                                             "ma60":  123.84
+                                                             "open":  4470,
+                                                             "high":  4565,
+                                                             "low":  4310,
+                                                             "close":  4500,
+                                                             "vol":  3933,
+                                                             "ma20":  4772.5,
+                                                             "ma60":  5238.42
                                                          },
                                                          {
                                                              "date":  "2026-11-12",
-                                                             "open":  143,
-                                                             "high":  150.5,
-                                                             "low":  133,
-                                                             "close":  137,
-                                                             "vol":  248864,
-                                                             "ma20":  135.62,
-                                                             "ma60":  124.62
+                                                             "open":  4540,
+                                                             "high":  4550,
+                                                             "low":  4065,
+                                                             "close":  4105,
+                                                             "vol":  4591,
+                                                             "ma20":  4700.5,
+                                                             "ma60":  5212
                                                          },
                                                          {
                                                              "date":  "2026-11-13",
-                                                             "open":  143,
-                                                             "high":  148,
-                                                             "low":  140.5,
-                                                             "close":  142,
-                                                             "vol":  131202,
-                                                             "ma20":  136.02,
-                                                             "ma60":  125.46
+                                                             "open":  4310,
+                                                             "high":  4510,
+                                                             "low":  4180,
+                                                             "close":  4215,
+                                                             "vol":  3590,
+                                                             "ma20":  4635.25,
+                                                             "ma60":  5179.5
                                                          },
                                                          {
                                                              "date":  "2026-11-16",
-                                                             "open":  141.5,
-                                                             "high":  143.5,
-                                                             "low":  129,
-                                                             "close":  131,
-                                                             "vol":  108790,
-                                                             "ma20":  136.2,
-                                                             "ma60":  126.04
+                                                             "open":  4195,
+                                                             "high":  4195,
+                                                             "low":  3795,
+                                                             "close":  3795,
+                                                             "vol":  2999,
+                                                             "ma20":  4569,
+                                                             "ma60":  5136.92
                                                          },
                                                          {
                                                              "date":  "2026-11-17",
-                                                             "open":  126.5,
-                                                             "high":  127.5,
-                                                             "low":  118,
-                                                             "close":  118,
-                                                             "vol":  93683,
-                                                             "ma20":  135.1,
-                                                             "ma60":  126.42
+                                                             "open":  3420,
+                                                             "high":  3715,
+                                                             "low":  3420,
+                                                             "close":  3540,
+                                                             "vol":  5854,
+                                                             "ma20":  4487.75,
+                                                             "ma60":  5092.5
                                                          },
                                                          {
                                                              "date":  "2026-11-18",
-                                                             "open":  122,
-                                                             "high":  124.5,
-                                                             "low":  110,
-                                                             "close":  122,
-                                                             "vol":  117879,
-                                                             "ma20":  133.5,
-                                                             "ma60":  126.82
+                                                             "open":  3640,
+                                                             "high":  3680,
+                                                             "low":  3275,
+                                                             "close":  3465,
+                                                             "vol":  6718,
+                                                             "ma20":  4404.75,
+                                                             "ma60":  5052.25
                                                          },
                                                          {
                                                              "date":  "2026-11-19",
-                                                             "open":  120.5,
-                                                             "high":  121.5,
-                                                             "low":  110,
-                                                             "close":  110,
-                                                             "vol":  59332,
-                                                             "ma20":  131.3,
-                                                             "ma60":  126.87
+                                                             "open":  3465,
+                                                             "high":  3485,
+                                                             "low":  3120,
+                                                             "close":  3120,
+                                                             "vol":  3393,
+                                                             "ma20":  4313.5,
+                                                             "ma60":  5004.5
                                                          },
                                                          {
                                                              "date":  "2026-11-20",
-                                                             "open":  99,
-                                                             "high":  102,
-                                                             "low":  99,
-                                                             "close":  99,
-                                                             "vol":  13690,
-                                                             "ma20":  128.9,
-                                                             "ma60":  126.65
+                                                             "open":  2845,
+                                                             "high":  2860,
+                                                             "low":  2810,
+                                                             "close":  2810,
+                                                             "vol":  3328,
+                                                             "ma20":  4204.5,
+                                                             "ma60":  4956.67
                                                          },
                                                          {
                                                              "date":  "2026-11-23",
-                                                             "open":  90.4,
-                                                             "high":  104.5,
-                                                             "low":  90.4,
-                                                             "close":  102.5,
-                                                             "vol":  76844,
-                                                             "ma20":  127.08,
-                                                             "ma60":  126.57
+                                                             "open":  2600,
+                                                             "high":  3090,
+                                                             "low":  2560,
+                                                             "close":  3090,
+                                                             "vol":  8687,
+                                                             "ma20":  4105.5,
+                                                             "ma60":  4917.67
                                                          },
                                                          {
                                                              "date":  "2026-11-24",
-                                                             "open":  112.5,
-                                                             "high":  112.5,
-                                                             "low":  112.5,
-                                                             "close":  112.5,
-                                                             "vol":  2929,
-                                                             "ma20":  126.15,
-                                                             "ma60":  126.62
+                                                             "open":  3395,
+                                                             "high":  3395,
+                                                             "low":  3395,
+                                                             "close":  3395,
+                                                             "vol":  134,
+                                                             "ma20":  4037.75,
+                                                             "ma60":  4881
                                                          },
                                                          {
                                                              "date":  "2026-11-25",
-                                                             "open":  106.5,
-                                                             "high":  115.5,
-                                                             "low":  101.5,
-                                                             "close":  101.5,
-                                                             "vol":  69881,
-                                                             "ma20":  124.02,
-                                                             "ma60":  126.35
+                                                             "open":  3235,
+                                                             "high":  3590,
+                                                             "low":  3100,
+                                                             "close":  3355,
+                                                             "vol":  8861,
+                                                             "ma20":  3954.25,
+                                                             "ma60":  4838.67
                                                          },
                                                          {
                                                              "date":  "2026-11-26",
-                                                             "open":  105.5,
-                                                             "high":  111,
-                                                             "low":  105,
-                                                             "close":  107.5,
-                                                             "vol":  54118,
-                                                             "ma20":  122.55,
-                                                             "ma60":  126.2
+                                                             "open":  3515,
+                                                             "high":  3690,
+                                                             "low":  3485,
+                                                             "close":  3660,
+                                                             "vol":  8741,
+                                                             "ma20":  3886.75,
+                                                             "ma60":  4808
                                                          },
                                                          {
                                                              "date":  "2026-11-27",
-                                                             "open":  107.5,
-                                                             "high":  111,
-                                                             "low":  103,
-                                                             "close":  103.5,
-                                                             "vol":  48729,
-                                                             "ma20":  121.4,
-                                                             "ma60":  125.83
+                                                             "open":  3680,
+                                                             "high":  3720,
+                                                             "low":  3520,
+                                                             "close":  3605,
+                                                             "vol":  4483,
+                                                             "ma20":  3833.25,
+                                                             "ma60":  4776.58
                                                          },
                                                          {
                                                              "date":  "2026-11-30",
-                                                             "open":  108.5,
-                                                             "high":  113.5,
-                                                             "low":  107,
-                                                             "close":  113.5,
-                                                             "vol":  48468,
-                                                             "ma20":  120.12,
-                                                             "ma60":  125.62
+                                                             "open":  3865,
+                                                             "high":  3965,
+                                                             "low":  3765,
+                                                             "close":  3965,
+                                                             "vol":  5236,
+                                                             "ma20":  3796.25,
+                                                             "ma60":  4751.25
                                                          },
                                                          {
                                                              "date":  "2026-12-01",
-                                                             "open":  120,
-                                                             "high":  124.5,
-                                                             "low":  119,
-                                                             "close":  124.5,
-                                                             "vol":  42717,
-                                                             "ma20":  119.8,
-                                                             "ma60":  125.54
+                                                             "open":  4360,
+                                                             "high":  4360,
+                                                             "low":  4010,
+                                                             "close":  4150,
+                                                             "vol":  10150,
+                                                             "ma20":  3784,
+                                                             "ma60":  4726.42
                                                          },
                                                          {
                                                              "date":  "2026-12-02",
-                                                             "open":  131.5,
-                                                             "high":  131.5,
-                                                             "low":  118,
-                                                             "close":  120.5,
-                                                             "vol":  97473,
-                                                             "ma20":  119.08,
-                                                             "ma60":  125.37
+                                                             "open":  4395,
+                                                             "high":  4510,
+                                                             "low":  4120,
+                                                             "close":  4180,
+                                                             "vol":  6971,
+                                                             "ma20":  3765.25,
+                                                             "ma60":  4705.33
                                                          },
                                                          {
                                                              "date":  "2026-12-03",
-                                                             "open":  122,
-                                                             "high":  132.5,
-                                                             "low":  122,
-                                                             "close":  132.5,
-                                                             "vol":  95352,
-                                                             "ma20":  119.62,
-                                                             "ma60":  125.58
+                                                             "open":  4265,
+                                                             "high":  4595,
+                                                             "low":  4245,
+                                                             "close":  4595,
+                                                             "vol":  5813,
+                                                             "ma20":  3790,
+                                                             "ma60":  4693.75
                                                          },
                                                          {
                                                              "date":  "2026-12-04",
-                                                             "open":  133.5,
-                                                             "high":  133.5,
-                                                             "low":  125,
-                                                             "close":  125.5,
-                                                             "vol":  77761,
-                                                             "ma20":  120.02,
-                                                             "ma60":  125.69
+                                                             "open":  4790,
+                                                             "high":  4815,
+                                                             "low":  4455,
+                                                             "close":  4470,
+                                                             "vol":  6586,
+                                                             "ma20":  3822.5,
+                                                             "ma60":  4678
                                                          },
                                                          {
                                                              "date":  "2026-12-07",
-                                                             "open":  120.5,
-                                                             "high":  122.5,
-                                                             "low":  113,
-                                                             "close":  113,
-                                                             "vol":  55574,
-                                                             "ma20":  119.22,
-                                                             "ma60":  125.41
+                                                             "open":  4230,
+                                                             "high":  4315,
+                                                             "low":  4025,
+                                                             "close":  4025,
+                                                             "vol":  5229,
+                                                             "ma20":  3820.25,
+                                                             "ma60":  4653.5
                                                          },
                                                          {
                                                              "date":  "2026-12-08",
-                                                             "open":  109.5,
-                                                             "high":  116.5,
-                                                             "low":  107,
-                                                             "close":  113.5,
-                                                             "vol":  60203,
-                                                             "ma20":  118.5,
-                                                             "ma60":  125.05
+                                                             "open":  3835,
+                                                             "high":  4145,
+                                                             "low":  3825,
+                                                             "close":  3980,
+                                                             "vol":  4613,
+                                                             "ma20":  3801,
+                                                             "ma60":  4630.83
                                                          },
                                                          {
                                                              "date":  "2026-12-09",
-                                                             "open":  112.5,
-                                                             "high":  115,
-                                                             "low":  107.5,
-                                                             "close":  110,
-                                                             "vol":  47964,
-                                                             "ma20":  116.98,
-                                                             "ma60":  124.78
+                                                             "open":  3890,
+                                                             "high":  4040,
+                                                             "low":  3830,
+                                                             "close":  3915,
+                                                             "vol":  3040,
+                                                             "ma20":  3771.75,
+                                                             "ma60":  4606.5
                                                          },
                                                          {
                                                              "date":  "2026-12-10",
-                                                             "open":  116,
-                                                             "high":  118.5,
-                                                             "low":  112,
-                                                             "close":  113,
-                                                             "vol":  77600,
-                                                             "ma20":  115.78,
-                                                             "ma60":  124.57
+                                                             "open":  4165,
+                                                             "high":  4215,
+                                                             "low":  3945,
+                                                             "close":  3970,
+                                                             "vol":  4152,
+                                                             "ma20":  3765,
+                                                             "ma60":  4583.08
                                                          },
                                                          {
                                                              "date":  "2026-12-11",
-                                                             "open":  105,
-                                                             "high":  107,
-                                                             "low":  102,
-                                                             "close":  104,
-                                                             "vol":  29971,
-                                                             "ma20":  113.88,
-                                                             "ma60":  124.18
+                                                             "open":  3650,
+                                                             "high":  3710,
+                                                             "low":  3575,
+                                                             "close":  3590,
+                                                             "vol":  2857,
+                                                             "ma20":  3733.75,
+                                                             "ma60":  4553.5
                                                          },
                                                          {
                                                              "date":  "2026-12-14",
-                                                             "open":  109,
-                                                             "high":  110,
-                                                             "low":  98.6,
-                                                             "close":  99.1,
-                                                             "vol":  50697,
-                                                             "ma20":  112.28,
-                                                             "ma60":  123.83
+                                                             "open":  3700,
+                                                             "high":  3730,
+                                                             "low":  3595,
+                                                             "close":  3660,
+                                                             "vol":  3469,
+                                                             "ma20":  3727,
+                                                             "ma60":  4525.42
                                                          },
                                                          {
                                                              "date":  "2026-12-15",
-                                                             "open":  97.5,
-                                                             "high":  103,
-                                                             "low":  96.6,
-                                                             "close":  98.5,
-                                                             "vol":  50340,
-                                                             "ma20":  111.3,
-                                                             "ma60":  123.56
+                                                             "open":  3640,
+                                                             "high":  3660,
+                                                             "low":  3455,
+                                                             "close":  3550,
+                                                             "vol":  2909,
+                                                             "ma20":  3727.5,
+                                                             "ma60":  4499.33
                                                          },
                                                          {
                                                              "date":  "2026-12-16",
-                                                             "open":  97.2,
-                                                             "high":  100.5,
-                                                             "low":  88.7,
-                                                             "close":  97,
-                                                             "vol":  57821,
-                                                             "ma20":  110.06,
-                                                             "ma60":  123.2
+                                                             "open":  3550,
+                                                             "high":  3800,
+                                                             "low":  3265,
+                                                             "close":  3775,
+                                                             "vol":  6028,
+                                                             "ma20":  3743,
+                                                             "ma60":  4477.5
                                                          },
                                                          {
                                                              "date":  "2026-12-17",
-                                                             "open":  101,
-                                                             "high":  106.5,
-                                                             "low":  100.5,
-                                                             "close":  106.5,
-                                                             "vol":  23736,
-                                                             "ma20":  109.88,
-                                                             "ma60":  123.11
+                                                             "open":  4040,
+                                                             "high":  4095,
+                                                             "low":  3955,
+                                                             "close":  4010,
+                                                             "vol":  4236,
+                                                             "ma20":  3787.5,
+                                                             "ma60":  4466.08
                                                          },
                                                          {
                                                              "date":  "2026-12-18",
-                                                             "open":  111,
-                                                             "high":  112,
-                                                             "low":  97.9,
-                                                             "close":  100,
-                                                             "vol":  68912,
-                                                             "ma20":  109.93,
-                                                             "ma60":  122.79
+                                                             "open":  4210,
+                                                             "high":  4240,
+                                                             "low":  3700,
+                                                             "close":  3780,
+                                                             "vol":  4649,
+                                                             "ma20":  3836,
+                                                             "ma60":  4447.58
                                                          },
                                                          {
                                                              "date":  "2026-12-21",
-                                                             "open":  101,
-                                                             "high":  102.5,
-                                                             "low":  98.5,
-                                                             "close":  99.2,
-                                                             "vol":  37561,
-                                                             "ma20":  109.76,
-                                                             "ma60":  122.42
+                                                             "open":  3920,
+                                                             "high":  3920,
+                                                             "low":  3660,
+                                                             "close":  3725,
+                                                             "vol":  2738,
+                                                             "ma20":  3867.75,
+                                                             "ma60":  4428.08
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  3710,
+                                                             "high":  3775,
+                                                             "low":  3355,
+                                                             "close":  3390,
+                                                             "vol":  4629,
+                                                             "ma20":  3867.5,
+                                                             "ma60":  4403.58
                                                          }
                                                      ]
                                  },
                        "revenue":  {
                                        "latest_ym":  "2026-11",
-                                       "latest_bn":  10.83,
-                                       "mom_pct":  3.23,
-                                       "yoy_pct":  88.97,
-                                       "ytd_bn":  88.5,
-                                       "ytd_yoy_pct":  61.62,
+                                       "latest_bn":  265.12,
+                                       "mom_pct":  8.33,
+                                       "yoy_pct":  226.14,
+                                       "ytd_bn":  1922.12,
+                                       "ytd_yoy_pct":  124.71,
                                        "is_12m_high":  true,
                                        "history_12m":  [
                                                            {
                                                                "ym":  "2025-12",
-                                                               "rev_bn":  4.99,
-                                                               "yoy":  6.02
+                                                               "rev_bn":  87.05,
+                                                               "yoy":  35.79
                                                            },
                                                            {
                                                                "ym":  "2026-01",
-                                                               "rev_bn":  5.71,
-                                                               "yoy":  19.18
+                                                               "rev_bn":  108.63,
+                                                               "yoy":  55.49
                                                            },
                                                            {
                                                                "ym":  "2026-02",
-                                                               "rev_bn":  6.29,
-                                                               "yoy":  60.76
+                                                               "rev_bn":  101.94,
+                                                               "yoy":  45.01
                                                            },
                                                            {
                                                                "ym":  "2026-03",
-                                                               "rev_bn":  6.81,
-                                                               "yoy":  33.01
+                                                               "rev_bn":  120.11,
+                                                               "yoy":  56.63
                                                            },
                                                            {
                                                                "ym":  "2026-04",
-                                                               "rev_bn":  7.34,
-                                                               "yoy":  53.16
+                                                               "rev_bn":  139.24,
+                                                               "yoy":  93.62
                                                            },
                                                            {
                                                                "ym":  "2026-05",
-                                                               "rev_bn":  7.08,
-                                                               "yoy":  49.9
+                                                               "rev_bn":  156.19,
+                                                               "yoy":  114.63
                                                            },
                                                            {
                                                                "ym":  "2026-06",
-                                                               "rev_bn":  6.89,
-                                                               "yoy":  46.36
+                                                               "rev_bn":  177.33,
+                                                               "yoy":  120.69
                                                            },
                                                            {
                                                                "ym":  "2026-07",
-                                                               "rev_bn":  8.54,
-                                                               "yoy":  68.11
+                                                               "rev_bn":  192.07,
+                                                               "yoy":  129.4
                                                            },
                                                            {
                                                                "ym":  "2026-08",
-                                                               "rev_bn":  9.12,
-                                                               "yoy":  79.21
+                                                               "rev_bn":  201.46,
+                                                               "yoy":  129.85
                                                            },
                                                            {
                                                                "ym":  "2026-09",
-                                                               "rev_bn":  9.39,
-                                                               "yoy":  82.14
+                                                               "rev_bn":  215.32,
+                                                               "yoy":  168.87
                                                            },
                                                            {
                                                                "ym":  "2026-10",
-                                                               "rev_bn":  10.49,
-                                                               "yoy":  85.62
+                                                               "rev_bn":  244.73,
+                                                               "yoy":  203.08
                                                            },
                                                            {
                                                                "ym":  "2026-11",
-                                                               "rev_bn":  10.83,
-                                                               "yoy":  88.97
+                                                               "rev_bn":  265.12,
+                                                               "yoy":  226.14
                                                            }
                                                        ]
                                    },
                        "financials":  {
                                           "latest_quarter":  "2026Q3",
-                                          "gm_pct":  49.1,
-                                          "gm_qoq_pp":  9.13,
-                                          "om_pct":  38.02,
-                                          "nm_pct":  28.9,
-                                          "q_eps":  1.28,
-                                          "ytd_eps":  3.52,
-                                          "triple_up":  false,
+                                          "gm_pct":  37.7,
+                                          "gm_qoq_pp":  3.85,
+                                          "om_pct":  30.69,
+                                          "nm_pct":  23.81,
+                                          "q_eps":  40.47,
+                                          "ytd_eps":  82.92,
+                                          "triple_up":  true,
                                           "history_q":  [
                                                             {
                                                                 "date":  "2025-06-30",
                                                                 "quarter":  "2025Q2",
-                                                                "rev_bn":  14.22,
-                                                                "gm":  24.55,
-                                                                "om":  14.2,
-                                                                "nm":  -2.36,
-                                                                "eps":  -0.06
+                                                                "rev_bn":  225.08,
+                                                                "gm":  30.34,
+                                                                "om":  20.63,
+                                                                "nm":  15.45,
+                                                                "eps":  10.02
                                                             },
                                                             {
                                                                 "date":  "2025-09-30",
                                                                 "quarter":  "2025Q3",
-                                                                "rev_bn":  15.33,
-                                                                "gm":  26.87,
-                                                                "om":  16.89,
-                                                                "nm":  18.46,
-                                                                "eps":  0.54
+                                                                "rev_bn":  251.46,
+                                                                "gm":  30.13,
+                                                                "om":  19.84,
+                                                                "nm":  15.76,
+                                                                "eps":  11.19
                                                             },
                                                             {
                                                                 "date":  "2025-12-31",
                                                                 "quarter":  "2025Q4",
-                                                                "rev_bn":  16.37,
-                                                                "gm":  29.01,
-                                                                "om":  12.18,
-                                                                "nm":  26.62,
-                                                                "eps":  0.83
+                                                                "rev_bn":  249.27,
+                                                                "gm":  28.58,
+                                                                "om":  19.8,
+                                                                "nm":  14.99,
+                                                                "eps":  10.44
                                                             },
                                                             {
                                                                 "date":  "2026-03-31",
                                                                 "quarter":  "2026Q1",
-                                                                "rev_bn":  18.81,
-                                                                "gm":  35.97,
-                                                                "om":  21.37,
-                                                                "nm":  24.34,
-                                                                "eps":  0.79
+                                                                "rev_bn":  330.67,
+                                                                "gm":  29.42,
+                                                                "om":  21.56,
+                                                                "nm":  16.15,
+                                                                "eps":  14.9
                                                             },
                                                             {
                                                                 "date":  "2026-06-30",
                                                                 "quarter":  "2026Q2",
-                                                                "rev_bn":  21.31,
-                                                                "gm":  39.97,
-                                                                "om":  25.69,
-                                                                "nm":  39.54,
-                                                                "eps":  1.45
+                                                                "rev_bn":  472.75,
+                                                                "gm":  33.85,
+                                                                "om":  26.94,
+                                                                "nm":  20.88,
+                                                                "eps":  27.55
                                                             },
                                                             {
                                                                 "date":  "2026-09-30",
                                                                 "quarter":  "2026Q3",
-                                                                "rev_bn":  27.05,
-                                                                "gm":  49.1,
-                                                                "om":  38.02,
-                                                                "nm":  28.9,
-                                                                "eps":  1.28
+                                                                "rev_bn":  608.85,
+                                                                "gm":  37.7,
+                                                                "om":  30.69,
+                                                                "nm":  23.81,
+                                                                "eps":  40.47
                                                             }
                                                         ]
                                       },
                        "valuation":  {
-                                         "per":  24.2,
-                                         "annualized_pe":  19.4,
-                                         "pbr":  4.19,
-                                         "div_yield_pct":  1.01,
-                                         "pe_min_1y":  23.66,
-                                         "pe_max_1y":  106.94,
+                                         "per":  36.31,
+                                         "annualized_pe":  20.9,
+                                         "pbr":  16.53,
+                                         "div_yield_pct":  0.74,
+                                         "pe_min_1y":  30.1,
+                                         "pe_max_1y":  131.89,
                                          "pe_pct_1y":  2
                                      },
                        "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  -1128,
-                                     "trust_1d":  -283,
-                                     "dealer_1d":  -54,
-                                     "total_1d":  -1465,
-                                     "foreign_5d":  -8611,
-                                     "trust_5d":  -2806,
-                                     "dealer_5d":  133,
-                                     "total_5d":  -11284,
-                                     "foreign_20d":  -24711,
-                                     "trust_20d":  1939,
-                                     "dealer_20d":  -203,
-                                     "total_20d":  -22975,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  36810,
-                                     "margin_chg_1d":  1917,
-                                     "margin_chg_5d":  -249,
-                                     "margin_usage":  23.96,
-                                     "short_bal":  581,
-                                     "short_ratio":  1.58,
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  475,
+                                     "trust_1d":  -749,
+                                     "dealer_1d":  29,
+                                     "total_1d":  -245,
+                                     "foreign_5d":  -707,
+                                     "trust_5d":  -568,
+                                     "dealer_5d":  145,
+                                     "total_5d":  -1130,
+                                     "foreign_20d":  -9459,
+                                     "trust_20d":  6088,
+                                     "dealer_20d":  -31,
+                                     "total_20d":  -3402,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  2625,
+                                     "margin_chg_1d":  -77,
+                                     "margin_chg_5d":  253,
+                                     "margin_usage":  2.93,
+                                     "short_bal":  9,
+                                     "short_ratio":  0.34,
                                      "history_20d":  [
                                                          {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  35,
-                                                             "trust":  0,
-                                                             "dealer":  270,
-                                                             "total":  305
-                                                         },
-                                                         {
                                                              "date":  "2026-11-25",
-                                                             "foreign":  -5458,
-                                                             "trust":  320,
-                                                             "dealer":  -201,
-                                                             "total":  -5339
+                                                             "foreign":  -2362,
+                                                             "trust":  1778,
+                                                             "dealer":  -166,
+                                                             "total":  -749
                                                          },
                                                          {
                                                              "date":  "2026-11-26",
-                                                             "foreign":  4665,
-                                                             "trust":  14,
-                                                             "dealer":  203,
-                                                             "total":  4882
+                                                             "foreign":  -2289,
+                                                             "trust":  784,
+                                                             "dealer":  110,
+                                                             "total":  -1396
                                                          },
                                                          {
                                                              "date":  "2026-11-27",
-                                                             "foreign":  -2184,
-                                                             "trust":  0,
-                                                             "dealer":  -137,
-                                                             "total":  -2321
+                                                             "foreign":  -138,
+                                                             "trust":  106,
+                                                             "dealer":  0,
+                                                             "total":  -33
                                                          },
                                                          {
                                                              "date":  "2026-11-30",
-                                                             "foreign":  6570,
-                                                             "trust":  -264,
-                                                             "dealer":  869,
-                                                             "total":  7175
+                                                             "foreign":  -1755,
+                                                             "trust":  492,
+                                                             "dealer":  46,
+                                                             "total":  -1217
                                                          },
                                                          {
                                                              "date":  "2026-12-01",
-                                                             "foreign":  6673,
-                                                             "trust":  -1,
-                                                             "dealer":  272,
-                                                             "total":  6944
+                                                             "foreign":  -352,
+                                                             "trust":  1108,
+                                                             "dealer":  -58,
+                                                             "total":  698
                                                          },
                                                          {
                                                              "date":  "2026-12-02",
-                                                             "foreign":  -1400,
-                                                             "trust":  55,
-                                                             "dealer":  133,
-                                                             "total":  -1212
+                                                             "foreign":  -148,
+                                                             "trust":  770,
+                                                             "dealer":  -25,
+                                                             "total":  598
                                                          },
                                                          {
                                                              "date":  "2026-12-03",
-                                                             "foreign":  2506,
-                                                             "trust":  2473,
-                                                             "dealer":  497,
-                                                             "total":  5476
+                                                             "foreign":  -426,
+                                                             "trust":  733,
+                                                             "dealer":  -29,
+                                                             "total":  278
                                                          },
                                                          {
                                                              "date":  "2026-12-04",
-                                                             "foreign":  -12974,
-                                                             "trust":  -763,
-                                                             "dealer":  -441,
-                                                             "total":  -14179
+                                                             "foreign":  -397,
+                                                             "trust":  675,
+                                                             "dealer":  7,
+                                                             "total":  285
                                                          },
                                                          {
                                                              "date":  "2026-12-07",
-                                                             "foreign":  2623,
-                                                             "trust":  0,
-                                                             "dealer":  -724,
-                                                             "total":  1899
+                                                             "foreign":  -575,
+                                                             "trust":  70,
+                                                             "dealer":  -41,
+                                                             "total":  -546
                                                          },
                                                          {
                                                              "date":  "2026-12-08",
-                                                             "foreign":  -5384,
-                                                             "trust":  2213,
-                                                             "dealer":  104,
-                                                             "total":  -3067
+                                                             "foreign":  -566,
+                                                             "trust":  81,
+                                                             "dealer":  19,
+                                                             "total":  -466
                                                          },
                                                          {
                                                              "date":  "2026-12-09",
-                                                             "foreign":  -5246,
-                                                             "trust":  234,
-                                                             "dealer":  -289,
-                                                             "total":  -5301
+                                                             "foreign":  10,
+                                                             "trust":  55,
+                                                             "dealer":  0,
+                                                             "total":  66
                                                          },
                                                          {
                                                              "date":  "2026-12-10",
-                                                             "foreign":  -3938,
-                                                             "trust":  418,
-                                                             "dealer":  272,
-                                                             "total":  -3248
+                                                             "foreign":  -606,
+                                                             "trust":  116,
+                                                             "dealer":  23,
+                                                             "total":  -467
                                                          },
                                                          {
                                                              "date":  "2026-12-11",
-                                                             "foreign":  1936,
-                                                             "trust":  67,
-                                                             "dealer":  -770,
-                                                             "total":  1233
+                                                             "foreign":  349,
+                                                             "trust":  -66,
+                                                             "dealer":  -67,
+                                                             "total":  215
                                                          },
                                                          {
                                                              "date":  "2026-12-14",
-                                                             "foreign":  -4523,
-                                                             "trust":  -21,
-                                                             "dealer":  -394,
-                                                             "total":  -4938
+                                                             "foreign":  462,
+                                                             "trust":  56,
+                                                             "dealer":  -17,
+                                                             "total":  501
                                                          },
                                                          {
                                                              "date":  "2026-12-15",
-                                                             "foreign":  -2365,
-                                                             "trust":  0,
-                                                             "dealer":  -85,
-                                                             "total":  -2449
+                                                             "foreign":  41,
+                                                             "trust":  -102,
+                                                             "dealer":  23,
+                                                             "total":  -38
                                                          },
                                                          {
                                                              "date":  "2026-12-16",
-                                                             "foreign":  -1127,
-                                                             "trust":  -487,
-                                                             "dealer":  48,
-                                                             "total":  -1566
+                                                             "foreign":  -468,
+                                                             "trust":  -40,
+                                                             "dealer":  133,
+                                                             "total":  -375
                                                          },
                                                          {
                                                              "date":  "2026-12-17",
-                                                             "foreign":  -1381,
-                                                             "trust":  -1025,
-                                                             "dealer":  278,
-                                                             "total":  -2128
+                                                             "foreign":  -570,
+                                                             "trust":  186,
+                                                             "dealer":  85,
+                                                             "total":  -299
                                                          },
                                                          {
                                                              "date":  "2026-12-18",
-                                                             "foreign":  -2609,
-                                                             "trust":  -1011,
-                                                             "dealer":  -54,
-                                                             "total":  -3675
+                                                             "foreign":  -90,
+                                                             "trust":  115,
+                                                             "dealer":  -106,
+                                                             "total":  -81
                                                          },
                                                          {
                                                              "date":  "2026-12-21",
-                                                             "foreign":  -1128,
-                                                             "trust":  -283,
-                                                             "dealer":  -54,
-                                                             "total":  -1466
+                                                             "foreign":  -54,
+                                                             "trust":  -79,
+                                                             "dealer":  4,
+                                                             "total":  -130
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  475,
+                                                             "trust":  -749,
+                                                             "dealer":  29,
+                                                             "total":  -245
                                                          }
                                                      ]
                                  },
                        "scores":  {
-                                      "total":  61,
-                                      "fundamental":  27.6,
-                                      "valuation":  18,
-                                      "chips":  10.5,
-                                      "technical":  4.9,
+                                      "total":  67.6,
+                                      "fundamental":  33.8,
+                                      "valuation":  17.6,
+                                      "chips":  8.5,
+                                      "technical":  7.7,
                                       "grade":  "B+ 逢回觀察"
                                   },
                        "tags":  [
                                     "營收創12月新高",
                                     "營收YoY爆發",
+                                    "三率三升",
                                     "高毛利(\u003e34%)",
-                                    "融資減肥清洗",
-                                    "波段回檔\u003e15%",
-                                    "年化PE\u003c20x"
+                                    "強於大盤(RS+)",
+                                    "波段回檔\u003e15%"
                                 ],
-                       "rank":  6
+                       "rank":  4
                    },
                    {
                        "id":  "2368",
@@ -7287,36 +5362,26 @@ window.CCL_DASHBOARD_DATA = {
                                            "800G交換器高層板",
                                            "泰國廠擴充"
                                        ],
-                       "trade_date":  "2026-12-21",
+                       "trade_date":  "2026-12-22",
                        "price":  {
-                                     "close":  664,
-                                     "spread":  -16,
-                                     "change_pct":  -2.35,
-                                     "vol_lots":  13817,
-                                     "val_bn":  92.27,
-                                     "ma5":  667.6,
-                                     "ma20":  805.15,
-                                     "ma60":  976.78,
-                                     "ma120":  998.82,
-                                     "bias20_pct":  -17.53,
-                                     "bias60_pct":  -32.02,
-                                     "ret_5d":  3.75,
-                                     "ret_20d":  -15.09,
-                                     "ret_60d":  -36.46,
-                                     "rs_20d":  -22.45,
+                                     "close":  646,
+                                     "spread":  -18,
+                                     "change_pct":  -2.71,
+                                     "vol_lots":  13476,
+                                     "val_bn":  89.7,
+                                     "ma5":  672.2,
+                                     "ma20":  794.45,
+                                     "ma60":  970.22,
+                                     "ma120":  994.58,
+                                     "bias20_pct":  -18.69,
+                                     "bias60_pct":  -33.42,
+                                     "ret_5d":  3.69,
+                                     "ret_20d":  -24.88,
+                                     "ret_60d":  -37.88,
+                                     "rs_20d":  -21.25,
                                      "high_60d":  1310,
-                                     "dd_60d_pct":  -49.31,
+                                     "dd_60d_pct":  -50.69,
                                      "history_60d":  [
-                                                         {
-                                                             "date":  "2026-09-22",
-                                                             "open":  1070,
-                                                             "high":  1075,
-                                                             "low":  1025,
-                                                             "close":  1040,
-                                                             "vol":  8318,
-                                                             "ma20":  1065.95,
-                                                             "ma60":  1018.95
-                                                         },
                                                          {
                                                              "date":  "2026-09-23",
                                                              "open":  1085,
@@ -7906,6 +5971,16 @@ window.CCL_DASHBOARD_DATA = {
                                                              "vol":  13817,
                                                              "ma20":  805.15,
                                                              "ma60":  976.78
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  668,
+                                                             "high":  697,
+                                                             "low":  635,
+                                                             "close":  646,
+                                                             "vol":  13476,
+                                                             "ma20":  794.45,
+                                                             "ma60":  970.22
                                                          }
                                                      ]
                                  },
@@ -8047,43 +6122,36 @@ window.CCL_DASHBOARD_DATA = {
                                                         ]
                                       },
                        "valuation":  {
-                                         "per":  19.91,
-                                         "annualized_pe":  13.6,
-                                         "pbr":  6.56,
-                                         "div_yield_pct":  1.48,
+                                         "per":  19.37,
+                                         "annualized_pe":  13.3,
+                                         "pbr":  6.38,
+                                         "div_yield_pct":  1.52,
                                          "pe_min_1y":  18.68,
                                          "pe_max_1y":  77.85,
-                                         "pe_pct_1y":  2
+                                         "pe_pct_1y":  1.2
                                      },
                        "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  2107,
-                                     "trust_1d":  -1277,
-                                     "dealer_1d":  131,
-                                     "total_1d":  961,
-                                     "foreign_5d":  3983,
-                                     "trust_5d":  -6850,
-                                     "dealer_5d":  234,
-                                     "total_5d":  -2633,
-                                     "foreign_20d":  13800,
-                                     "trust_20d":  -23006,
-                                     "dealer_20d":  719,
-                                     "total_20d":  -8487,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  7701,
-                                     "margin_chg_1d":  -127,
-                                     "margin_chg_5d":  120,
-                                     "margin_usage":  5.81,
-                                     "short_bal":  96,
-                                     "short_ratio":  1.25,
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  661,
+                                     "trust_1d":  -30,
+                                     "dealer_1d":  -235,
+                                     "total_1d":  396,
+                                     "foreign_5d":  1566,
+                                     "trust_5d":  -3255,
+                                     "dealer_5d":  58,
+                                     "total_5d":  -1631,
+                                     "foreign_20d":  14633,
+                                     "trust_20d":  -23033,
+                                     "dealer_20d":  461,
+                                     "total_20d":  -7939,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  7727,
+                                     "margin_chg_1d":  22,
+                                     "margin_chg_5d":  386,
+                                     "margin_usage":  5.83,
+                                     "short_bal":  101,
+                                     "short_ratio":  1.31,
                                      "history_20d":  [
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  -172,
-                                                             "trust":  -3,
-                                                             "dealer":  23,
-                                                             "total":  -152
-                                                         },
                                                          {
                                                              "date":  "2026-11-25",
                                                              "foreign":  -2861,
@@ -8216,13 +6284,20 @@ window.CCL_DASHBOARD_DATA = {
                                                              "trust":  -1277,
                                                              "dealer":  131,
                                                              "total":  961
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  661,
+                                                             "trust":  -30,
+                                                             "dealer":  -235,
+                                                             "total":  396
                                                          }
                                                      ]
                                  },
                        "scores":  {
-                                      "total":  60.9,
+                                      "total":  61,
                                       "fundamental":  25.6,
-                                      "valuation":  19.8,
+                                      "valuation":  19.9,
                                       "chips":  11.5,
                                       "technical":  4,
                                       "grade":  "B+ 逢回觀察"
@@ -8231,6 +6306,1928 @@ window.CCL_DASHBOARD_DATA = {
                                     "三率三升",
                                     "高毛利(\u003e34%)",
                                     "外資近5日買超",
+                                    "波段回檔\u003e15%",
+                                    "年化PE\u003c20x"
+                                ],
+                       "rank":  5
+                   },
+                   {
+                       "id":  "6274",
+                       "name":  "台燿",
+                       "market":  "TPEx",
+                       "tier":  "CCL核心",
+                       "role":  "高階交換器（800G/1.6T）與ASIC伺服器CCL主力戰將",
+                       "key_drivers":  [
+                                           "800G/1.6T 高速交換器",
+                                           "美系ASIC專案與M9升級",
+                                           "泰國新廠產能開出",
+                                           "低軌衛星世代交接"
+                                       ],
+                       "trade_date":  "2026-12-22",
+                       "price":  {
+                                     "close":  565,
+                                     "spread":  -24,
+                                     "change_pct":  -4.07,
+                                     "vol_lots":  2392,
+                                     "val_bn":  13.93,
+                                     "ma5":  585.4,
+                                     "ma20":  689.15,
+                                     "ma60":  1085.27,
+                                     "ma120":  1255.84,
+                                     "bias20_pct":  -18.01,
+                                     "bias60_pct":  -47.94,
+                                     "ret_5d":  2.17,
+                                     "ret_20d":  -24.97,
+                                     "ret_60d":  -60.76,
+                                     "rs_20d":  -21.34,
+                                     "high_60d":  1835,
+                                     "dd_60d_pct":  -69.21,
+                                     "history_60d":  [
+                                                         {
+                                                             "date":  "2026-09-23",
+                                                             "open":  1440,
+                                                             "high":  1485,
+                                                             "low":  1420,
+                                                             "close":  1460,
+                                                             "vol":  6869,
+                                                             "ma20":  1399,
+                                                             "ma60":  1422.75
+                                                         },
+                                                         {
+                                                             "date":  "2026-09-24",
+                                                             "open":  1485,
+                                                             "high":  1530,
+                                                             "low":  1475,
+                                                             "close":  1495,
+                                                             "vol":  10538,
+                                                             "ma20":  1401.5,
+                                                             "ma60":  1419.5
+                                                         },
+                                                         {
+                                                             "date":  "2026-09-29",
+                                                             "open":  1495,
+                                                             "high":  1515,
+                                                             "low":  1465,
+                                                             "close":  1485,
+                                                             "vol":  5928,
+                                                             "ma20":  1401.25,
+                                                             "ma60":  1416.08
+                                                         },
+                                                         {
+                                                             "date":  "2026-09-30",
+                                                             "open":  1500,
+                                                             "high":  1550,
+                                                             "low":  1485,
+                                                             "close":  1520,
+                                                             "vol":  6268,
+                                                             "ma20":  1405.5,
+                                                             "ma60":  1411.58
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-01",
+                                                             "open":  1530,
+                                                             "high":  1540,
+                                                             "low":  1500,
+                                                             "close":  1535,
+                                                             "vol":  4683,
+                                                             "ma20":  1409.75,
+                                                             "ma60":  1410
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-02",
+                                                             "open":  1540,
+                                                             "high":  1685,
+                                                             "low":  1530,
+                                                             "close":  1620,
+                                                             "vol":  12357,
+                                                             "ma20":  1420.25,
+                                                             "ma60":  1410.75
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-05",
+                                                             "open":  1695,
+                                                             "high":  1780,
+                                                             "low":  1680,
+                                                             "close":  1780,
+                                                             "vol":  12194,
+                                                             "ma20":  1442,
+                                                             "ma60":  1413
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-06",
+                                                             "open":  1775,
+                                                             "high":  1775,
+                                                             "low":  1680,
+                                                             "close":  1755,
+                                                             "vol":  17508,
+                                                             "ma20":  1461.5,
+                                                             "ma60":  1416.08
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-07",
+                                                             "open":  1740,
+                                                             "high":  1835,
+                                                             "low":  1710,
+                                                             "close":  1720,
+                                                             "vol":  12221,
+                                                             "ma20":  1479,
+                                                             "ma60":  1418.92
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-08",
+                                                             "open":  1705,
+                                                             "high":  1750,
+                                                             "low":  1645,
+                                                             "close":  1740,
+                                                             "vol":  7917,
+                                                             "ma20":  1498.75,
+                                                             "ma60":  1424.67
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-12",
+                                                             "open":  1700,
+                                                             "high":  1740,
+                                                             "low":  1685,
+                                                             "close":  1735,
+                                                             "vol":  4147,
+                                                             "ma20":  1518.25,
+                                                             "ma60":  1429.67
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-13",
+                                                             "open":  1680,
+                                                             "high":  1715,
+                                                             "low":  1595,
+                                                             "close":  1655,
+                                                             "vol":  10012,
+                                                             "ma20":  1531.25,
+                                                             "ma60":  1435.67
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-14",
+                                                             "open":  1690,
+                                                             "high":  1745,
+                                                             "low":  1660,
+                                                             "close":  1735,
+                                                             "vol":  9726,
+                                                             "ma20":  1549.75,
+                                                             "ma60":  1445.08
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-15",
+                                                             "open":  1620,
+                                                             "high":  1730,
+                                                             "low":  1605,
+                                                             "close":  1625,
+                                                             "vol":  14252,
+                                                             "ma20":  1560.5,
+                                                             "ma60":  1453.42
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-16",
+                                                             "open":  1660,
+                                                             "high":  1665,
+                                                             "low":  1570,
+                                                             "close":  1615,
+                                                             "vol":  10991,
+                                                             "ma20":  1572.75,
+                                                             "ma60":  1459.75
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-19",
+                                                             "open":  1525,
+                                                             "high":  1640,
+                                                             "low":  1500,
+                                                             "close":  1630,
+                                                             "vol":  10236,
+                                                             "ma20":  1583.5,
+                                                             "ma60":  1464.33
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-20",
+                                                             "open":  1625,
+                                                             "high":  1650,
+                                                             "low":  1535,
+                                                             "close":  1550,
+                                                             "vol":  9283,
+                                                             "ma20":  1595,
+                                                             "ma60":  1467.92
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-21",
+                                                             "open":  1610,
+                                                             "high":  1635,
+                                                             "low":  1475,
+                                                             "close":  1500,
+                                                             "vol":  20818,
+                                                             "ma20":  1601.5,
+                                                             "ma60":  1472.08
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-22",
+                                                             "open":  1520,
+                                                             "high":  1615,
+                                                             "low":  1410,
+                                                             "close":  1420,
+                                                             "vol":  18732,
+                                                             "ma20":  1600.75,
+                                                             "ma60":  1474.83
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-27",
+                                                             "open":  1450,
+                                                             "high":  1450,
+                                                             "low":  1280,
+                                                             "close":  1280,
+                                                             "vol":  16390,
+                                                             "ma20":  1592.75,
+                                                             "ma60":  1477.33
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-28",
+                                                             "open":  1350,
+                                                             "high":  1380,
+                                                             "low":  1315,
+                                                             "close":  1375,
+                                                             "vol":  8595,
+                                                             "ma20":  1588.5,
+                                                             "ma60":  1483.25
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-29",
+                                                             "open":  1395,
+                                                             "high":  1450,
+                                                             "low":  1345,
+                                                             "close":  1390,
+                                                             "vol":  10234,
+                                                             "ma20":  1583.25,
+                                                             "ma60":  1489.58
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-30",
+                                                             "open":  1280,
+                                                             "high":  1315,
+                                                             "low":  1255,
+                                                             "close":  1265,
+                                                             "vol":  10940,
+                                                             "ma20":  1572.25,
+                                                             "ma60":  1492.17
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-02",
+                                                             "open":  1175,
+                                                             "high":  1245,
+                                                             "low":  1175,
+                                                             "close":  1210,
+                                                             "vol":  13390,
+                                                             "ma20":  1556.75,
+                                                             "ma60":  1492
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-03",
+                                                             "open":  1155,
+                                                             "high":  1205,
+                                                             "low":  1090,
+                                                             "close":  1090,
+                                                             "vol":  11675,
+                                                             "ma20":  1534.5,
+                                                             "ma60":  1487.83
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-04",
+                                                             "open":  1130,
+                                                             "high":  1145,
+                                                             "low":  1010,
+                                                             "close":  1115,
+                                                             "vol":  19040,
+                                                             "ma20":  1509.25,
+                                                             "ma60":  1481.92
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-05",
+                                                             "open":  1030,
+                                                             "high":  1045,
+                                                             "low":  1005,
+                                                             "close":  1005,
+                                                             "vol":  10925,
+                                                             "ma20":  1470.5,
+                                                             "ma60":  1473.17
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-06",
+                                                             "open":  905,
+                                                             "high":  928,
+                                                             "low":  905,
+                                                             "close":  906,
+                                                             "vol":  10682,
+                                                             "ma20":  1428.05,
+                                                             "ma60":  1464.27
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-09",
+                                                             "open":  918,
+                                                             "high":  972,
+                                                             "low":  897,
+                                                             "close":  962,
+                                                             "vol":  16658,
+                                                             "ma20":  1390.15,
+                                                             "ma60":  1455.97
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-10",
+                                                             "open":  995,
+                                                             "high":  1050,
+                                                             "low":  947,
+                                                             "close":  982,
+                                                             "vol":  19547,
+                                                             "ma20":  1352.25,
+                                                             "ma60":  1445.58
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-11",
+                                                             "open":  1000,
+                                                             "high":  1070,
+                                                             "low":  992,
+                                                             "close":  1060,
+                                                             "vol":  12373,
+                                                             "ma20":  1318.5,
+                                                             "ma60":  1436.58
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-12",
+                                                             "open":  1055,
+                                                             "high":  1080,
+                                                             "low":  954,
+                                                             "close":  956,
+                                                             "vol":  15640,
+                                                             "ma20":  1283.55,
+                                                             "ma60":  1425.85
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-13",
+                                                             "open":  998,
+                                                             "high":  1030,
+                                                             "low":  960,
+                                                             "close":  974,
+                                                             "vol":  11119,
+                                                             "ma20":  1245.5,
+                                                             "ma60":  1414.17
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-16",
+                                                             "open":  962,
+                                                             "high":  962,
+                                                             "low":  877,
+                                                             "close":  877,
+                                                             "vol":  6187,
+                                                             "ma20":  1208.1,
+                                                             "ma60":  1402.12
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-17",
+                                                             "open":  791,
+                                                             "high":  824,
+                                                             "low":  790,
+                                                             "close":  790,
+                                                             "vol":  9115,
+                                                             "ma20":  1166.85,
+                                                             "ma60":  1389.53
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-18",
+                                                             "open":  812,
+                                                             "high":  816,
+                                                             "low":  720,
+                                                             "close":  768,
+                                                             "vol":  19973,
+                                                             "ma20":  1123.75,
+                                                             "ma60":  1377.33
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-19",
+                                                             "open":  766,
+                                                             "high":  775,
+                                                             "low":  692,
+                                                             "close":  692,
+                                                             "vol":  9497,
+                                                             "ma20":  1080.85,
+                                                             "ma60":  1362.62
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-20",
+                                                             "open":  623,
+                                                             "high":  623,
+                                                             "low":  623,
+                                                             "close":  623,
+                                                             "vol":  2100,
+                                                             "ma20":  1037,
+                                                             "ma60":  1348.08
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-23",
+                                                             "open":  600,
+                                                             "high":  685,
+                                                             "low":  585,
+                                                             "close":  685,
+                                                             "vol":  18372,
+                                                             "ma20":  1000.25,
+                                                             "ma60":  1335.25
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-24",
+                                                             "open":  753,
+                                                             "high":  753,
+                                                             "low":  753,
+                                                             "close":  753,
+                                                             "vol":  295,
+                                                             "ma20":  973.9,
+                                                             "ma60":  1323.05
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-25",
+                                                             "open":  740,
+                                                             "high":  801,
+                                                             "low":  685,
+                                                             "close":  739,
+                                                             "vol":  28166,
+                                                             "ma20":  942.1,
+                                                             "ma60":  1309.87
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-26",
+                                                             "open":  787,
+                                                             "high":  812,
+                                                             "low":  756,
+                                                             "close":  794,
+                                                             "vol":  16870,
+                                                             "ma20":  912.3,
+                                                             "ma60":  1299.02
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-27",
+                                                             "open":  788,
+                                                             "high":  802,
+                                                             "low":  752,
+                                                             "close":  759,
+                                                             "vol":  13335,
+                                                             "ma20":  887,
+                                                             "ma60":  1286.83
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-30",
+                                                             "open":  799,
+                                                             "high":  819,
+                                                             "low":  763,
+                                                             "close":  800,
+                                                             "vol":  47770,
+                                                             "ma20":  866.5,
+                                                             "ma60":  1276.25
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-01",
+                                                             "open":  808,
+                                                             "high":  880,
+                                                             "low":  800,
+                                                             "close":  822,
+                                                             "vol":  28102,
+                                                             "ma20":  853.1,
+                                                             "ma60":  1265.78
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-02",
+                                                             "open":  859,
+                                                             "high":  861,
+                                                             "low":  770,
+                                                             "close":  784,
+                                                             "vol":  19766,
+                                                             "ma20":  836.55,
+                                                             "ma60":  1255.35
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-03",
+                                                             "open":  792,
+                                                             "high":  862,
+                                                             "low":  789,
+                                                             "close":  862,
+                                                             "vol":  20747,
+                                                             "ma20":  829.4,
+                                                             "ma60":  1247.3
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-04",
+                                                             "open":  875,
+                                                             "high":  879,
+                                                             "low":  827,
+                                                             "close":  828,
+                                                             "vol":  23791,
+                                                             "ma20":  825.5,
+                                                             "ma60":  1238.35
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-07",
+                                                             "open":  760,
+                                                             "high":  777,
+                                                             "low":  746,
+                                                             "close":  746,
+                                                             "vol":  4050,
+                                                             "ma20":  814.7,
+                                                             "ma60":  1227.95
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-08",
+                                                             "open":  689,
+                                                             "high":  720,
+                                                             "low":  675,
+                                                             "close":  693,
+                                                             "vol":  15811,
+                                                             "ma20":  800.25,
+                                                             "ma60":  1217.08
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-09",
+                                                             "open":  684,
+                                                             "high":  696,
+                                                             "low":  626,
+                                                             "close":  651,
+                                                             "vol":  14437,
+                                                             "ma20":  779.8,
+                                                             "ma60":  1205.52
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-10",
+                                                             "open":  681,
+                                                             "high":  716,
+                                                             "low":  652,
+                                                             "close":  663,
+                                                             "vol":  18286,
+                                                             "ma20":  765.15,
+                                                             "ma60":  1193.32
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-11",
+                                                             "open":  601,
+                                                             "high":  612,
+                                                             "low":  597,
+                                                             "close":  597,
+                                                             "vol":  4296,
+                                                             "ma20":  746.3,
+                                                             "ma60":  1180.52
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-14",
+                                                             "open":  586,
+                                                             "high":  595,
+                                                             "low":  550,
+                                                             "close":  565,
+                                                             "vol":  14061,
+                                                             "ma20":  730.7,
+                                                             "ma60":  1166.43
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-15",
+                                                             "open":  555,
+                                                             "high":  580,
+                                                             "low":  530,
+                                                             "close":  553,
+                                                             "vol":  13499,
+                                                             "ma20":  718.85,
+                                                             "ma60":  1152.82
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-16",
+                                                             "open":  536,
+                                                             "high":  575,
+                                                             "low":  498,
+                                                             "close":  570,
+                                                             "vol":  4769,
+                                                             "ma20":  708.95,
+                                                             "ma60":  1138.73
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-17",
+                                                             "open":  608,
+                                                             "high":  627,
+                                                             "low":  606,
+                                                             "close":  627,
+                                                             "vol":  3852,
+                                                             "ma20":  705.7,
+                                                             "ma60":  1127.18
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-18",
+                                                             "open":  640,
+                                                             "high":  642,
+                                                             "low":  575,
+                                                             "close":  576,
+                                                             "vol":  4164,
+                                                             "ma20":  703.35,
+                                                             "ma60":  1113.95
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-21",
+                                                             "open":  587,
+                                                             "high":  593,
+                                                             "low":  576,
+                                                             "close":  589,
+                                                             "vol":  2374,
+                                                             "ma20":  698.55,
+                                                             "ma60":  1099.85
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  585,
+                                                             "high":  604,
+                                                             "low":  556,
+                                                             "close":  565,
+                                                             "vol":  2392,
+                                                             "ma20":  689.15,
+                                                             "ma60":  1085.27
+                                                         }
+                                                     ]
+                                 },
+                       "revenue":  {
+                                       "latest_ym":  "2026-11",
+                                       "latest_bn":  64.11,
+                                       "mom_pct":  -1.05,
+                                       "yoy_pct":  111.94,
+                                       "ytd_bn":  551.93,
+                                       "ytd_yoy_pct":  103.71,
+                                       "is_12m_high":  false,
+                                       "history_12m":  [
+                                                           {
+                                                               "ym":  "2025-12",
+                                                               "rev_bn":  32.5,
+                                                               "yoy":  60.99
+                                                           },
+                                                           {
+                                                               "ym":  "2026-01",
+                                                               "rev_bn":  35.33,
+                                                               "yoy":  74.82
+                                                           },
+                                                           {
+                                                               "ym":  "2026-02",
+                                                               "rev_bn":  27.41,
+                                                               "yoy":  27.28
+                                                           },
+                                                           {
+                                                               "ym":  "2026-03",
+                                                               "rev_bn":  37.82,
+                                                               "yoy":  72.34
+                                                           },
+                                                           {
+                                                               "ym":  "2026-04",
+                                                               "rev_bn":  46.1,
+                                                               "yoy":  97.97
+                                                           },
+                                                           {
+                                                               "ym":  "2026-05",
+                                                               "rev_bn":  47.94,
+                                                               "yoy":  128.49
+                                                           },
+                                                           {
+                                                               "ym":  "2026-06",
+                                                               "rev_bn":  48.95,
+                                                               "yoy":  107.72
+                                                           },
+                                                           {
+                                                               "ym":  "2026-07",
+                                                               "rev_bn":  59.08,
+                                                               "yoy":  121.52
+                                                           },
+                                                           {
+                                                               "ym":  "2026-08",
+                                                               "rev_bn":  59.15,
+                                                               "yoy":  132.48
+                                                           },
+                                                           {
+                                                               "ym":  "2026-09",
+                                                               "rev_bn":  61.26,
+                                                               "yoy":  114.8
+                                                           },
+                                                           {
+                                                               "ym":  "2026-10",
+                                                               "rev_bn":  64.78,
+                                                               "yoy":  127
+                                                           },
+                                                           {
+                                                               "ym":  "2026-11",
+                                                               "rev_bn":  64.11,
+                                                               "yoy":  111.94
+                                                           }
+                                                       ]
+                                   },
+                       "financials":  {
+                                          "latest_quarter":  "2026Q3",
+                                          "gm_pct":  36.93,
+                                          "gm_qoq_pp":  7.21,
+                                          "om_pct":  31.02,
+                                          "nm_pct":  21.49,
+                                          "q_eps":  12.88,
+                                          "ytd_eps":  25.26,
+                                          "triple_up":  true,
+                                          "history_q":  [
+                                                            {
+                                                                "date":  "2025-06-30",
+                                                                "quarter":  "2025Q2",
+                                                                "rev_bn":  67.8,
+                                                                "gm":  21.17,
+                                                                "om":  12.57,
+                                                                "nm":  9.61,
+                                                                "eps":  2.36
+                                                            },
+                                                            {
+                                                                "date":  "2025-09-30",
+                                                                "quarter":  "2025Q3",
+                                                                "rev_bn":  80.63,
+                                                                "gm":  23.75,
+                                                                "om":  15.7,
+                                                                "nm":  12.43,
+                                                                "eps":  3.58
+                                                            },
+                                                            {
+                                                                "date":  "2025-12-31",
+                                                                "quarter":  "2025Q4",
+                                                                "rev_bn":  91.25,
+                                                                "gm":  22.08,
+                                                                "om":  14.14,
+                                                                "nm":  11.87,
+                                                                "eps":  3.76
+                                                            },
+                                                            {
+                                                                "date":  "2026-03-31",
+                                                                "quarter":  "2026Q1",
+                                                                "rev_bn":  100.54,
+                                                                "gm":  25.15,
+                                                                "om":  18.18,
+                                                                "nm":  12.53,
+                                                                "eps":  4.36
+                                                            },
+                                                            {
+                                                                "date":  "2026-06-30",
+                                                                "quarter":  "2026Q2",
+                                                                "rev_bn":  143.01,
+                                                                "gm":  29.72,
+                                                                "om":  23.48,
+                                                                "nm":  16.37,
+                                                                "eps":  8.02
+                                                            },
+                                                            {
+                                                                "date":  "2026-09-30",
+                                                                "quarter":  "2026Q3",
+                                                                "rev_bn":  179.49,
+                                                                "gm":  36.93,
+                                                                "om":  31.02,
+                                                                "nm":  21.49,
+                                                                "eps":  12.88
+                                                            }
+                                                        ]
+                                      },
+                       "valuation":  {
+                                         "per":  20.65,
+                                         "annualized_pe":  11,
+                                         "pbr":  6.27,
+                                         "div_yield_pct":  1.27,
+                                         "pe_min_1y":  19.39,
+                                         "pe_max_1y":  137.28,
+                                         "pe_pct_1y":  2
+                                     },
+                       "chips":  {
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  -349,
+                                     "trust_1d":  -165,
+                                     "dealer_1d":  149,
+                                     "total_1d":  -365,
+                                     "foreign_5d":  -820,
+                                     "trust_5d":  -354,
+                                     "dealer_5d":  569,
+                                     "total_5d":  -605,
+                                     "foreign_20d":  5882,
+                                     "trust_20d":  -7182,
+                                     "dealer_20d":  -754,
+                                     "total_20d":  -2054,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  11369,
+                                     "margin_chg_1d":  102,
+                                     "margin_chg_5d":  -84,
+                                     "margin_usage":  15.15,
+                                     "short_bal":  251,
+                                     "short_ratio":  2.21,
+                                     "history_20d":  [
+                                                         {
+                                                             "date":  "2026-11-25",
+                                                             "foreign":  -2947,
+                                                             "trust":  63,
+                                                             "dealer":  -108,
+                                                             "total":  -2992
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-26",
+                                                             "foreign":  -998,
+                                                             "trust":  -200,
+                                                             "dealer":  121,
+                                                             "total":  -1077
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-27",
+                                                             "foreign":  1576,
+                                                             "trust":  -373,
+                                                             "dealer":  -169,
+                                                             "total":  1035
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-30",
+                                                             "foreign":  1241,
+                                                             "trust":  -672,
+                                                             "dealer":  27,
+                                                             "total":  596
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-01",
+                                                             "foreign":  -471,
+                                                             "trust":  -41,
+                                                             "dealer":  -65,
+                                                             "total":  -577
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-02",
+                                                             "foreign":  772,
+                                                             "trust":  -759,
+                                                             "dealer":  -549,
+                                                             "total":  -536
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-03",
+                                                             "foreign":  2542,
+                                                             "trust":  -1488,
+                                                             "dealer":  328,
+                                                             "total":  1382
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-04",
+                                                             "foreign":  -2832,
+                                                             "trust":  -852,
+                                                             "dealer":  -89,
+                                                             "total":  -3772
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-07",
+                                                             "foreign":  712,
+                                                             "trust":  0,
+                                                             "dealer":  -39,
+                                                             "total":  673
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-08",
+                                                             "foreign":  569,
+                                                             "trust":  -483,
+                                                             "dealer":  -217,
+                                                             "total":  -131
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-09",
+                                                             "foreign":  3181,
+                                                             "trust":  -436,
+                                                             "dealer":  -213,
+                                                             "total":  2532
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-10",
+                                                             "foreign":  788,
+                                                             "trust":  -583,
+                                                             "dealer":  -317,
+                                                             "total":  -113
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-11",
+                                                             "foreign":  -472,
+                                                             "trust":  0,
+                                                             "dealer":  -58,
+                                                             "total":  -530
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-14",
+                                                             "foreign":  2287,
+                                                             "trust":  -567,
+                                                             "dealer":  24,
+                                                             "total":  1743
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-15",
+                                                             "foreign":  755,
+                                                             "trust":  -437,
+                                                             "dealer":  -1,
+                                                             "total":  317
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-16",
+                                                             "foreign":  211,
+                                                             "trust":  -23,
+                                                             "dealer":  311,
+                                                             "total":  500
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-17",
+                                                             "foreign":  204,
+                                                             "trust":  -41,
+                                                             "dealer":  100,
+                                                             "total":  263
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-18",
+                                                             "foreign":  -458,
+                                                             "trust":  -106,
+                                                             "dealer":  -126,
+                                                             "total":  -689
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-21",
+                                                             "foreign":  -429,
+                                                             "trust":  -19,
+                                                             "dealer":  134,
+                                                             "total":  -314
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  -349,
+                                                             "trust":  -165,
+                                                             "dealer":  149,
+                                                             "total":  -365
+                                                         }
+                                                     ]
+                                 },
+                       "scores":  {
+                                      "total":  60.3,
+                                      "fundamental":  30.5,
+                                      "valuation":  19.8,
+                                      "chips":  6,
+                                      "technical":  4,
+                                      "grade":  "B+ 逢回觀察"
+                                  },
+                       "tags":  [
+                                    "營收YoY爆發",
+                                    "三率三升",
+                                    "高毛利(\u003e34%)",
+                                    "融資減肥清洗",
+                                    "波段回檔\u003e15%",
+                                    "年化PE\u003c20x"
+                                ],
+                       "rank":  6
+                   },
+                   {
+                       "id":  "1815",
+                       "name":  "富喬",
+                       "market":  "TPEx",
+                       "tier":  "上游材料",
+                       "role":  "高階Low-Dk電子級玻纖布核心台廠（驗證上游缺料風向）",
+                       "key_drivers":  [
+                                           "Low-Dk / Low-Dk2 玻纖布缺貨漲價",
+                                           "日東紡外溢轉單效應",
+                                           "AI伺服器與低軌衛星需求"
+                                       ],
+                       "trade_date":  "2026-12-22",
+                       "price":  {
+                                     "close":  96.6,
+                                     "spread":  -2.6,
+                                     "change_pct":  -2.62,
+                                     "vol_lots":  29892,
+                                     "val_bn":  29.57,
+                                     "ma5":  99.86,
+                                     "ma20":  108.97,
+                                     "ma60":  122,
+                                     "ma120":  111.11,
+                                     "bias20_pct":  -11.35,
+                                     "bias60_pct":  -20.82,
+                                     "ret_5d":  -1.93,
+                                     "ret_20d":  -14.13,
+                                     "ret_60d":  -20.82,
+                                     "rs_20d":  -10.5,
+                                     "high_60d":  161.5,
+                                     "dd_60d_pct":  -40.19,
+                                     "history_60d":  [
+                                                         {
+                                                             "date":  "2026-09-23",
+                                                             "open":  122.5,
+                                                             "high":  124.5,
+                                                             "low":  119.5,
+                                                             "close":  120,
+                                                             "vol":  32612,
+                                                             "ma20":  122.95,
+                                                             "ma60":  100.38
+                                                         },
+                                                         {
+                                                             "date":  "2026-09-24",
+                                                             "open":  119.5,
+                                                             "high":  119.5,
+                                                             "low":  115,
+                                                             "close":  116,
+                                                             "vol":  28870,
+                                                             "ma20":  122.92,
+                                                             "ma60":  100.58
+                                                         },
+                                                         {
+                                                             "date":  "2026-09-29",
+                                                             "open":  115,
+                                                             "high":  117,
+                                                             "low":  113,
+                                                             "close":  116,
+                                                             "vol":  17119,
+                                                             "ma20":  122.45,
+                                                             "ma60":  100.82
+                                                         },
+                                                         {
+                                                             "date":  "2026-09-30",
+                                                             "open":  117,
+                                                             "high":  117.5,
+                                                             "low":  116,
+                                                             "close":  116,
+                                                             "vol":  16580,
+                                                             "ma20":  121.92,
+                                                             "ma60":  101.06
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-01",
+                                                             "open":  117,
+                                                             "high":  119.5,
+                                                             "low":  113.5,
+                                                             "close":  116,
+                                                             "vol":  31722,
+                                                             "ma20":  121.28,
+                                                             "ma60":  101.34
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-02",
+                                                             "open":  116.5,
+                                                             "high":  122,
+                                                             "low":  116,
+                                                             "close":  121,
+                                                             "vol":  43203,
+                                                             "ma20":  120.78,
+                                                             "ma60":  101.75
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-05",
+                                                             "open":  124.5,
+                                                             "high":  128.5,
+                                                             "low":  123.5,
+                                                             "close":  128.5,
+                                                             "vol":  73508,
+                                                             "ma20":  121.2,
+                                                             "ma60":  102.28
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-06",
+                                                             "open":  129,
+                                                             "high":  133.5,
+                                                             "low":  126.5,
+                                                             "close":  127,
+                                                             "vol":  74927,
+                                                             "ma20":  121.62,
+                                                             "ma60":  102.81
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-07",
+                                                             "open":  127.5,
+                                                             "high":  139,
+                                                             "low":  127,
+                                                             "close":  132.5,
+                                                             "vol":  105100,
+                                                             "ma20":  121.75,
+                                                             "ma60":  103.44
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-08",
+                                                             "open":  132.5,
+                                                             "high":  139.5,
+                                                             "low":  129,
+                                                             "close":  135,
+                                                             "vol":  96686,
+                                                             "ma20":  121.75,
+                                                             "ma60":  104.22
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-12",
+                                                             "open":  133,
+                                                             "high":  137,
+                                                             "low":  130,
+                                                             "close":  133,
+                                                             "vol":  48878,
+                                                             "ma20":  122.1,
+                                                             "ma60":  104.92
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-13",
+                                                             "open":  130,
+                                                             "high":  133,
+                                                             "low":  124,
+                                                             "close":  130,
+                                                             "vol":  59457,
+                                                             "ma20":  122.3,
+                                                             "ma60":  105.6
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-14",
+                                                             "open":  130.5,
+                                                             "high":  140.5,
+                                                             "low":  128.5,
+                                                             "close":  134,
+                                                             "vol":  134934,
+                                                             "ma20":  122.62,
+                                                             "ma60":  106.47
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-15",
+                                                             "open":  128,
+                                                             "high":  132.5,
+                                                             "low":  125,
+                                                             "close":  127.5,
+                                                             "vol":  59882,
+                                                             "ma20":  123,
+                                                             "ma60":  107.31
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-16",
+                                                             "open":  129.5,
+                                                             "high":  140,
+                                                             "low":  128.5,
+                                                             "close":  140,
+                                                             "vol":  148955,
+                                                             "ma20":  124.28,
+                                                             "ma60":  108.32
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-19",
+                                                             "open":  140,
+                                                             "high":  154,
+                                                             "low":  136,
+                                                             "close":  154,
+                                                             "vol":  197215,
+                                                             "ma20":  126.05,
+                                                             "ma60":  109.55
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-20",
+                                                             "open":  156,
+                                                             "high":  161.5,
+                                                             "low":  150.5,
+                                                             "close":  154,
+                                                             "vol":  189090,
+                                                             "ma20":  128.15,
+                                                             "ma60":  110.8
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-21",
+                                                             "open":  158,
+                                                             "high":  158.5,
+                                                             "low":  145,
+                                                             "close":  147,
+                                                             "vol":  139936,
+                                                             "ma20":  129.52,
+                                                             "ma60":  112.02
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-22",
+                                                             "open":  148.5,
+                                                             "high":  156,
+                                                             "low":  137,
+                                                             "close":  139,
+                                                             "vol":  150488,
+                                                             "ma20":  130.43,
+                                                             "ma60":  113.08
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-27",
+                                                             "open":  141,
+                                                             "high":  142,
+                                                             "low":  128.5,
+                                                             "close":  131,
+                                                             "vol":  74499,
+                                                             "ma20":  130.88,
+                                                             "ma60":  114.13
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-28",
+                                                             "open":  136,
+                                                             "high":  144,
+                                                             "low":  134.5,
+                                                             "close":  144,
+                                                             "vol":  76336,
+                                                             "ma20":  132.07,
+                                                             "ma60":  115.49
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-29",
+                                                             "open":  146,
+                                                             "high":  149,
+                                                             "low":  136.5,
+                                                             "close":  137,
+                                                             "vol":  112214,
+                                                             "ma20":  133.12,
+                                                             "ma60":  116.76
+                                                         },
+                                                         {
+                                                             "date":  "2026-10-30",
+                                                             "open":  132.5,
+                                                             "high":  133.5,
+                                                             "low":  124,
+                                                             "close":  126.5,
+                                                             "vol":  58882,
+                                                             "ma20":  133.65,
+                                                             "ma60":  117.77
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-02",
+                                                             "open":  122.5,
+                                                             "high":  139,
+                                                             "low":  122,
+                                                             "close":  139,
+                                                             "vol":  89703,
+                                                             "ma20":  134.8,
+                                                             "ma60":  118.87
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-03",
+                                                             "open":  133.5,
+                                                             "high":  137.5,
+                                                             "low":  128,
+                                                             "close":  131,
+                                                             "vol":  147450,
+                                                             "ma20":  135.55,
+                                                             "ma60":  119.72
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-04",
+                                                             "open":  134,
+                                                             "high":  143.5,
+                                                             "low":  127,
+                                                             "close":  135,
+                                                             "vol":  202016,
+                                                             "ma20":  136.25,
+                                                             "ma60":  120.57
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-05",
+                                                             "open":  130,
+                                                             "high":  132,
+                                                             "low":  121.5,
+                                                             "close":  121.5,
+                                                             "vol":  99744,
+                                                             "ma20":  135.9,
+                                                             "ma60":  121.15
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-06",
+                                                             "open":  109.5,
+                                                             "high":  125.5,
+                                                             "low":  109.5,
+                                                             "close":  117.5,
+                                                             "vol":  109775,
+                                                             "ma20":  135.43,
+                                                             "ma60":  121.68
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-09",
+                                                             "open":  121,
+                                                             "high":  129,
+                                                             "low":  121,
+                                                             "close":  129,
+                                                             "vol":  70068,
+                                                             "ma20":  135.25,
+                                                             "ma60":  122.34
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-10",
+                                                             "open":  134.5,
+                                                             "high":  140.5,
+                                                             "low":  126,
+                                                             "close":  128,
+                                                             "vol":  160928,
+                                                             "ma20":  134.9,
+                                                             "ma60":  122.99
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-11",
+                                                             "open":  133,
+                                                             "high":  140.5,
+                                                             "low":  131,
+                                                             "close":  140.5,
+                                                             "vol":  122350,
+                                                             "ma20":  135.28,
+                                                             "ma60":  123.84
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-12",
+                                                             "open":  143,
+                                                             "high":  150.5,
+                                                             "low":  133,
+                                                             "close":  137,
+                                                             "vol":  248864,
+                                                             "ma20":  135.62,
+                                                             "ma60":  124.62
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-13",
+                                                             "open":  143,
+                                                             "high":  148,
+                                                             "low":  140.5,
+                                                             "close":  142,
+                                                             "vol":  131202,
+                                                             "ma20":  136.02,
+                                                             "ma60":  125.46
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-16",
+                                                             "open":  141.5,
+                                                             "high":  143.5,
+                                                             "low":  129,
+                                                             "close":  131,
+                                                             "vol":  108790,
+                                                             "ma20":  136.2,
+                                                             "ma60":  126.04
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-17",
+                                                             "open":  126.5,
+                                                             "high":  127.5,
+                                                             "low":  118,
+                                                             "close":  118,
+                                                             "vol":  93683,
+                                                             "ma20":  135.1,
+                                                             "ma60":  126.42
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-18",
+                                                             "open":  122,
+                                                             "high":  124.5,
+                                                             "low":  110,
+                                                             "close":  122,
+                                                             "vol":  117879,
+                                                             "ma20":  133.5,
+                                                             "ma60":  126.82
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-19",
+                                                             "open":  120.5,
+                                                             "high":  121.5,
+                                                             "low":  110,
+                                                             "close":  110,
+                                                             "vol":  59332,
+                                                             "ma20":  131.3,
+                                                             "ma60":  126.87
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-20",
+                                                             "open":  99,
+                                                             "high":  102,
+                                                             "low":  99,
+                                                             "close":  99,
+                                                             "vol":  13690,
+                                                             "ma20":  128.9,
+                                                             "ma60":  126.65
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-23",
+                                                             "open":  90.4,
+                                                             "high":  104.5,
+                                                             "low":  90.4,
+                                                             "close":  102.5,
+                                                             "vol":  76844,
+                                                             "ma20":  127.08,
+                                                             "ma60":  126.57
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-24",
+                                                             "open":  112.5,
+                                                             "high":  112.5,
+                                                             "low":  112.5,
+                                                             "close":  112.5,
+                                                             "vol":  2929,
+                                                             "ma20":  126.15,
+                                                             "ma60":  126.62
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-25",
+                                                             "open":  106.5,
+                                                             "high":  115.5,
+                                                             "low":  101.5,
+                                                             "close":  101.5,
+                                                             "vol":  69881,
+                                                             "ma20":  124.02,
+                                                             "ma60":  126.35
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-26",
+                                                             "open":  105.5,
+                                                             "high":  111,
+                                                             "low":  105,
+                                                             "close":  107.5,
+                                                             "vol":  54118,
+                                                             "ma20":  122.55,
+                                                             "ma60":  126.2
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-27",
+                                                             "open":  107.5,
+                                                             "high":  111,
+                                                             "low":  103,
+                                                             "close":  103.5,
+                                                             "vol":  48729,
+                                                             "ma20":  121.4,
+                                                             "ma60":  125.83
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-30",
+                                                             "open":  108.5,
+                                                             "high":  113.5,
+                                                             "low":  107,
+                                                             "close":  113.5,
+                                                             "vol":  48468,
+                                                             "ma20":  120.12,
+                                                             "ma60":  125.62
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-01",
+                                                             "open":  120,
+                                                             "high":  124.5,
+                                                             "low":  119,
+                                                             "close":  124.5,
+                                                             "vol":  42717,
+                                                             "ma20":  119.8,
+                                                             "ma60":  125.54
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-02",
+                                                             "open":  131.5,
+                                                             "high":  131.5,
+                                                             "low":  118,
+                                                             "close":  120.5,
+                                                             "vol":  97473,
+                                                             "ma20":  119.08,
+                                                             "ma60":  125.37
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-03",
+                                                             "open":  122,
+                                                             "high":  132.5,
+                                                             "low":  122,
+                                                             "close":  132.5,
+                                                             "vol":  95352,
+                                                             "ma20":  119.62,
+                                                             "ma60":  125.58
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-04",
+                                                             "open":  133.5,
+                                                             "high":  133.5,
+                                                             "low":  125,
+                                                             "close":  125.5,
+                                                             "vol":  77761,
+                                                             "ma20":  120.02,
+                                                             "ma60":  125.69
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-07",
+                                                             "open":  120.5,
+                                                             "high":  122.5,
+                                                             "low":  113,
+                                                             "close":  113,
+                                                             "vol":  55574,
+                                                             "ma20":  119.22,
+                                                             "ma60":  125.41
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-08",
+                                                             "open":  109.5,
+                                                             "high":  116.5,
+                                                             "low":  107,
+                                                             "close":  113.5,
+                                                             "vol":  60203,
+                                                             "ma20":  118.5,
+                                                             "ma60":  125.05
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-09",
+                                                             "open":  112.5,
+                                                             "high":  115,
+                                                             "low":  107.5,
+                                                             "close":  110,
+                                                             "vol":  47964,
+                                                             "ma20":  116.98,
+                                                             "ma60":  124.78
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-10",
+                                                             "open":  116,
+                                                             "high":  118.5,
+                                                             "low":  112,
+                                                             "close":  113,
+                                                             "vol":  77600,
+                                                             "ma20":  115.78,
+                                                             "ma60":  124.57
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-11",
+                                                             "open":  105,
+                                                             "high":  107,
+                                                             "low":  102,
+                                                             "close":  104,
+                                                             "vol":  29971,
+                                                             "ma20":  113.88,
+                                                             "ma60":  124.18
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-14",
+                                                             "open":  109,
+                                                             "high":  110,
+                                                             "low":  98.6,
+                                                             "close":  99.1,
+                                                             "vol":  50697,
+                                                             "ma20":  112.28,
+                                                             "ma60":  123.83
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-15",
+                                                             "open":  97.5,
+                                                             "high":  103,
+                                                             "low":  96.6,
+                                                             "close":  98.5,
+                                                             "vol":  50340,
+                                                             "ma20":  111.3,
+                                                             "ma60":  123.56
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-16",
+                                                             "open":  97.2,
+                                                             "high":  100.5,
+                                                             "low":  88.7,
+                                                             "close":  97,
+                                                             "vol":  57821,
+                                                             "ma20":  110.06,
+                                                             "ma60":  123.2
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-17",
+                                                             "open":  101,
+                                                             "high":  106.5,
+                                                             "low":  100.5,
+                                                             "close":  106.5,
+                                                             "vol":  23736,
+                                                             "ma20":  109.88,
+                                                             "ma60":  123.11
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-18",
+                                                             "open":  111,
+                                                             "high":  112,
+                                                             "low":  97.9,
+                                                             "close":  100,
+                                                             "vol":  68912,
+                                                             "ma20":  109.93,
+                                                             "ma60":  122.79
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-21",
+                                                             "open":  101,
+                                                             "high":  102.5,
+                                                             "low":  98.5,
+                                                             "close":  99.2,
+                                                             "vol":  37561,
+                                                             "ma20":  109.76,
+                                                             "ma60":  122.42
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  98.5,
+                                                             "high":  102,
+                                                             "low":  96.2,
+                                                             "close":  96.6,
+                                                             "vol":  29892,
+                                                             "ma20":  108.97,
+                                                             "ma60":  122
+                                                         }
+                                                     ]
+                                 },
+                       "revenue":  {
+                                       "latest_ym":  "2026-11",
+                                       "latest_bn":  10.83,
+                                       "mom_pct":  3.23,
+                                       "yoy_pct":  88.97,
+                                       "ytd_bn":  88.5,
+                                       "ytd_yoy_pct":  61.62,
+                                       "is_12m_high":  true,
+                                       "history_12m":  [
+                                                           {
+                                                               "ym":  "2025-12",
+                                                               "rev_bn":  4.99,
+                                                               "yoy":  6.02
+                                                           },
+                                                           {
+                                                               "ym":  "2026-01",
+                                                               "rev_bn":  5.71,
+                                                               "yoy":  19.18
+                                                           },
+                                                           {
+                                                               "ym":  "2026-02",
+                                                               "rev_bn":  6.29,
+                                                               "yoy":  60.76
+                                                           },
+                                                           {
+                                                               "ym":  "2026-03",
+                                                               "rev_bn":  6.81,
+                                                               "yoy":  33.01
+                                                           },
+                                                           {
+                                                               "ym":  "2026-04",
+                                                               "rev_bn":  7.34,
+                                                               "yoy":  53.16
+                                                           },
+                                                           {
+                                                               "ym":  "2026-05",
+                                                               "rev_bn":  7.08,
+                                                               "yoy":  49.9
+                                                           },
+                                                           {
+                                                               "ym":  "2026-06",
+                                                               "rev_bn":  6.89,
+                                                               "yoy":  46.36
+                                                           },
+                                                           {
+                                                               "ym":  "2026-07",
+                                                               "rev_bn":  8.54,
+                                                               "yoy":  68.11
+                                                           },
+                                                           {
+                                                               "ym":  "2026-08",
+                                                               "rev_bn":  9.12,
+                                                               "yoy":  79.21
+                                                           },
+                                                           {
+                                                               "ym":  "2026-09",
+                                                               "rev_bn":  9.39,
+                                                               "yoy":  82.14
+                                                           },
+                                                           {
+                                                               "ym":  "2026-10",
+                                                               "rev_bn":  10.49,
+                                                               "yoy":  85.62
+                                                           },
+                                                           {
+                                                               "ym":  "2026-11",
+                                                               "rev_bn":  10.83,
+                                                               "yoy":  88.97
+                                                           }
+                                                       ]
+                                   },
+                       "financials":  {
+                                          "latest_quarter":  "2026Q3",
+                                          "gm_pct":  49.1,
+                                          "gm_qoq_pp":  9.13,
+                                          "om_pct":  38.02,
+                                          "nm_pct":  28.9,
+                                          "q_eps":  1.28,
+                                          "ytd_eps":  3.52,
+                                          "triple_up":  false,
+                                          "history_q":  [
+                                                            {
+                                                                "date":  "2025-06-30",
+                                                                "quarter":  "2025Q2",
+                                                                "rev_bn":  14.22,
+                                                                "gm":  24.55,
+                                                                "om":  14.2,
+                                                                "nm":  -2.36,
+                                                                "eps":  -0.06
+                                                            },
+                                                            {
+                                                                "date":  "2025-09-30",
+                                                                "quarter":  "2025Q3",
+                                                                "rev_bn":  15.33,
+                                                                "gm":  26.87,
+                                                                "om":  16.89,
+                                                                "nm":  18.46,
+                                                                "eps":  0.54
+                                                            },
+                                                            {
+                                                                "date":  "2025-12-31",
+                                                                "quarter":  "2025Q4",
+                                                                "rev_bn":  16.37,
+                                                                "gm":  29.01,
+                                                                "om":  12.18,
+                                                                "nm":  26.62,
+                                                                "eps":  0.83
+                                                            },
+                                                            {
+                                                                "date":  "2026-03-31",
+                                                                "quarter":  "2026Q1",
+                                                                "rev_bn":  18.81,
+                                                                "gm":  35.97,
+                                                                "om":  21.37,
+                                                                "nm":  24.34,
+                                                                "eps":  0.79
+                                                            },
+                                                            {
+                                                                "date":  "2026-06-30",
+                                                                "quarter":  "2026Q2",
+                                                                "rev_bn":  21.31,
+                                                                "gm":  39.97,
+                                                                "om":  25.69,
+                                                                "nm":  39.54,
+                                                                "eps":  1.45
+                                                            },
+                                                            {
+                                                                "date":  "2026-09-30",
+                                                                "quarter":  "2026Q3",
+                                                                "rev_bn":  27.05,
+                                                                "gm":  49.1,
+                                                                "om":  38.02,
+                                                                "nm":  28.9,
+                                                                "eps":  1.28
+                                                            }
+                                                        ]
+                                      },
+                       "valuation":  {
+                                         "per":  24.2,
+                                         "annualized_pe":  18.9,
+                                         "pbr":  4.19,
+                                         "div_yield_pct":  1.01,
+                                         "pe_min_1y":  23.66,
+                                         "pe_max_1y":  106.94,
+                                         "pe_pct_1y":  2
+                                     },
+                       "chips":  {
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  -722,
+                                     "trust_1d":  -400,
+                                     "dealer_1d":  -52,
+                                     "total_1d":  -1174,
+                                     "foreign_5d":  -6968,
+                                     "trust_5d":  -3206,
+                                     "dealer_5d":  166,
+                                     "total_5d":  -10008,
+                                     "foreign_20d":  -25468,
+                                     "trust_20d":  1539,
+                                     "dealer_20d":  -525,
+                                     "total_20d":  -24454,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  36799,
+                                     "margin_chg_1d":  -11,
+                                     "margin_chg_5d":  319,
+                                     "margin_usage":  23.95,
+                                     "short_bal":  661,
+                                     "short_ratio":  1.8,
+                                     "history_20d":  [
+                                                         {
+                                                             "date":  "2026-11-25",
+                                                             "foreign":  -5458,
+                                                             "trust":  320,
+                                                             "dealer":  -201,
+                                                             "total":  -5339
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-26",
+                                                             "foreign":  4665,
+                                                             "trust":  14,
+                                                             "dealer":  203,
+                                                             "total":  4882
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-27",
+                                                             "foreign":  -2184,
+                                                             "trust":  0,
+                                                             "dealer":  -137,
+                                                             "total":  -2321
+                                                         },
+                                                         {
+                                                             "date":  "2026-11-30",
+                                                             "foreign":  6570,
+                                                             "trust":  -264,
+                                                             "dealer":  869,
+                                                             "total":  7175
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-01",
+                                                             "foreign":  6673,
+                                                             "trust":  -1,
+                                                             "dealer":  272,
+                                                             "total":  6944
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-02",
+                                                             "foreign":  -1400,
+                                                             "trust":  55,
+                                                             "dealer":  133,
+                                                             "total":  -1212
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-03",
+                                                             "foreign":  2506,
+                                                             "trust":  2473,
+                                                             "dealer":  497,
+                                                             "total":  5476
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-04",
+                                                             "foreign":  -12974,
+                                                             "trust":  -763,
+                                                             "dealer":  -441,
+                                                             "total":  -14179
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-07",
+                                                             "foreign":  2623,
+                                                             "trust":  0,
+                                                             "dealer":  -724,
+                                                             "total":  1899
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-08",
+                                                             "foreign":  -5384,
+                                                             "trust":  2213,
+                                                             "dealer":  104,
+                                                             "total":  -3067
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-09",
+                                                             "foreign":  -5246,
+                                                             "trust":  234,
+                                                             "dealer":  -289,
+                                                             "total":  -5301
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-10",
+                                                             "foreign":  -3938,
+                                                             "trust":  418,
+                                                             "dealer":  272,
+                                                             "total":  -3248
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-11",
+                                                             "foreign":  1936,
+                                                             "trust":  67,
+                                                             "dealer":  -770,
+                                                             "total":  1233
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-14",
+                                                             "foreign":  -4523,
+                                                             "trust":  -21,
+                                                             "dealer":  -394,
+                                                             "total":  -4938
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-15",
+                                                             "foreign":  -2365,
+                                                             "trust":  0,
+                                                             "dealer":  -85,
+                                                             "total":  -2449
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-16",
+                                                             "foreign":  -1127,
+                                                             "trust":  -487,
+                                                             "dealer":  48,
+                                                             "total":  -1566
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-17",
+                                                             "foreign":  -1381,
+                                                             "trust":  -1025,
+                                                             "dealer":  278,
+                                                             "total":  -2128
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-18",
+                                                             "foreign":  -2609,
+                                                             "trust":  -1011,
+                                                             "dealer":  -54,
+                                                             "total":  -3675
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-21",
+                                                             "foreign":  -1128,
+                                                             "trust":  -283,
+                                                             "dealer":  -54,
+                                                             "total":  -1466
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  -722,
+                                                             "trust":  -400,
+                                                             "dealer":  -52,
+                                                             "total":  -1174
+                                                         }
+                                                     ]
+                                 },
+                       "scores":  {
+                                      "total":  59.2,
+                                      "fundamental":  27.6,
+                                      "valuation":  18.2,
+                                      "chips":  8.5,
+                                      "technical":  4.9,
+                                      "grade":  "B+ 逢回觀察"
+                                  },
+                       "tags":  [
+                                    "營收創12月新高",
+                                    "營收YoY爆發",
+                                    "高毛利(\u003e34%)",
                                     "波段回檔\u003e15%",
                                     "年化PE\u003c20x"
                                 ],
@@ -8247,36 +8244,26 @@ window.CCL_DASHBOARD_DATA = {
                                            "Low-Dk/Low-CTE高階布認證",
                                            "產能規模優勢"
                                        ],
-                       "trade_date":  "2026-12-21",
+                       "trade_date":  "2026-12-22",
                        "price":  {
-                                     "close":  54,
-                                     "spread":  -0.1,
-                                     "change_pct":  -0.18,
-                                     "vol_lots":  95898,
-                                     "val_bn":  51.87,
-                                     "ma5":  54.82,
-                                     "ma20":  60.21,
-                                     "ma60":  63.03,
-                                     "ma120":  60.69,
-                                     "bias20_pct":  -10.31,
-                                     "bias60_pct":  -14.33,
-                                     "ret_5d":  -6.57,
-                                     "ret_20d":  -7.06,
-                                     "ret_60d":  -10.15,
-                                     "rs_20d":  -14.42,
+                                     "close":  53,
+                                     "spread":  -1,
+                                     "change_pct":  -1.85,
+                                     "vol_lots":  99732,
+                                     "val_bn":  53.82,
+                                     "ma5":  54.6,
+                                     "ma20":  59.67,
+                                     "ma60":  62.93,
+                                     "ma120":  60.57,
+                                     "bias20_pct":  -11.18,
+                                     "bias60_pct":  -15.78,
+                                     "ret_5d":  -2.03,
+                                     "ret_20d":  -17.06,
+                                     "ret_60d":  -9.86,
+                                     "rs_20d":  -13.43,
                                      "high_60d":  89.5,
-                                     "dd_60d_pct":  -39.66,
+                                     "dd_60d_pct":  -40.78,
                                      "history_60d":  [
-                                                         {
-                                                             "date":  "2026-09-22",
-                                                             "open":  60.8,
-                                                             "high":  61.7,
-                                                             "low":  58.8,
-                                                             "close":  58.8,
-                                                             "vol":  26413,
-                                                             "ma20":  59.37,
-                                                             "ma60":  58.21
-                                                         },
                                                          {
                                                              "date":  "2026-09-23",
                                                              "open":  59.3,
@@ -8866,6 +8853,16 @@ window.CCL_DASHBOARD_DATA = {
                                                              "vol":  95898,
                                                              "ma20":  60.21,
                                                              "ma60":  63.03
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  53.8,
+                                                             "high":  55.3,
+                                                             "low":  52.6,
+                                                             "close":  53,
+                                                             "vol":  99732,
+                                                             "ma20":  59.67,
+                                                             "ma60":  62.93
                                                          }
                                                      ]
                                  },
@@ -9007,43 +9004,36 @@ window.CCL_DASHBOARD_DATA = {
                                                         ]
                                       },
                        "valuation":  {
-                                         "per":  31.76,
-                                         "annualized_pe":  14.5,
-                                         "pbr":  2.85,
+                                         "per":  31.18,
+                                         "annualized_pe":  14.2,
+                                         "pbr":  2.79,
                                          "div_yield_pct":  0,
                                          "pe_min_1y":  31.12,
                                          "pe_max_1y":  78.72,
-                                         "pe_pct_1y":  3.4
+                                         "pe_pct_1y":  2.2
                                      },
                        "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  -8996,
-                                     "trust_1d":  4,
-                                     "dealer_1d":  -977,
-                                     "total_1d":  -9969,
-                                     "foreign_5d":  -48370,
-                                     "trust_5d":  3035,
-                                     "dealer_5d":  -2789,
-                                     "total_5d":  -48124,
-                                     "foreign_20d":  -129160,
-                                     "trust_20d":  -7711,
-                                     "dealer_20d":  -5343,
-                                     "total_20d":  -142214,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  59745,
-                                     "margin_chg_1d":  5275,
-                                     "margin_chg_5d":  -4439,
-                                     "margin_usage":  8.22,
-                                     "short_bal":  1424,
-                                     "short_ratio":  2.38,
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  -3250,
+                                     "trust_1d":  1909,
+                                     "dealer_1d":  -1709,
+                                     "total_1d":  -3050,
+                                     "foreign_5d":  -32463,
+                                     "trust_5d":  4986,
+                                     "dealer_5d":  -4726,
+                                     "total_5d":  -32203,
+                                     "foreign_20d":  -131675,
+                                     "trust_20d":  -6202,
+                                     "dealer_20d":  -7251,
+                                     "total_20d":  -145128,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  61127,
+                                     "margin_chg_1d":  1381,
+                                     "margin_chg_5d":  -10444,
+                                     "margin_usage":  8.41,
+                                     "short_bal":  5388,
+                                     "short_ratio":  8.81,
                                      "history_20d":  [
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  -734,
-                                                             "trust":  400,
-                                                             "dealer":  198,
-                                                             "total":  -136
-                                                         },
                                                          {
                                                              "date":  "2026-11-25",
                                                              "foreign":  24776,
@@ -9176,15 +9166,22 @@ window.CCL_DASHBOARD_DATA = {
                                                              "trust":  4,
                                                              "dealer":  -977,
                                                              "total":  -9969
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  -3250,
+                                                             "trust":  1909,
+                                                             "dealer":  -1709,
+                                                             "total":  -3050
                                                          }
                                                      ]
                                  },
                        "scores":  {
-                                      "total":  58.8,
+                                      "total":  59.2,
                                       "fundamental":  22.3,
-                                      "valuation":  19.4,
+                                      "valuation":  19.6,
                                       "chips":  13,
-                                      "technical":  4.1,
+                                      "technical":  4.3,
                                       "grade":  "B+ 逢回觀察"
                                   },
                        "tags":  [
@@ -9208,36 +9205,26 @@ window.CCL_DASHBOARD_DATA = {
                                            "AI伺服器與載板用高階玻纖布",
                                            "缺料漲價受惠"
                                        ],
-                       "trade_date":  "2026-12-21",
+                       "trade_date":  "2026-12-22",
                        "price":  {
-                                     "close":  68.3,
-                                     "spread":  -2.7,
-                                     "change_pct":  -3.8,
-                                     "vol_lots":  2931,
-                                     "val_bn":  2.02,
-                                     "ma5":  67.5,
-                                     "ma20":  70.89,
-                                     "ma60":  81.1,
-                                     "ma120":  79.67,
-                                     "bias20_pct":  -3.65,
-                                     "bias60_pct":  -15.78,
-                                     "ret_5d":  4.92,
-                                     "ret_20d":  5.08,
-                                     "ret_60d":  -16.71,
-                                     "rs_20d":  -2.28,
+                                     "close":  66.7,
+                                     "spread":  -1.6,
+                                     "change_pct":  -2.34,
+                                     "vol_lots":  956,
+                                     "val_bn":  0.65,
+                                     "ma5":  68.16,
+                                     "ma20":  70.65,
+                                     "ma60":  80.83,
+                                     "ma120":  79.48,
+                                     "bias20_pct":  -5.59,
+                                     "bias60_pct":  -17.48,
+                                     "ret_5d":  5.21,
+                                     "ret_20d":  -6.71,
+                                     "ret_60d":  -19.83,
+                                     "rs_20d":  -3.08,
                                      "high_60d":  105.5,
-                                     "dd_60d_pct":  -35.26,
+                                     "dd_60d_pct":  -36.78,
                                      "history_60d":  [
-                                                         {
-                                                             "date":  "2026-09-22",
-                                                             "open":  82.2,
-                                                             "high":  85.9,
-                                                             "low":  81.8,
-                                                             "close":  83.2,
-                                                             "vol":  4363,
-                                                             "ma20":  82.79,
-                                                             "ma60":  78.13
-                                                         },
                                                          {
                                                              "date":  "2026-09-23",
                                                              "open":  84.1,
@@ -9827,6 +9814,16 @@ window.CCL_DASHBOARD_DATA = {
                                                              "vol":  2931,
                                                              "ma20":  70.89,
                                                              "ma60":  81.1
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  68.3,
+                                                             "high":  69.5,
+                                                             "low":  66.7,
+                                                             "close":  66.7,
+                                                             "vol":  956,
+                                                             "ma20":  70.65,
+                                                             "ma60":  80.83
                                                          }
                                                      ]
                                  },
@@ -9969,7 +9966,7 @@ window.CCL_DASHBOARD_DATA = {
                                       },
                        "valuation":  {
                                          "per":  31.19,
-                                         "annualized_pe":  21.9,
+                                         "annualized_pe":  21.4,
                                          "pbr":  5.27,
                                          "div_yield_pct":  0.88,
                                          "pe_min_1y":  28.45,
@@ -9977,34 +9974,27 @@ window.CCL_DASHBOARD_DATA = {
                                          "pe_pct_1y":  3.7
                                      },
                        "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  -326,
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  -83,
                                      "trust_1d":  0,
-                                     "dealer_1d":  -2,
-                                     "total_1d":  -328,
-                                     "foreign_5d":  -1346,
+                                     "dealer_1d":  0,
+                                     "total_1d":  -83,
+                                     "foreign_5d":  -1524,
                                      "trust_5d":  0,
-                                     "dealer_5d":  -26,
-                                     "total_5d":  -1372,
-                                     "foreign_20d":  -752,
+                                     "dealer_5d":  14,
+                                     "total_5d":  -1510,
+                                     "foreign_20d":  -949,
                                      "trust_20d":  0,
-                                     "dealer_20d":  -31,
-                                     "total_20d":  -783,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  4677,
-                                     "margin_chg_1d":  -18,
-                                     "margin_chg_5d":  -361,
-                                     "margin_usage":  11.28,
-                                     "short_bal":  123,
-                                     "short_ratio":  2.63,
+                                     "dealer_20d":  -40,
+                                     "total_20d":  -989,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  5092,
+                                     "margin_chg_1d":  415,
+                                     "margin_chg_5d":  114,
+                                     "margin_usage":  12.28,
+                                     "short_bal":  99,
+                                     "short_ratio":  1.94,
                                      "history_20d":  [
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  114,
-                                                             "trust":  0,
-                                                             "dealer":  9,
-                                                             "total":  123
-                                                         },
                                                          {
                                                              "date":  "2026-11-25",
                                                              "foreign":  116,
@@ -10137,21 +10127,27 @@ window.CCL_DASHBOARD_DATA = {
                                                              "trust":  0,
                                                              "dealer":  -2,
                                                              "total":  -328
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  -83,
+                                                             "trust":  0,
+                                                             "dealer":  0,
+                                                             "total":  -83
                                                          }
                                                      ]
                                  },
                        "scores":  {
-                                      "total":  57,
+                                      "total":  55.1,
                                       "fundamental":  23.4,
-                                      "valuation":  17.1,
-                                      "chips":  10,
-                                      "technical":  6.5,
+                                      "valuation":  17.3,
+                                      "chips":  8,
+                                      "technical":  6.4,
                                       "grade":  "B 中性整理"
                                   },
                        "tags":  [
                                     "營收創12月新高",
                                     "三率三升",
-                                    "融資減肥清洗",
                                     "波段回檔\u003e15%"
                                 ],
                        "rank":  9
@@ -10167,36 +10163,26 @@ window.CCL_DASHBOARD_DATA = {
                                            "小量多樣高毛利訂單",
                                            "產能擴充效益"
                                        ],
-                       "trade_date":  "2026-12-21",
+                       "trade_date":  "2026-12-22",
                        "price":  {
-                                     "close":  168,
-                                     "spread":  0.5,
-                                     "change_pct":  0.3,
-                                     "vol_lots":  511,
-                                     "val_bn":  0.86,
-                                     "ma5":  167.1,
-                                     "ma20":  194.88,
-                                     "ma60":  253.83,
-                                     "ma120":  290.43,
-                                     "bias20_pct":  -13.79,
-                                     "bias60_pct":  -33.81,
-                                     "ret_5d":  3.38,
-                                     "ret_20d":  -15.15,
-                                     "ret_60d":  -48.7,
-                                     "rs_20d":  -22.51,
-                                     "high_60d":  354.5,
-                                     "dd_60d_pct":  -52.61,
+                                     "close":  163,
+                                     "spread":  -5,
+                                     "change_pct":  -2.98,
+                                     "vol_lots":  560,
+                                     "val_bn":  0.93,
+                                     "ma5":  167.5,
+                                     "ma20":  192.15,
+                                     "ma60":  250.81,
+                                     "ma120":  288.73,
+                                     "bias20_pct":  -15.17,
+                                     "bias60_pct":  -35.01,
+                                     "ret_5d":  1.24,
+                                     "ret_20d":  -25.06,
+                                     "ret_60d":  -52.69,
+                                     "rs_20d":  -21.43,
+                                     "high_60d":  351,
+                                     "dd_60d_pct":  -53.56,
                                      "history_60d":  [
-                                                         {
-                                                             "date":  "2026-09-22",
-                                                             "open":  337,
-                                                             "high":  354.5,
-                                                             "low":  333,
-                                                             "close":  344.5,
-                                                             "vol":  1013,
-                                                             "ma20":  342.65,
-                                                             "ma60":  326.64
-                                                         },
                                                          {
                                                              "date":  "2026-09-23",
                                                              "open":  350.5,
@@ -10786,6 +10772,16 @@ window.CCL_DASHBOARD_DATA = {
                                                              "vol":  511,
                                                              "ma20":  194.88,
                                                              "ma60":  253.83
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  168.5,
+                                                             "high":  171,
+                                                             "low":  162,
+                                                             "close":  163,
+                                                             "vol":  560,
+                                                             "ma20":  192.15,
+                                                             "ma60":  250.81
                                                          }
                                                      ]
                                  },
@@ -10928,42 +10924,35 @@ window.CCL_DASHBOARD_DATA = {
                                       },
                        "valuation":  {
                                          "per":  12.07,
-                                         "annualized_pe":  9.5,
+                                         "annualized_pe":  9.2,
                                          "pbr":  2.09,
                                          "div_yield_pct":  3.07,
                                          "pe_min_1y":  11.24,
                                          "pe_max_1y":  66.35,
-                                         "pe_pct_1y":  2.4
+                                         "pe_pct_1y":  2.5
                                      },
                        "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  29,
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  5,
                                      "trust_1d":  0,
-                                     "dealer_1d":  -15,
-                                     "total_1d":  14,
-                                     "foreign_5d":  84,
+                                     "dealer_1d":  -9,
+                                     "total_1d":  -4,
+                                     "foreign_5d":  124,
                                      "trust_5d":  0,
-                                     "dealer_5d":  -23,
-                                     "total_5d":  61,
-                                     "foreign_20d":  -1117,
+                                     "dealer_5d":  -45,
+                                     "total_5d":  79,
+                                     "foreign_20d":  -1096,
                                      "trust_20d":  200,
-                                     "dealer_20d":  30,
-                                     "total_20d":  -887,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  2427,
-                                     "margin_chg_1d":  88,
-                                     "margin_chg_5d":  44,
-                                     "margin_usage":  15.39,
-                                     "short_bal":  100,
-                                     "short_ratio":  4.12,
+                                     "dealer_20d":  18,
+                                     "total_20d":  -878,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  2434,
+                                     "margin_chg_1d":  7,
+                                     "margin_chg_5d":  73,
+                                     "margin_usage":  15.44,
+                                     "short_bal":  103,
+                                     "short_ratio":  4.23,
                                      "history_20d":  [
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  -16,
-                                                             "trust":  0,
-                                                             "dealer":  4,
-                                                             "total":  -13
-                                                         },
                                                          {
                                                              "date":  "2026-11-25",
                                                              "foreign":  0,
@@ -11096,14 +11085,21 @@ window.CCL_DASHBOARD_DATA = {
                                                              "trust":  0,
                                                              "dealer":  -15,
                                                              "total":  14
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  5,
+                                                             "trust":  0,
+                                                             "dealer":  -9,
+                                                             "total":  -4
                                                          }
                                                      ]
                                  },
                        "scores":  {
-                                      "total":  56.6,
+                                      "total":  54.6,
                                       "fundamental":  14.3,
                                       "valuation":  19.8,
-                                      "chips":  18.5,
+                                      "chips":  16.5,
                                       "technical":  4,
                                       "grade":  "B 中性整理"
                                   },
@@ -11126,36 +11122,26 @@ window.CCL_DASHBOARD_DATA = {
                                            "高階加工費調漲",
                                            "PCIe Gen5/Gen6與高速交換器升級"
                                        ],
-                       "trade_date":  "2026-12-21",
+                       "trade_date":  "2026-12-22",
                        "price":  {
-                                     "close":  255,
-                                     "spread":  -5.5,
-                                     "change_pct":  -2.11,
-                                     "vol_lots":  9101,
-                                     "val_bn":  23.34,
-                                     "ma5":  256.5,
-                                     "ma20":  277.88,
-                                     "ma60":  378.07,
-                                     "ma120":  414.71,
-                                     "bias20_pct":  -8.23,
-                                     "bias60_pct":  -32.55,
-                                     "ret_5d":  3.66,
-                                     "ret_20d":  4.72,
-                                     "ret_60d":  -48.12,
-                                     "rs_20d":  -2.64,
+                                     "close":  242.5,
+                                     "spread":  -12.5,
+                                     "change_pct":  -4.9,
+                                     "vol_lots":  8903,
+                                     "val_bn":  22.26,
+                                     "ma5":  257.3,
+                                     "ma20":  276.62,
+                                     "ma60":  373.92,
+                                     "ma120":  412.18,
+                                     "bias20_pct":  -12.33,
+                                     "bias60_pct":  -35.15,
+                                     "ret_5d":  1.68,
+                                     "ret_20d":  -9.35,
+                                     "ret_60d":  -50.66,
+                                     "rs_20d":  -5.72,
                                      "high_60d":  578,
-                                     "dd_60d_pct":  -55.88,
+                                     "dd_60d_pct":  -58.04,
                                      "history_60d":  [
-                                                         {
-                                                             "date":  "2026-09-22",
-                                                             "open":  501,
-                                                             "high":  501,
-                                                             "low":  490,
-                                                             "close":  491.5,
-                                                             "vol":  2206,
-                                                             "ma20":  503.18,
-                                                             "ma60":  450.45
-                                                         },
                                                          {
                                                              "date":  "2026-09-23",
                                                              "open":  498,
@@ -11745,6 +11731,16 @@ window.CCL_DASHBOARD_DATA = {
                                                              "vol":  9101,
                                                              "ma20":  277.88,
                                                              "ma60":  378.07
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  252,
+                                                             "high":  261.5,
+                                                             "low":  240,
+                                                             "close":  242.5,
+                                                             "vol":  8903,
+                                                             "ma20":  276.62,
+                                                             "ma60":  373.92
                                                          }
                                                      ]
                                  },
@@ -11887,7 +11883,7 @@ window.CCL_DASHBOARD_DATA = {
                                       },
                        "valuation":  {
                                          "per":  31.4,
-                                         "annualized_pe":  26.5,
+                                         "annualized_pe":  25.2,
                                          "pbr":  6.41,
                                          "div_yield_pct":  0.78,
                                          "pe_min_1y":  29.37,
@@ -11895,34 +11891,27 @@ window.CCL_DASHBOARD_DATA = {
                                          "pe_pct_1y":  2.9
                                      },
                        "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  -149,
-                                     "trust_1d":  -917,
-                                     "dealer_1d":  10,
-                                     "total_1d":  -1056,
-                                     "foreign_5d":  295,
-                                     "trust_5d":  -1713,
-                                     "dealer_5d":  1018,
-                                     "total_5d":  -400,
-                                     "foreign_20d":  -9214,
-                                     "trust_20d":  1452,
-                                     "dealer_20d":  943,
-                                     "total_20d":  -6819,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  15045,
-                                     "margin_chg_1d":  -159,
-                                     "margin_chg_5d":  -422,
-                                     "margin_usage":  23.83,
-                                     "short_bal":  90,
-                                     "short_ratio":  0.6,
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  259,
+                                     "trust_1d":  -372,
+                                     "dealer_1d":  -212,
+                                     "total_1d":  -325,
+                                     "foreign_5d":  87,
+                                     "trust_5d":  -2085,
+                                     "dealer_5d":  480,
+                                     "total_5d":  -1518,
+                                     "foreign_20d":  -8958,
+                                     "trust_20d":  1080,
+                                     "dealer_20d":  729,
+                                     "total_20d":  -7149,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  15183,
+                                     "margin_chg_1d":  138,
+                                     "margin_chg_5d":  -65,
+                                     "margin_usage":  24.04,
+                                     "short_bal":  105,
+                                     "short_ratio":  0.69,
                                      "history_20d":  [
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  3,
-                                                             "trust":  0,
-                                                             "dealer":  2,
-                                                             "total":  5
-                                                         },
                                                          {
                                                              "date":  "2026-11-25",
                                                              "foreign":  -749,
@@ -12055,15 +12044,22 @@ window.CCL_DASHBOARD_DATA = {
                                                              "trust":  -917,
                                                              "dealer":  10,
                                                              "total":  -1057
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  259,
+                                                             "trust":  -372,
+                                                             "dealer":  -212,
+                                                             "total":  -325
                                                          }
                                                      ]
                                  },
                        "scores":  {
-                                      "total":  54.6,
+                                      "total":  54.4,
                                       "fundamental":  16.3,
-                                      "valuation":  15.8,
+                                      "valuation":  16.2,
                                       "chips":  16,
-                                      "technical":  6.5,
+                                      "technical":  5.9,
                                       "grade":  "B 中性整理"
                                   },
                        "tags":  [
@@ -12085,36 +12081,26 @@ window.CCL_DASHBOARD_DATA = {
                                            "AI伺服器厚銅與電源板",
                                            "高成長訂單動能"
                                        ],
-                       "trade_date":  "2026-12-21",
+                       "trade_date":  "2026-12-22",
                        "price":  {
-                                     "close":  106.5,
-                                     "spread":  1,
-                                     "change_pct":  0.95,
-                                     "vol_lots":  773,
-                                     "val_bn":  0.82,
-                                     "ma5":  105.5,
-                                     "ma20":  122.3,
-                                     "ma60":  179.55,
-                                     "ma120":  219.8,
-                                     "bias20_pct":  -12.92,
-                                     "bias60_pct":  -40.69,
-                                     "ret_5d":  2.4,
-                                     "ret_20d":  -12.7,
-                                     "ret_60d":  -56.53,
-                                     "rs_20d":  -20.06,
+                                     "close":  103.5,
+                                     "spread":  -3,
+                                     "change_pct":  -2.82,
+                                     "vol_lots":  735,
+                                     "val_bn":  0.77,
+                                     "ma5":  106,
+                                     "ma20":  120.78,
+                                     "ma60":  177.05,
+                                     "ma120":  218.12,
+                                     "bias20_pct":  -14.31,
+                                     "bias60_pct":  -41.54,
+                                     "ret_5d":  2.48,
+                                     "ret_20d":  -22.76,
+                                     "ret_60d":  -59.17,
+                                     "rs_20d":  -19.13,
                                      "high_60d":  270,
-                                     "dd_60d_pct":  -60.56,
+                                     "dd_60d_pct":  -61.67,
                                      "history_60d":  [
-                                                         {
-                                                             "date":  "2026-09-22",
-                                                             "open":  247.5,
-                                                             "high":  255,
-                                                             "low":  247,
-                                                             "close":  253.5,
-                                                             "vol":  1470,
-                                                             "ma20":  255.62,
-                                                             "ma60":  259.19
-                                                         },
                                                          {
                                                              "date":  "2026-09-23",
                                                              "open":  257.5,
@@ -12704,6 +12690,16 @@ window.CCL_DASHBOARD_DATA = {
                                                              "vol":  773,
                                                              "ma20":  122.3,
                                                              "ma60":  179.55
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "open":  106.5,
+                                                             "high":  107.5,
+                                                             "low":  102.5,
+                                                             "close":  103.5,
+                                                             "vol":  735,
+                                                             "ma20":  120.78,
+                                                             "ma60":  177.05
                                                          }
                                                      ]
                                  },
@@ -12846,7 +12842,7 @@ window.CCL_DASHBOARD_DATA = {
                                       },
                        "valuation":  {
                                          "per":  6.1,
-                                         "annualized_pe":  5.2,
+                                         "annualized_pe":  5.1,
                                          "pbr":  2.2,
                                          "div_yield_pct":  6.76,
                                          "pe_min_1y":  5.78,
@@ -12854,34 +12850,27 @@ window.CCL_DASHBOARD_DATA = {
                                          "pe_pct_1y":  2
                                      },
                        "chips":  {
-                                     "latest_date":  "2026-12-21",
-                                     "foreign_1d":  -45,
+                                     "latest_date":  "2026-12-22",
+                                     "foreign_1d":  -171,
                                      "trust_1d":  0,
-                                     "dealer_1d":  3,
-                                     "total_1d":  -42,
-                                     "foreign_5d":  426,
+                                     "dealer_1d":  4,
+                                     "total_1d":  -167,
+                                     "foreign_5d":  42,
                                      "trust_5d":  0,
-                                     "dealer_5d":  -29,
-                                     "total_5d":  397,
-                                     "foreign_20d":  373,
+                                     "dealer_5d":  -25,
+                                     "total_5d":  17,
+                                     "foreign_20d":  345,
                                      "trust_20d":  -312,
-                                     "dealer_20d":  -38,
-                                     "total_20d":  23,
-                                     "margin_date":  "2026-12-18",
-                                     "margin_bal":  5017,
+                                     "dealer_20d":  -34,
+                                     "total_20d":  -1,
+                                     "margin_date":  "2026-12-21",
+                                     "margin_bal":  5031,
                                      "margin_chg_1d":  14,
-                                     "margin_chg_5d":  -180,
-                                     "margin_usage":  21.58,
-                                     "short_bal":  57,
-                                     "short_ratio":  1.14,
+                                     "margin_chg_5d":  25,
+                                     "margin_usage":  21.64,
+                                     "short_bal":  66,
+                                     "short_ratio":  1.31,
                                      "history_20d":  [
-                                                         {
-                                                             "date":  "2026-11-24",
-                                                             "foreign":  -143,
-                                                             "trust":  0,
-                                                             "dealer":  0,
-                                                             "total":  -143
-                                                         },
                                                          {
                                                              "date":  "2026-11-25",
                                                              "foreign":  -225,
@@ -13014,21 +13003,27 @@ window.CCL_DASHBOARD_DATA = {
                                                              "trust":  0,
                                                              "dealer":  3,
                                                              "total":  -42
+                                                         },
+                                                         {
+                                                             "date":  "2026-12-22",
+                                                             "foreign":  -171,
+                                                             "trust":  0,
+                                                             "dealer":  4,
+                                                             "total":  -167
                                                          }
                                                      ]
                                  },
                        "scores":  {
-                                      "total":  47.7,
+                                      "total":  45.7,
                                       "fundamental":  9.9,
                                       "valuation":  19.8,
-                                      "chips":  14,
+                                      "chips":  12,
                                       "technical":  4,
                                       "grade":  "C 弱勢觀望"
                                   },
                        "tags":  [
                                     "三率三升",
                                     "外資近5日買超",
-                                    "融資減肥清洗",
                                     "波段回檔\u003e15%",
                                     "年化PE\u003c20x"
                                 ],
