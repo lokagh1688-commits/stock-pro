@@ -1,6 +1,6 @@
 window.INSTITUTIONAL_DATA = {
     "meta":  {
-                 "generated_at":  "2026-12-24 17:42:43",
+                 "generated_at":  "2026-12-25 17:40:10",
                  "trade_date":  "2026-12-24",
                  "dates_3d":  [
                                   "2026-12-22",
