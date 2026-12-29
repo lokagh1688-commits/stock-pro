@@ -77,6 +77,7 @@ function Parse-NorwayWhales([int]$showMode) {
 
     $items = @()
     $items2w = @()
+    $items2wDec = @()
     $trMatches = [regex]::Matches($html, "<tr[^>]*>(.*?)</tr>", [System.Text.RegularExpressions.RegexOptions]::Singleline -bor [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
     foreach ($tr in $trMatches) {
         $tds = [regex]::Matches($tr.Groups[1].Value, "<td[^>]*>(.*?)</td>", [System.Text.RegularExpressions.RegexOptions]::Singleline -bor [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
@@ -132,30 +133,42 @@ function Parse-NorwayWhales([int]$showMode) {
             close    = $closeP
         }
 
-        # Check 2 consecutive weeks of increase:
+        # Check 2 consecutive weeks of increase OR decrease:
         # [3]=前週增減(pp), [4]=前週持股%, [6]=兩週前持股%
-        if ($numTokens.Count -ge 9 -and $diff1w -gt 0) {
+        if ($numTokens.Count -ge 9 -and $diff1w -ne 0) {
             $diffPrevW = [math]::Round($numTokens[3], 2)
             $prev2Pct  = [math]::Round($numTokens[6], 2)
             if ($prev2Pct -gt 0 -and $prev2Pct -le 100) {
                 $calcPrevDiff = [math]::Round($prevPct - $prev2Pct, 2)
                 if ([math]::Abs($calcPrevDiff - $diffPrevW) -le 0.25) {
-                    if ($calcPrevDiff -gt 0) {
-                        $diff2w = [math]::Round($curPct - $prev2Pct, 2)
-                        if ($diff2w -gt 0) {
-                            $items2w += [ordered]@{
-                                id           = $sid
-                                name         = $sname
-                                category     = $cat
-                                cur_pct      = $curPct
-                                prev_pct     = $prevPct
-                                prev2_pct    = $prev2Pct
-                                diff_pp      = $diff1w
-                                diff_prev_pp = $calcPrevDiff
-                                diff_2w_pp   = $diff2w
-                                mcap_bn      = $mcapBn
-                                close        = $closeP
-                            }
+                    $diff2w = [math]::Round($curPct - $prev2Pct, 2)
+                    if ($diff1w -gt 0 -and $calcPrevDiff -gt 0 -and $diff2w -gt 0) {
+                        $items2w += [ordered]@{
+                            id           = $sid
+                            name         = $sname
+                            category     = $cat
+                            cur_pct      = $curPct
+                            prev_pct     = $prevPct
+                            prev2_pct    = $prev2Pct
+                            diff_pp      = $diff1w
+                            diff_prev_pp = $calcPrevDiff
+                            diff_2w_pp   = $diff2w
+                            mcap_bn      = $mcapBn
+                            close        = $closeP
+                        }
+                    } elseif ($diff1w -lt 0 -and $calcPrevDiff -lt 0 -and $diff2w -lt 0) {
+                        $items2wDec += [ordered]@{
+                            id           = $sid
+                            name         = $sname
+                            category     = $cat
+                            cur_pct      = $curPct
+                            prev_pct     = $prevPct
+                            prev2_pct    = $prev2Pct
+                            diff_pp      = $diff1w
+                            diff_prev_pp = $calcPrevDiff
+                            diff_2w_pp   = $diff2w
+                            mcap_bn      = $mcapBn
+                            close        = $closeP
                         }
                     }
                 }
@@ -166,18 +179,22 @@ function Parse-NorwayWhales([int]$showMode) {
     $topInc = @($items | Where-Object { $_.diff_pp -gt 0 } | Sort-Object { $_.diff_pp } -Descending | Select-Object -First 10)
     $topDec = @($items | Where-Object { $_.diff_pp -lt 0 } | Sort-Object { $_.diff_pp } | Select-Object -First 10)
     $topInc2w = @($items2w | Sort-Object { $_.diff_2w_pp } -Descending | Select-Object -First 10)
+    $topDec2w = @($items2wDec | Sort-Object { $_.diff_2w_pp } | Select-Object -First 10)
     for ($i = 0; $i -lt $topInc.Count; $i++) { $topInc[$i]["rank"] = $i + 1 }
     for ($i = 0; $i -lt $topDec.Count; $i++) { $topDec[$i]["rank"] = $i + 1 }
     for ($i = 0; $i -lt $topInc2w.Count; $i++) { $topInc2w[$i]["rank"] = $i + 1 }
+    for ($i = 0; $i -lt $topDec2w.Count; $i++) { $topDec2w[$i]["rank"] = $i + 1 }
 
     return [ordered]@{
         week_label      = $weekLabel
         week2_label     = $week2Label
         total_scanned   = $items.Count
         total_2w_inc    = $items2w.Count
+        total_2w_dec    = $items2wDec.Count
         top_increase    = $topInc
         top_decrease    = $topDec
         top_increase_2w = $topInc2w
+        top_decrease_2w = $topDec2w
     }
 }
 
@@ -293,10 +310,12 @@ function Build-OfficialTdccWhales([string]$curDate, [string[]]$curLines, [string
 
     $weekLabel  = "$($curDate.Substring(4,4)) vs $($prevDate.Substring(4,4))"
     $week2Label = if ($prev2Date -and $prev2Date.Length -ge 8) { "$($prev2Date.Substring(4,4)) → $($prevDate.Substring(4,4)) → $($curDate.Substring(4,4))" } else { "" }
-    $items1000    = @()
-    $items400     = @()
-    $items1000_2w = @()
-    $items400_2w  = @()
+    $items1000        = @()
+    $items400         = @()
+    $items1000_2w     = @()
+    $items1000_2w_dec = @()
+    $items400_2w      = @()
+    $items400_2w_dec  = @()
 
     foreach ($sid in $curMap.Keys) {
         if (-not $prevMap.ContainsKey($sid)) { continue }
@@ -325,13 +344,27 @@ function Build-OfficialTdccWhales([string]$curDate, [string[]]$curLines, [string
                 mcap_bn  = $mcapBn
                 close    = $closeP
             }
-            if ($p2 -and $diff1000 -gt 0) {
+            if ($p2 -and $diff1000 -ne 0) {
                 $prev2_1000 = [math]::Round([double]$p2.gt1000, 2)
                 if ($prev2_1000 -gt 0) {
                     $diffPrev1000 = [math]::Round($prev1000 - $prev2_1000, 2)
-                    if ($diffPrev1000 -gt 0) {
-                        $diff2w1000 = [math]::Round($cur1000 - $prev2_1000, 2)
+                    $diff2w1000   = [math]::Round($cur1000 - $prev2_1000, 2)
+                    if ($diff1000 -gt 0 -and $diffPrev1000 -gt 0 -and $diff2w1000 -gt 0) {
                         $items1000_2w += [ordered]@{
+                            id           = $sid
+                            name         = $info.name
+                            category     = $info.category
+                            cur_pct      = $cur1000
+                            prev_pct     = $prev1000
+                            prev2_pct    = $prev2_1000
+                            diff_pp      = $diff1000
+                            diff_prev_pp = $diffPrev1000
+                            diff_2w_pp   = $diff2w1000
+                            mcap_bn      = $mcapBn
+                            close        = $closeP
+                        }
+                    } elseif ($diff1000 -lt 0 -and $diffPrev1000 -lt 0 -and $diff2w1000 -lt 0) {
+                        $items1000_2w_dec += [ordered]@{
                             id           = $sid
                             name         = $info.name
                             category     = $info.category
@@ -364,13 +397,27 @@ function Build-OfficialTdccWhales([string]$curDate, [string[]]$curLines, [string
                 mcap_bn  = $mcapBn
                 close    = $closeP
             }
-            if ($p2 -and $diff400 -gt 0) {
+            if ($p2 -and $diff400 -ne 0) {
                 $prev2_400 = [math]::Round([double]$p2.gt400, 2)
                 if ($prev2_400 -gt 0) {
                     $diffPrev400 = [math]::Round($prev400 - $prev2_400, 2)
-                    if ($diffPrev400 -gt 0) {
-                        $diff2w400 = [math]::Round($cur400 - $prev2_400, 2)
+                    $diff2w400   = [math]::Round($cur400 - $prev2_400, 2)
+                    if ($diff400 -gt 0 -and $diffPrev400 -gt 0 -and $diff2w400 -gt 0) {
                         $items400_2w += [ordered]@{
+                            id           = $sid
+                            name         = $info.name
+                            category     = $info.category
+                            cur_pct      = $cur400
+                            prev_pct     = $prev400
+                            prev2_pct    = $prev2_400
+                            diff_pp      = $diff400
+                            diff_prev_pp = $diffPrev400
+                            diff_2w_pp   = $diff2w400
+                            mcap_bn      = $mcapBn
+                            close        = $closeP
+                        }
+                    } elseif ($diff400 -lt 0 -and $diffPrev400 -lt 0 -and $diff2w400 -lt 0) {
+                        $items400_2w_dec += [ordered]@{
                             id           = $sid
                             name         = $info.name
                             category     = $info.category
@@ -389,19 +436,23 @@ function Build-OfficialTdccWhales([string]$curDate, [string[]]$curLines, [string
         }
     }
 
-    $topInc1000   = @($items1000 | Where-Object { $_.diff_pp -gt 0 } | Sort-Object { $_.diff_pp } -Descending | Select-Object -First 10)
-    $topDec1000   = @($items1000 | Where-Object { $_.diff_pp -lt 0 } | Sort-Object { $_.diff_pp } | Select-Object -First 10)
-    $topInc1000_2 = @($items1000_2w | Sort-Object { $_.diff_2w_pp } -Descending | Select-Object -First 10)
+    $topInc1000     = @($items1000 | Where-Object { $_.diff_pp -gt 0 } | Sort-Object { $_.diff_pp } -Descending | Select-Object -First 10)
+    $topDec1000     = @($items1000 | Where-Object { $_.diff_pp -lt 0 } | Sort-Object { $_.diff_pp } | Select-Object -First 10)
+    $topInc1000_2   = @($items1000_2w | Sort-Object { $_.diff_2w_pp } -Descending | Select-Object -First 10)
+    $topDec1000_2   = @($items1000_2w_dec | Sort-Object { $_.diff_2w_pp } | Select-Object -First 10)
     for ($i = 0; $i -lt $topInc1000.Count; $i++) { $topInc1000[$i]["rank"] = $i + 1 }
     for ($i = 0; $i -lt $topDec1000.Count; $i++) { $topDec1000[$i]["rank"] = $i + 1 }
     for ($i = 0; $i -lt $topInc1000_2.Count; $i++) { $topInc1000_2[$i]["rank"] = $i + 1 }
+    for ($i = 0; $i -lt $topDec1000_2.Count; $i++) { $topDec1000_2[$i]["rank"] = $i + 1 }
 
-    $topInc400   = @($items400 | Where-Object { $_.diff_pp -gt 0 } | Sort-Object { $_.diff_pp } -Descending | Select-Object -First 10)
-    $topDec400   = @($items400 | Where-Object { $_.diff_pp -lt 0 } | Sort-Object { $_.diff_pp } | Select-Object -First 10)
-    $topInc400_2 = @($items400_2w | Sort-Object { $_.diff_2w_pp } -Descending | Select-Object -First 10)
+    $topInc400      = @($items400 | Where-Object { $_.diff_pp -gt 0 } | Sort-Object { $_.diff_pp } -Descending | Select-Object -First 10)
+    $topDec400      = @($items400 | Where-Object { $_.diff_pp -lt 0 } | Sort-Object { $_.diff_pp } | Select-Object -First 10)
+    $topInc400_2    = @($items400_2w | Sort-Object { $_.diff_2w_pp } -Descending | Select-Object -First 10)
+    $topDec400_2    = @($items400_2w_dec | Sort-Object { $_.diff_2w_pp } | Select-Object -First 10)
     for ($i = 0; $i -lt $topInc400.Count; $i++) { $topInc400[$i]["rank"] = $i + 1 }
     for ($i = 0; $i -lt $topDec400.Count; $i++) { $topDec400[$i]["rank"] = $i + 1 }
     for ($i = 0; $i -lt $topInc400_2.Count; $i++) { $topInc400_2[$i]["rank"] = $i + 1 }
+    for ($i = 0; $i -lt $topDec400_2.Count; $i++) { $topDec400_2[$i]["rank"] = $i + 1 }
 
     return @{
         whales_1000 = [ordered]@{
@@ -409,18 +460,22 @@ function Build-OfficialTdccWhales([string]$curDate, [string[]]$curLines, [string
             week2_label     = $week2Label
             total_scanned   = $items1000.Count
             total_2w_inc    = $items1000_2w.Count
+            total_2w_dec    = $items1000_2w_dec.Count
             top_increase    = $topInc1000
             top_decrease    = $topDec1000
             top_increase_2w = $topInc1000_2
+            top_decrease_2w = $topDec1000_2
         }
         whales_400 = [ordered]@{
             week_label      = $weekLabel
             week2_label     = $week2Label
             total_scanned   = $items400.Count
             total_2w_inc    = $items400_2w.Count
+            total_2w_dec    = $items400_2w_dec.Count
             top_increase    = $topInc400
             top_decrease    = $topDec400
             top_increase_2w = $topInc400_2
+            top_decrease_2w = $topDec400_2
         }
     }
 }
@@ -557,18 +612,28 @@ try {
     if ($whales1000.total_scanned -lt 50 -or $whales400.total_scanned -lt 50) {
         throw "norway.twsthr.info 回傳筆數不足，改用官方 TDCC 歷史檔比對。"
     }
-    if ($whales1000.top_increase_2w.Count -lt 5 -or $whales400.top_increase_2w.Count -lt 5) {
+    if ($whales1000.top_increase_2w.Count -lt 5 -or $whales400.top_increase_2w.Count -lt 5 -or $whales1000.top_decrease_2w.Count -lt 5 -or $whales400.top_decrease_2w.Count -lt 5) {
         try {
-            Write-Host "  補充以官方 TDCC 歷史檔計算連兩週增加排行..." -ForegroundColor Gray
+            Write-Host "  補充以官方 TDCC 歷史檔計算連兩週增減排行..." -ForegroundColor Gray
             $official2w = Build-OfficialTdccWhales $tdccDate $tdccLines $HistDir
             if ($whales1000.top_increase_2w.Count -lt 5 -and $official2w.whales_1000.top_increase_2w.Count -gt 0) {
                 $whales1000.top_increase_2w = $official2w.whales_1000.top_increase_2w
                 $whales1000.total_2w_inc    = $official2w.whales_1000.total_2w_inc
                 $whales1000.week2_label     = $official2w.whales_1000.week2_label
             }
+            if ($whales1000.top_decrease_2w.Count -lt 5 -and $official2w.whales_1000.top_decrease_2w.Count -gt 0) {
+                $whales1000.top_decrease_2w = $official2w.whales_1000.top_decrease_2w
+                $whales1000.total_2w_dec    = $official2w.whales_1000.total_2w_dec
+                $whales1000.week2_label     = $official2w.whales_1000.week2_label
+            }
             if ($whales400.top_increase_2w.Count -lt 5 -and $official2w.whales_400.top_increase_2w.Count -gt 0) {
                 $whales400.top_increase_2w = $official2w.whales_400.top_increase_2w
                 $whales400.total_2w_inc    = $official2w.whales_400.total_2w_inc
+                $whales400.week2_label     = $official2w.whales_400.week2_label
+            }
+            if ($whales400.top_decrease_2w.Count -lt 5 -and $official2w.whales_400.top_decrease_2w.Count -gt 0) {
+                $whales400.top_decrease_2w = $official2w.whales_400.top_decrease_2w
+                $whales400.total_2w_dec    = $official2w.whales_400.total_2w_dec
                 $whales400.week2_label     = $official2w.whales_400.week2_label
             }
         } catch {
@@ -587,9 +652,15 @@ Write-Host "  [千張大戶] 掃描 $($whales1000.total_scanned) 檔｜增持 #1
 if ($whales1000.top_increase_2w -and $whales1000.top_increase_2w.Count -gt 0) {
     Write-Host "  [千張連兩週增] 共 $($whales1000.total_2w_inc) 檔｜#1: $($whales1000.top_increase_2w[0].id) $($whales1000.top_increase_2w[0].name) (+$($whales1000.top_increase_2w[0].diff_2w_pp)pp)" -ForegroundColor Cyan
 }
+if ($whales1000.top_decrease_2w -and $whales1000.top_decrease_2w.Count -gt 0) {
+    Write-Host "  [千張連兩週減] 共 $($whales1000.total_2w_dec) 檔｜#1: $($whales1000.top_decrease_2w[0].id) $($whales1000.top_decrease_2w[0].name) ($($whales1000.top_decrease_2w[0].diff_2w_pp)pp)" -ForegroundColor Cyan
+}
 Write-Host "  [400張大戶] 掃描 $($whales400.total_scanned) 檔｜增持 #1: $($whales400.top_increase[0].id) $($whales400.top_increase[0].name) (+$($whales400.top_increase[0].diff_pp)pp)｜減持 #1: $($whales400.top_decrease[0].id) $($whales400.top_decrease[0].name) ($($whales400.top_decrease[0].diff_pp)pp)" -ForegroundColor Cyan
 if ($whales400.top_increase_2w -and $whales400.top_increase_2w.Count -gt 0) {
     Write-Host "  [400張連兩週增] 共 $($whales400.total_2w_inc) 檔｜#1: $($whales400.top_increase_2w[0].id) $($whales400.top_increase_2w[0].name) (+$($whales400.top_increase_2w[0].diff_2w_pp)pp)" -ForegroundColor Cyan
+}
+if ($whales400.top_decrease_2w -and $whales400.top_decrease_2w.Count -gt 0) {
+    Write-Host "  [400張連兩週減] 共 $($whales400.total_2w_dec) 檔｜#1: $($whales400.top_decrease_2w[0].id) $($whales400.top_decrease_2w[0].name) ($($whales400.top_decrease_2w[0].diff_2w_pp)pp)" -ForegroundColor Cyan
 }
 
 # Normalize week labels from official archived TDCC dates so HTML header noise (e.g. 1000/1001) never pollutes labels
@@ -613,7 +684,7 @@ $payload = [ordered]@{
         tdcc_date     = $tdccDateFmt
         week_compare  = $whales1000.week_label
         week2_compare = $whales1000.week2_label
-        source_note   = "集保結算所（TDCC）每週股權分散表官方資料（計算來源：$rankSource），統計全市場千張大戶（>1,000張）與 400 張以上大戶持股比率單週增減及連兩週增加前 10 名"
+        source_note   = "集保結算所（TDCC）每週股權分散表官方資料（計算來源：$rankSource），統計全市場千張大戶（>1,000張）與 400 張以上大戶持股比率單週增減及連兩週增減前 10 名"
     }
     whales_1000      = $whales1000
     whales_400       = $whales400
@@ -635,6 +706,9 @@ foreach ($row in $whales1000.top_decrease) {
 foreach ($row in $whales1000.top_increase_2w) {
     $csvLines += ('"千張大戶(>1000張)","連兩週增加",{0},{1},{2},"{3}","{4}",{5},{6},{7},{8},{9},{10},{11}' -f $row.rank, $tdccDateFmt, $row.id, $row.name, $row.category, $row.cur_pct, $row.prev_pct, $row.diff_pp, $row.prev2_pct, $row.diff_2w_pp, $row.mcap_bn, $row.close)
 }
+foreach ($row in $whales1000.top_decrease_2w) {
+    $csvLines += ('"千張大戶(>1000張)","連兩週減少",{0},{1},{2},"{3}","{4}",{5},{6},{7},{8},{9},{10},{11}' -f $row.rank, $tdccDateFmt, $row.id, $row.name, $row.category, $row.cur_pct, $row.prev_pct, $row.diff_pp, $row.prev2_pct, $row.diff_2w_pp, $row.mcap_bn, $row.close)
+}
 foreach ($row in $whales400.top_increase) {
     $csvLines += ('"400張大戶(>400張)","大戶增加",{0},{1},{2},"{3}","{4}",{5},{6},{7},,,{8},{9}' -f $row.rank, $tdccDateFmt, $row.id, $row.name, $row.category, $row.cur_pct, $row.prev_pct, $row.diff_pp, $row.mcap_bn, $row.close)
 }
@@ -643,6 +717,9 @@ foreach ($row in $whales400.top_decrease) {
 }
 foreach ($row in $whales400.top_increase_2w) {
     $csvLines += ('"400張大戶(>400張)","連兩週增加",{0},{1},{2},"{3}","{4}",{5},{6},{7},{8},{9},{10},{11}' -f $row.rank, $tdccDateFmt, $row.id, $row.name, $row.category, $row.cur_pct, $row.prev_pct, $row.diff_pp, $row.prev2_pct, $row.diff_2w_pp, $row.mcap_bn, $row.close)
+}
+foreach ($row in $whales400.top_decrease_2w) {
+    $csvLines += ('"400張大戶(>400張)","連兩週減少",{0},{1},{2},"{3}","{4}",{5},{6},{7},{8},{9},{10},{11}' -f $row.rank, $tdccDateFmt, $row.id, $row.name, $row.category, $row.cur_pct, $row.prev_pct, $row.diff_pp, $row.prev2_pct, $row.diff_2w_pp, $row.mcap_bn, $row.close)
 }
 Write-Utf8File (Join-Path $DataDir "whales_top10_latest.csv") ($csvLines -join "`r`n") $true
 
