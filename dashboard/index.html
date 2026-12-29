@@ -956,13 +956,15 @@
     <div class="card-header">
       <div>
         <div class="card-title">🐋 每週集保大戶增減前 10 名 <span class="badge-live" id="whaleDateBadge">每週六 10:00 自動更新</span></div>
-        <div class="card-note">依集保結算所（TDCC）每週股權分散表統計全市場大戶持股比率單週變動（千張大戶 &gt;1,000張 ／ 400張大戶）</div>
+        <div class="card-note">依集保結算所（TDCC）每週股權分散表統計全市場大戶持股比率單週變動與連兩週加碼排行（千張大戶 &gt;1,000張 ／ 400張大戶）</div>
       </div>
       <div class="btn-group" id="whaleTabs">
         <button class="btn active" data-htab="inc1000">🔴 千張大戶週增 Top 10</button>
         <button class="btn" data-htab="dec1000">🟢 千張大戶週減 Top 10</button>
+        <button class="btn" data-htab="inc1000_2w">🔥 千張連兩週增 Top 10</button>
         <button class="btn" data-htab="inc400">🔴 400張週增 Top 10</button>
         <button class="btn" data-htab="dec400">🟢 400張週減 Top 10</button>
+        <button class="btn" data-htab="inc400_2w">🔥 400張連兩週增 Top 10</button>
         <button class="btn" data-htab="watch">📊 CCL 追蹤股集保大戶</button>
       </div>
     </div>
@@ -1966,36 +1968,126 @@
       }
 
       chartBox.style.display = 'flex';
+      const w2Note1000 = H.whales_1000?.week2_label ? `（${H.whales_1000.week2_label}）` : '';
+      const w2Note400  = H.whales_400?.week2_label  ? `（${H.whales_400.week2_label}）`  : '';
       const cfgMap = {
-        inc1000: { list: H.whales_1000?.top_increase || [], title: '千張大戶 (>1,000張) 單週持股增加前 10 名 (百分點 pp)', isInc: true },
-        dec1000: { list: H.whales_1000?.top_decrease || [], title: '千張大戶 (>1,000張) 單週持股減少前 10 名 (百分點 pp)', isInc: false },
-        inc400:  { list: H.whales_400?.top_increase || [],  title: '400張以上大戶 單週持股增加前 10 名 (百分點 pp)', isInc: true },
-        dec400:  { list: H.whales_400?.top_decrease || [],  title: '400張以上大戶 單週持股減少前 10 名 (百分點 pp)', isInc: false }
+        inc1000:    { list: H.whales_1000?.top_increase || [],    title: '千張大戶 (>1,000張) 單週持股增加前 10 名 (百分點 pp)', isInc: true, is2w: false },
+        dec1000:    { list: H.whales_1000?.top_decrease || [],    title: '千張大戶 (>1,000張) 單週持股減少前 10 名 (百分點 pp)', isInc: false, is2w: false },
+        inc1000_2w: { list: H.whales_1000?.top_increase_2w || [], title: `千張大戶 (>1,000張) 連兩週持股增加前 10 名${w2Note1000} (兩週累計 pp)`, isInc: true, is2w: true },
+        inc400:     { list: H.whales_400?.top_increase || [],     title: '400張以上大戶 單週持股增加前 10 名 (百分點 pp)', isInc: true, is2w: false },
+        dec400:     { list: H.whales_400?.top_decrease || [],     title: '400張以上大戶 單週持股減少前 10 名 (百分點 pp)', isInc: false, is2w: false },
+        inc400_2w:  { list: H.whales_400?.top_increase_2w || [],  title: `400張以上大戶 連兩週持股增加前 10 名${w2Note400} (兩週累計 pp)`, isInc: true, is2w: true }
       };
       const cur = cfgMap[activeHTab];
       document.getElementById('whaleChartTitle').textContent = cur.title;
 
+      if (!cur.list || cur.list.length === 0) {
+        chartBox.style.display = 'none';
+        document.getElementById('whaleTableWrap').innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);">尚無此排行資料，請重新執行 update_whales.ps1 更新最新集保資料。</div>`;
+        return;
+      }
+
       if (typeof Chart !== 'undefined' && cur.list.length > 0) {
         destroyChart('whaleBar');
         Chart.defaults.color = '#8fa1be';
-        charts.whaleBar = new Chart(document.getElementById('whaleBarChart'), {
-          type: 'bar',
-          data: {
-            labels: cur.list.map(x => `${x.id} ${x.name}`),
-            datasets: [{
-              label: '單週增減 (pp)',
-              data: cur.list.map(x => x.diff_pp),
-              backgroundColor: cur.isInc ? 'rgba(239, 68, 68, 0.78)' : 'rgba(34, 197, 94, 0.75)',
-              borderRadius: 5
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: { y: { title: { display: true, text: '持股比例增減 (pp)' } } }
-          }
-        });
+        if (cur.is2w) {
+          charts.whaleBar = new Chart(document.getElementById('whaleBarChart'), {
+            type: 'bar',
+            data: {
+              labels: cur.list.map(x => `${x.id} ${x.name}`),
+              datasets: [
+                {
+                  label: '上週增幅 (pp)',
+                  data: cur.list.map(x => x.diff_prev_pp),
+                  backgroundColor: 'rgba(245, 158, 11, 0.80)',
+                  borderRadius: 4
+                },
+                {
+                  label: '本週增幅 (pp)',
+                  data: cur.list.map(x => x.diff_pp),
+                  backgroundColor: 'rgba(239, 68, 68, 0.84)',
+                  borderRadius: 4
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: true, position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+              scales: {
+                x: { stacked: true },
+                y: { stacked: true, title: { display: true, text: '連兩週累計增幅 (pp)' } }
+              }
+            }
+          });
+        } else {
+          charts.whaleBar = new Chart(document.getElementById('whaleBarChart'), {
+            type: 'bar',
+            data: {
+              labels: cur.list.map(x => `${x.id} ${x.name}`),
+              datasets: [{
+                label: '單週增減 (pp)',
+                data: cur.list.map(x => x.diff_pp),
+                backgroundColor: cur.isInc ? 'rgba(239, 68, 68, 0.78)' : 'rgba(34, 197, 94, 0.75)',
+                borderRadius: 5
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { title: { display: true, text: '持股比例增減 (pp)' } } }
+            }
+          });
+        }
+      }
+
+      if (cur.is2w) {
+        document.getElementById('whaleTableWrap').innerHTML = `
+          <div class="desktop-table-only">
+            <table>
+              <thead>
+                <tr><th>#</th><th>代號 / 名稱</th><th>產業類別</th><th>兩週前 → 上週 → 本週持股%</th><th>上週增幅</th><th>本週增幅</th><th>連兩週累計增幅</th><th>市值 (億)</th><th>收盤價</th></tr>
+              </thead>
+              <tbody>
+                ${cur.list.map(x => `
+                  <tr>
+                    <td style="font-weight:700;color:var(--muted);">#${x.rank}</td>
+                    <td style="font-weight:700;">${x.id} ${x.name} <span class="tier-badge tier-ccl" style="margin-left:4px;">🔥 連2週</span></td>
+                    <td><span class="tag">${x.category}</span></td>
+                    <td><span class="neutral">${fmt(x.prev2_pct, 2, '%')}</span> → <span class="neutral">${fmt(x.prev_pct, 2, '%')}</span> → <strong style="color:var(--text);">${fmt(x.cur_pct, 2, '%')}</strong></td>
+                    <td style="color:var(--gold);font-weight:600;">+${fmt(x.diff_prev_pp, 2, ' pp')}</td>
+                    <td class="up" style="font-weight:600;">+${fmt(x.diff_pp, 2, ' pp')}</td>
+                    <td class="up" style="font-size:0.96rem;font-weight:800;">+${fmt(x.diff_2w_pp, 2, ' pp')}</td>
+                    <td>${fmt(x.mcap_bn, 1, ' 億')}</td>
+                    <td style="font-weight:700;">${fmt(x.close, 2)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-card-list">
+            ${cur.list.map(x => `
+              <div class="m-card">
+                <div class="m-card-head">
+                  <div>
+                    <div class="m-card-title"><span class="m-rank">#${x.rank}</span><span>${x.id} ${x.name}</span><span class="tag" style="margin:0;">${x.category}</span></div>
+                    <div class="m-sub-val">收盤 ${fmt(x.close, 2)} ｜ 市值 ${fmt(x.mcap_bn, 1, '億')}</div>
+                  </div>
+                  <div class="m-card-right">
+                    <div class="m-big-val up">+${fmt(x.diff_2w_pp, 2, ' pp')}</div>
+                    <div class="m-sub-val">${fmt(x.prev2_pct, 1, '%')} → ${fmt(x.cur_pct, 1, '%')}</div>
+                  </div>
+                </div>
+                <div class="m-kv-grid">
+                  <div class="m-kv"><div class="k">上週增幅</div><div class="v" style="color:var(--gold);">+${fmt(x.diff_prev_pp, 2, ' pp')}</div></div>
+                  <div class="m-kv"><div class="k">本週增幅</div><div class="v up">+${fmt(x.diff_pp, 2, ' pp')}</div></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
       }
 
       document.getElementById('whaleTableWrap').innerHTML = `
