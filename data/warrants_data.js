@@ -1,136 +1,80 @@
 window.WARRANTS_DATA = {
     "meta":  {
-                 "generated_at":  "2026-12-29 19:13:13",
-                 "trade_date":  "2026-12-29",
+                 "generated_at":  "2026-12-30 19:07:20",
+                 "trade_date":  "2026-12-30",
                  "dates_3d":  [
-                                  "2026-12-24",
                                   "2026-12-28",
-                                  "2026-12-29"
+                                  "2026-12-29",
+                                  "2026-12-30"
                               ],
                  "dates_5d":  [
-                                  "2026-12-22",
                                   "2026-12-23",
                                   "2026-12-24",
                                   "2026-12-28",
-                                  "2026-12-29"
+                                  "2026-12-29",
+                                  "2026-12-30"
                               ],
                  "max_streak_days":  7,
                  "source_note":  "證交所 T86 與櫃買中心三大法人『自營商避險（權證造市避險）』× 當日收盤價估算淨買賣超金額，搭配連三日／連五日統計與當日主力券商分點進出",
-                 "total_scanned":  891,
-                 "market_buy_yi":  73.42,
-                 "market_sell_yi":  -10.26,
-                 "market_net_yi":  63.16,
-                 "streak3_buy_count":  122,
-                 "streak3_sell_count":  91,
-                 "streak5_buy_count":  47,
-                 "streak5_sell_count":  26
+                 "total_scanned":  906,
+                 "market_buy_yi":  23.82,
+                 "market_sell_yi":  -17.92,
+                 "market_net_yi":  5.9,
+                 "streak3_buy_count":  104,
+                 "streak3_sell_count":  76,
+                 "streak5_buy_count":  42,
+                 "streak5_sell_count":  34
              },
     "top_buy":  [
-                    {
-                        "id":  "2454",
-                        "name":  "聯發科",
-                        "market":  "TWSE",
-                        "close":  3675,
-                        "chg_pct":  5.76,
-                        "buy_lots":  270.6,
-                        "sell_lots":  32.5,
-                        "net_lots":  238.1,
-                        "buy_amt_wan":  99433.4,
-                        "sell_amt_wan":  11932.4,
-                        "net_amt_wan":  87501,
-                        "net_amt_yi":  8.75,
-                        "streak":  1,
-                        "rank":  1,
-                        "side":  "買超",
-                        "brokers":  {
-                                        "date":  "2026-12-29",
-                                        "top_buyers":  [
-                                                           {
-                                                               "broker":  "元大證券",
-                                                               "net_lots":  437,
-                                                               "pct":  "7.79%"
-                                                           },
-                                                           {
-                                                               "broker":  "摩根大通",
-                                                               "net_lots":  365,
-                                                               "pct":  "6.51%"
-                                                           },
-                                                           {
-                                                               "broker":  "新加坡商瑞銀",
-                                                               "net_lots":  187,
-                                                               "pct":  "3.33%"
-                                                           }
-                                                       ],
-                                        "top_sellers":  [
-                                                            {
-                                                                "broker":  "土銀",
-                                                                "net_lots":  -221,
-                                                                "pct":  "3.94%"
-                                                            },
-                                                            {
-                                                                "broker":  "新光-高雄",
-                                                                "net_lots":  -101,
-                                                                "pct":  "1.8%"
-                                                            },
-                                                            {
-                                                                "broker":  "凱基",
-                                                                "net_lots":  -92,
-                                                                "pct":  "1.64%"
-                                                            }
-                                                        ]
-                                    }
-                    },
                     {
                         "id":  "2330",
                         "name":  "台積電",
                         "market":  "TWSE",
-                        "close":  2140,
-                        "chg_pct":  0.94,
-                        "buy_lots":  285.4,
-                        "sell_lots":  6.4,
-                        "net_lots":  279.1,
-                        "buy_amt_wan":  61085,
-                        "sell_amt_wan":  1358.9,
-                        "net_amt_wan":  59726.1,
-                        "net_amt_yi":  5.973,
+                        "close":  2175,
+                        "chg_pct":  1.64,
+                        "buy_lots":  192.1,
+                        "sell_lots":  66.8,
+                        "net_lots":  125.4,
+                        "buy_amt_wan":  41791.8,
+                        "sell_amt_wan":  14523.3,
+                        "net_amt_wan":  27268.4,
+                        "net_amt_yi":  2.727,
                         "streak":  7,
+                        "rank":  1,
+                        "side":  "買超",
+                        "brokers":  {
+                                        "date":  null,
+                                        "top_buyers":  [
+
+                                                       ],
+                                        "top_sellers":  [
+
+                                                        ]
+                                    }
+                    },
+                    {
+                        "id":  "3711",
+                        "name":  "日月光投控",
+                        "market":  "TWSE",
+                        "close":  514,
+                        "chg_pct":  -1.15,
+                        "buy_lots":  274.7,
+                        "sell_lots":  45.9,
+                        "net_lots":  228.8,
+                        "buy_amt_wan":  14119.7,
+                        "sell_amt_wan":  2360.7,
+                        "net_amt_wan":  11759,
+                        "net_amt_yi":  1.176,
+                        "streak":  3,
                         "rank":  2,
                         "side":  "買超",
                         "brokers":  {
-                                        "date":  "2026-12-29",
+                                        "date":  null,
                                         "top_buyers":  [
-                                                           {
-                                                               "broker":  "摩根大通",
-                                                               "net_lots":  753,
-                                                               "pct":  "4.5%"
-                                                           },
-                                                           {
-                                                               "broker":  "港商麥格理",
-                                                               "net_lots":  692,
-                                                               "pct":  "4.13%"
-                                                           },
-                                                           {
-                                                               "broker":  "元大證券",
-                                                               "net_lots":  495,
-                                                               "pct":  "2.96%"
-                                                           }
+
                                                        ],
                                         "top_sellers":  [
-                                                            {
-                                                                "broker":  "美林",
-                                                                "net_lots":  -1499,
-                                                                "pct":  "8.95%"
-                                                            },
-                                                            {
-                                                                "broker":  "美商高盛",
-                                                                "net_lots":  -1339,
-                                                                "pct":  "8%"
-                                                            },
-                                                            {
-                                                                "broker":  "新加坡商瑞銀",
-                                                                "net_lots":  -974,
-                                                                "pct":  "5.82%"
-                                                            }
+
                                                         ]
                                     }
                     },
@@ -138,865 +82,287 @@ window.WARRANTS_DATA = {
                         "id":  "1303",
                         "name":  "南亞",
                         "market":  "TWSE",
-                        "close":  190,
-                        "chg_pct":  5.26,
-                        "buy_lots":  2294.5,
-                        "sell_lots":  130.6,
-                        "net_lots":  2163.9,
-                        "buy_amt_wan":  43595.8,
-                        "sell_amt_wan":  2482.3,
-                        "net_amt_wan":  41113.5,
-                        "net_amt_yi":  4.111,
-                        "streak":  6,
+                        "close":  194,
+                        "chg_pct":  2.11,
+                        "buy_lots":  709.4,
+                        "sell_lots":  144.9,
+                        "net_lots":  564.5,
+                        "buy_amt_wan":  13763,
+                        "sell_amt_wan":  2811,
+                        "net_amt_wan":  10952.1,
+                        "net_amt_yi":  1.095,
+                        "streak":  7,
                         "rank":  3,
                         "side":  "買超",
                         "brokers":  {
-                                        "date":  "2026-12-29",
+                                        "date":  null,
                                         "top_buyers":  [
-                                                           {
-                                                               "broker":  "美商高盛",
-                                                               "net_lots":  2605,
-                                                               "pct":  "4.04%"
-                                                           },
-                                                           {
-                                                               "broker":  "元大證券",
-                                                               "net_lots":  1979,
-                                                               "pct":  "3.07%"
-                                                           },
-                                                           {
-                                                               "broker":  "永豐金證券",
-                                                               "net_lots":  1562,
-                                                               "pct":  "2.42%"
-                                                           }
+
                                                        ],
                                         "top_sellers":  [
-                                                            {
-                                                                "broker":  "群益金鼎",
-                                                                "net_lots":  -4449,
-                                                                "pct":  "6.9%"
-                                                            },
-                                                            {
-                                                                "broker":  "新加坡商瑞銀",
-                                                                "net_lots":  -1783,
-                                                                "pct":  "2.76%"
-                                                            },
-                                                            {
-                                                                "broker":  "美林",
-                                                                "net_lots":  -1443,
-                                                                "pct":  "2.24%"
-                                                            }
+
                                                         ]
                                     }
                     },
                     {
-                        "id":  "2313",
-                        "name":  "華通",
+                        "id":  "2603",
+                        "name":  "長榮",
                         "market":  "TWSE",
-                        "close":  190,
-                        "chg_pct":  8.26,
-                        "buy_lots":  2753,
-                        "sell_lots":  1247.9,
-                        "net_lots":  1505.1,
-                        "buy_amt_wan":  52306.3,
-                        "sell_amt_wan":  23710.3,
-                        "net_amt_wan":  28596.1,
-                        "net_amt_yi":  2.86,
-                        "streak":  1,
+                        "close":  269.5,
+                        "chg_pct":  3.26,
+                        "buy_lots":  421.5,
+                        "sell_lots":  56,
+                        "net_lots":  365.5,
+                        "buy_amt_wan":  11358.1,
+                        "sell_amt_wan":  1509.2,
+                        "net_amt_wan":  9848.9,
+                        "net_amt_yi":  0.985,
+                        "streak":  5,
                         "rank":  4,
                         "side":  "買超",
                         "brokers":  {
-                                        "date":  "2026-12-29",
+                                        "date":  null,
                                         "top_buyers":  [
-                                                           {
-                                                               "broker":  "台灣摩根士丹利",
-                                                               "net_lots":  2611,
-                                                               "pct":  "5.1%"
-                                                           },
-                                                           {
-                                                               "broker":  "國票-敦北法人",
-                                                               "net_lots":  2456,
-                                                               "pct":  "4.79%"
-                                                           },
-                                                           {
-                                                               "broker":  "永豐金證券",
-                                                               "net_lots":  2133,
-                                                               "pct":  "4.16%"
-                                                           }
+
                                                        ],
                                         "top_sellers":  [
-                                                            {
-                                                                "broker":  "國泰-敦南",
-                                                                "net_lots":  -363,
-                                                                "pct":  "0.71%"
-                                                            },
-                                                            {
-                                                                "broker":  "港商野村",
-                                                                "net_lots":  -201,
-                                                                "pct":  "0.39%"
-                                                            },
-                                                            {
-                                                                "broker":  "台新",
-                                                                "net_lots":  -135,
-                                                                "pct":  "0.26%"
-                                                            }
+
                                                         ]
                                     }
                     },
                     {
-                        "id":  "2383",
-                        "name":  "台光電",
+                        "id":  "3189",
+                        "name":  "景碩",
                         "market":  "TWSE",
-                        "close":  3465,
-                        "chg_pct":  8.79,
-                        "buy_lots":  129,
-                        "sell_lots":  56.6,
-                        "net_lots":  72.4,
-                        "buy_amt_wan":  44699.9,
-                        "sell_amt_wan":  19610.5,
-                        "net_amt_wan":  25089.4,
-                        "net_amt_yi":  2.509,
-                        "streak":  3,
+                        "close":  395.5,
+                        "chg_pct":  1.02,
+                        "buy_lots":  409.5,
+                        "sell_lots":  160.8,
+                        "net_lots":  248.7,
+                        "buy_amt_wan":  16197.6,
+                        "sell_amt_wan":  6360.4,
+                        "net_amt_wan":  9837.2,
+                        "net_amt_yi":  0.984,
+                        "streak":  2,
                         "rank":  5,
                         "side":  "買超",
                         "brokers":  {
-                                        "date":  "2026-12-29",
+                                        "date":  null,
                                         "top_buyers":  [
-                                                           {
-                                                               "broker":  "康和",
-                                                               "net_lots":  161,
-                                                               "pct":  "5.67%"
-                                                           },
-                                                           {
-                                                               "broker":  "香港上海匯豐",
-                                                               "net_lots":  108,
-                                                               "pct":  "3.8%"
-                                                           },
-                                                           {
-                                                               "broker":  "元大證券",
-                                                               "net_lots":  72,
-                                                               "pct":  "2.53%"
-                                                           }
+
                                                        ],
                                         "top_sellers":  [
-                                                            {
-                                                                "broker":  "台灣摩根士丹利",
-                                                                "net_lots":  -138,
-                                                                "pct":  "4.86%"
-                                                            },
-                                                            {
-                                                                "broker":  "摩根大通",
-                                                                "net_lots":  -124,
-                                                                "pct":  "4.36%"
-                                                            },
-                                                            {
-                                                                "broker":  "美商高盛",
-                                                                "net_lots":  -66,
-                                                                "pct":  "2.32%"
-                                                            }
+
                                                         ]
                                     }
                     },
                     {
-                        "id":  "2317",
-                        "name":  "鴻海",
+                        "id":  "8046",
+                        "name":  "南電",
                         "market":  "TWSE",
-                        "close":  229,
-                        "chg_pct":  2.69,
-                        "buy_lots":  943.2,
-                        "sell_lots":  50.6,
-                        "net_lots":  892.6,
-                        "buy_amt_wan":  21598.6,
-                        "sell_amt_wan":  1158.6,
-                        "net_amt_wan":  20440,
-                        "net_amt_yi":  2.044,
-                        "streak":  7,
+                        "close":  491,
+                        "chg_pct":  -1.5,
+                        "buy_lots":  338.4,
+                        "sell_lots":  139.2,
+                        "net_lots":  199.3,
+                        "buy_amt_wan":  16617.6,
+                        "sell_amt_wan":  6832.7,
+                        "net_amt_wan":  9784.9,
+                        "net_amt_yi":  0.978,
+                        "streak":  1,
                         "rank":  6,
                         "side":  "買超",
                         "brokers":  {
-                                        "date":  "2026-12-29",
+                                        "date":  null,
                                         "top_buyers":  [
-                                                           {
-                                                               "broker":  "美商高盛",
-                                                               "net_lots":  8012,
-                                                               "pct":  "28.56%"
-                                                           },
-                                                           {
-                                                               "broker":  "群益金鼎",
-                                                               "net_lots":  1930,
-                                                               "pct":  "6.88%"
-                                                           },
-                                                           {
-                                                               "broker":  "香港上海匯豐",
-                                                               "net_lots":  1712,
-                                                               "pct":  "6.1%"
-                                                           }
+
                                                        ],
                                         "top_sellers":  [
-                                                            {
-                                                                "broker":  "凱基",
-                                                                "net_lots":  -700,
-                                                                "pct":  "2.49%"
-                                                            },
-                                                            {
-                                                                "broker":  "國泰-敦南",
-                                                                "net_lots":  -462,
-                                                                "pct":  "1.65%"
-                                                            },
-                                                            {
-                                                                "broker":  "兆豐-來福",
-                                                                "net_lots":  -385,
-                                                                "pct":  "1.37%"
-                                                            }
+
                                                         ]
                                     }
                     },
                     {
-                        "id":  "2344",
-                        "name":  "華邦電",
+                        "id":  "2886",
+                        "name":  "兆豐金",
                         "market":  "TWSE",
-                        "close":  101.5,
-                        "chg_pct":  5.18,
-                        "buy_lots":  2167.7,
-                        "sell_lots":  225.8,
-                        "net_lots":  1941.9,
-                        "buy_amt_wan":  22002.1,
-                        "sell_amt_wan":  2292,
-                        "net_amt_wan":  19710.1,
-                        "net_amt_yi":  1.971,
-                        "streak":  3,
+                        "close":  43.15,
+                        "chg_pct":  1.29,
+                        "buy_lots":  1714,
+                        "sell_lots":  2,
+                        "net_lots":  1712,
+                        "buy_amt_wan":  7395.8,
+                        "sell_amt_wan":  8.6,
+                        "net_amt_wan":  7387.2,
+                        "net_amt_yi":  0.739,
+                        "streak":  7,
                         "rank":  7,
                         "side":  "買超",
                         "brokers":  {
-                                        "date":  "2026-12-29",
+                                        "date":  null,
                                         "top_buyers":  [
-                                                           {
-                                                               "broker":  "元大證券",
-                                                               "net_lots":  4755,
-                                                               "pct":  "10%"
-                                                           },
-                                                           {
-                                                               "broker":  "摩根大通",
-                                                               "net_lots":  1939,
-                                                               "pct":  "4.08%"
-                                                           },
-                                                           {
-                                                               "broker":  "美商高盛",
-                                                               "net_lots":  1513,
-                                                               "pct":  "3.18%"
-                                                           }
+
                                                        ],
                                         "top_sellers":  [
-                                                            {
-                                                                "broker":  "元大-館前",
-                                                                "net_lots":  -3012,
-                                                                "pct":  "6.34%"
-                                                            },
-                                                            {
-                                                                "broker":  "永豐金證券",
-                                                                "net_lots":  -1230,
-                                                                "pct":  "2.59%"
-                                                            },
-                                                            {
-                                                                "broker":  "第一金-台中",
-                                                                "net_lots":  -300,
-                                                                "pct":  "0.63%"
-                                                            }
+
                                                         ]
                                     }
                     },
                     {
-                        "id":  "2308",
-                        "name":  "台達電",
+                        "id":  "6285",
+                        "name":  "啟碁",
                         "market":  "TWSE",
-                        "close":  1100,
-                        "chg_pct":  5.26,
-                        "buy_lots":  215.4,
-                        "sell_lots":  49.8,
-                        "net_lots":  165.5,
-                        "buy_amt_wan":  23689.9,
-                        "sell_amt_wan":  5483,
-                        "net_amt_wan":  18207,
-                        "net_amt_yi":  1.821,
-                        "streak":  1,
+                        "close":  271.5,
+                        "chg_pct":  2.45,
+                        "buy_lots":  519.6,
+                        "sell_lots":  262.9,
+                        "net_lots":  256.7,
+                        "buy_amt_wan":  14106.9,
+                        "sell_amt_wan":  7138.7,
+                        "net_amt_wan":  6968.3,
+                        "net_amt_yi":  0.697,
+                        "streak":  3,
                         "rank":  8,
                         "side":  "買超",
                         "brokers":  {
-                                        "date":  "2026-12-29",
+                                        "date":  null,
                                         "top_buyers":  [
-                                                           {
-                                                               "broker":  "元大證券",
-                                                               "net_lots":  509,
-                                                               "pct":  "5.55%"
-                                                           },
-                                                           {
-                                                               "broker":  "港商野村",
-                                                               "net_lots":  436,
-                                                               "pct":  "4.75%"
-                                                           },
-                                                           {
-                                                               "broker":  "香港上海匯豐",
-                                                               "net_lots":  322,
-                                                               "pct":  "3.51%"
-                                                           }
+
                                                        ],
                                         "top_sellers":  [
-                                                            {
-                                                                "broker":  "新加坡商瑞銀",
-                                                                "net_lots":  -413,
-                                                                "pct":  "4.5%"
-                                                            },
-                                                            {
-                                                                "broker":  "永豐金-匯立",
-                                                                "net_lots":  -261,
-                                                                "pct":  "2.85%"
-                                                            },
-                                                            {
-                                                                "broker":  "凱基-台北",
-                                                                "net_lots":  -188,
-                                                                "pct":  "2.05%"
-                                                            }
+
                                                         ]
                                     }
                     },
                     {
-                        "id":  "2303",
-                        "name":  "聯電",
-                        "market":  "TWSE",
-                        "close":  84.8,
-                        "chg_pct":  3.92,
-                        "buy_lots":  2198.3,
-                        "sell_lots":  54.6,
-                        "net_lots":  2143.7,
-                        "buy_amt_wan":  18641.5,
-                        "sell_amt_wan":  463,
-                        "net_amt_wan":  18178.5,
-                        "net_amt_yi":  1.818,
-                        "streak":  6,
+                        "id":  "8299",
+                        "name":  "群聯",
+                        "market":  "TPEx",
+                        "close":  1805,
+                        "chg_pct":  1.12,
+                        "buy_lots":  189.6,
+                        "sell_lots":  156.9,
+                        "net_lots":  32.7,
+                        "buy_amt_wan":  34222.8,
+                        "sell_amt_wan":  28326,
+                        "net_amt_wan":  5896.8,
+                        "net_amt_yi":  0.59,
+                        "streak":  1,
                         "rank":  9,
                         "side":  "買超",
                         "brokers":  {
-                                        "date":  "2026-12-29",
+                                        "date":  null,
                                         "top_buyers":  [
-                                                           {
-                                                               "broker":  "美商高盛",
-                                                               "net_lots":  7094,
-                                                               "pct":  "12.94%"
-                                                           },
-                                                           {
-                                                               "broker":  "台灣摩根士丹利",
-                                                               "net_lots":  4930,
-                                                               "pct":  "8.99%"
-                                                           },
-                                                           {
-                                                               "broker":  "元大證券",
-                                                               "net_lots":  4281,
-                                                               "pct":  "7.81%"
-                                                           }
+
                                                        ],
                                         "top_sellers":  [
-                                                            {
-                                                                "broker":  "凱基",
-                                                                "net_lots":  -2397,
-                                                                "pct":  "4.37%"
-                                                            },
-                                                            {
-                                                                "broker":  "香港上海匯豐",
-                                                                "net_lots":  -2217,
-                                                                "pct":  "4.04%"
-                                                            },
-                                                            {
-                                                                "broker":  "兆豐-民生",
-                                                                "net_lots":  -1008,
-                                                                "pct":  "1.84%"
-                                                            }
+
                                                         ]
                                     }
                     },
                     {
-                        "id":  "2327",
-                        "name":  "國巨*",
+                        "id":  "3661",
+                        "name":  "世芯-KY",
                         "market":  "TWSE",
-                        "close":  341,
-                        "chg_pct":  4.28,
-                        "buy_lots":  570.5,
-                        "sell_lots":  59.3,
-                        "net_lots":  511.2,
-                        "buy_amt_wan":  19453.6,
-                        "sell_amt_wan":  2022.9,
-                        "net_amt_wan":  17430.8,
-                        "net_amt_yi":  1.743,
-                        "streak":  3,
+                        "close":  3920,
+                        "chg_pct":  1.69,
+                        "buy_lots":  63.1,
+                        "sell_lots":  48.4,
+                        "net_lots":  14.7,
+                        "buy_amt_wan":  24731.7,
+                        "sell_amt_wan":  18978.7,
+                        "net_amt_wan":  5753,
+                        "net_amt_yi":  0.575,
+                        "streak":  2,
                         "rank":  10,
                         "side":  "買超",
                         "brokers":  {
-                                        "date":  "2026-12-29",
+                                        "date":  null,
                                         "top_buyers":  [
-                                                           {
-                                                               "broker":  "元大證券",
-                                                               "net_lots":  1549,
-                                                               "pct":  "7.66%"
-                                                           },
-                                                           {
-                                                               "broker":  "美商高盛",
-                                                               "net_lots":  1505,
-                                                               "pct":  "7.44%"
-                                                           },
-                                                           {
-                                                               "broker":  "台灣摩根士丹利",
-                                                               "net_lots":  1406,
-                                                               "pct":  "6.95%"
-                                                           }
+
                                                        ],
                                         "top_sellers":  [
-                                                            {
-                                                                "broker":  "永豐金證券",
-                                                                "net_lots":  -1686,
-                                                                "pct":  "8.33%"
-                                                            },
-                                                            {
-                                                                "broker":  "台新",
-                                                                "net_lots":  -540,
-                                                                "pct":  "2.67%"
-                                                            },
-                                                            {
-                                                                "broker":  "國票-敦北法人",
-                                                                "net_lots":  -303,
-                                                                "pct":  "1.5%"
-                                                            }
+
                                                         ]
                                     }
                     }
                 ],
     "top_sell":  [
                      {
-                         "id":  "3036",
-                         "name":  "文曄",
+                         "id":  "1802",
+                         "name":  "台玻",
                          "market":  "TWSE",
-                         "close":  217.5,
-                         "chg_pct":  -2.9,
-                         "buy_lots":  376.7,
-                         "sell_lots":  1300.9,
-                         "net_lots":  -924.2,
-                         "buy_amt_wan":  8193.2,
-                         "sell_amt_wan":  28295.2,
-                         "net_amt_wan":  -20101.9,
-                         "net_amt_yi":  -2.01,
-                         "streak":  -7,
+                         "close":  51.9,
+                         "chg_pct":  -0.19,
+                         "buy_lots":  94,
+                         "sell_lots":  1994.8,
+                         "net_lots":  -1900.8,
+                         "buy_amt_wan":  487.9,
+                         "sell_amt_wan":  10353.1,
+                         "net_amt_wan":  -9865.3,
+                         "net_amt_yi":  -0.987,
+                         "streak":  -1,
                          "rank":  1,
                          "side":  "賣超",
                          "brokers":  {
-                                         "date":  "2026-12-29",
+                                         "date":  null,
                                          "top_buyers":  [
-                                                            {
-                                                                "broker":  "富邦證券",
-                                                                "net_lots":  1990,
-                                                                "pct":  "13.72%"
-                                                            },
-                                                            {
-                                                                "broker":  "群益金鼎",
-                                                                "net_lots":  804,
-                                                                "pct":  "5.54%"
-                                                            },
-                                                            {
-                                                                "broker":  "永豐金證券",
-                                                                "net_lots":  501,
-                                                                "pct":  "3.45%"
-                                                            }
+
                                                         ],
                                          "top_sellers":  [
-                                                             {
-                                                                 "broker":  "元大證券",
-                                                                 "net_lots":  -558,
-                                                                 "pct":  "3.85%"
-                                                             },
-                                                             {
-                                                                 "broker":  "台灣摩根士丹利",
-                                                                 "net_lots":  -345,
-                                                                 "pct":  "2.38%"
-                                                             },
-                                                             {
-                                                                 "broker":  "美商高盛",
-                                                                 "net_lots":  -328,
-                                                                 "pct":  "2.26%"
-                                                             }
+
                                                          ]
                                      }
                      },
                      {
-                         "id":  "6949",
-                         "name":  "沛爾*-創",
+                         "id":  "2383",
+                         "name":  "台光電",
                          "market":  "TWSE",
-                         "close":  36.95,
-                         "chg_pct":  1.65,
-                         "buy_lots":  75.2,
-                         "sell_lots":  4669,
-                         "net_lots":  -4593.8,
-                         "buy_amt_wan":  277.8,
-                         "sell_amt_wan":  17251.9,
-                         "net_amt_wan":  -16974.1,
-                         "net_amt_yi":  -1.697,
-                         "streak":  -7,
+                         "close":  3415,
+                         "chg_pct":  -1.44,
+                         "buy_lots":  45.1,
+                         "sell_lots":  71.5,
+                         "net_lots":  -26.3,
+                         "buy_amt_wan":  15417,
+                         "sell_amt_wan":  24406.3,
+                         "net_amt_wan":  -8989.3,
+                         "net_amt_yi":  -0.899,
+                         "streak":  -1,
                          "rank":  2,
                          "side":  "賣超",
                          "brokers":  {
-                                         "date":  "2026-12-29",
+                                         "date":  null,
                                          "top_buyers":  [
-                                                            {
-                                                                "broker":  "德信",
-                                                                "net_lots":  4763,
-                                                                "pct":  "70.86%"
-                                                            },
-                                                            {
-                                                                "broker":  "康和-台中",
-                                                                "net_lots":  100,
-                                                                "pct":  "1.49%"
-                                                            },
-                                                            {
-                                                                "broker":  "富邦-二林",
-                                                                "net_lots":  97,
-                                                                "pct":  "1.44%"
-                                                            }
+
                                                         ],
                                          "top_sellers":  [
-                                                             {
-                                                                 "broker":  "統一",
-                                                                 "net_lots":  -5011,
-                                                                 "pct":  "74.55%"
-                                                             },
-                                                             {
-                                                                 "broker":  "台新-台北",
-                                                                 "net_lots":  -457,
-                                                                 "pct":  "6.8%"
-                                                             },
-                                                             {
-                                                                 "broker":  "摩根大通",
-                                                                 "net_lots":  -142,
-                                                                 "pct":  "2.11%"
-                                                             }
+
                                                          ]
                                      }
                      },
                      {
-                         "id":  "2382",
-                         "name":  "廣達",
-                         "market":  "TWSE",
-                         "close":  292,
-                         "chg_pct":  -1.18,
-                         "buy_lots":  42.7,
-                         "sell_lots":  417,
-                         "net_lots":  -374.3,
-                         "buy_amt_wan":  1247.1,
-                         "sell_amt_wan":  12176.4,
-                         "net_amt_wan":  -10929.3,
-                         "net_amt_yi":  -1.093,
+                         "id":  "6488",
+                         "name":  "環球晶",
+                         "market":  "TPEx",
+                         "close":  571,
+                         "chg_pct":  -1.21,
+                         "buy_lots":  249.8,
+                         "sell_lots":  393.9,
+                         "net_lots":  -144.1,
+                         "buy_amt_wan":  14262.2,
+                         "sell_amt_wan":  22490.9,
+                         "net_amt_wan":  -8228.7,
+                         "net_amt_yi":  -0.823,
                          "streak":  -1,
                          "rank":  3,
                          "side":  "賣超",
                          "brokers":  {
-                                         "date":  "2026-12-29",
+                                         "date":  null,
                                          "top_buyers":  [
-                                                            {
-                                                                "broker":  "群益金鼎",
-                                                                "net_lots":  1434,
-                                                                "pct":  "16.32%"
-                                                            },
-                                                            {
-                                                                "broker":  "美林",
-                                                                "net_lots":  1030,
-                                                                "pct":  "11.72%"
-                                                            },
-                                                            {
-                                                                "broker":  "富邦證券",
-                                                                "net_lots":  720,
-                                                                "pct":  "8.19%"
-                                                            }
+
                                                         ],
                                          "top_sellers":  [
-                                                             {
-                                                                 "broker":  "凱基",
-                                                                 "net_lots":  -1884,
-                                                                 "pct":  "21.44%"
-                                                             },
-                                                             {
-                                                                 "broker":  "摩根大通",
-                                                                 "net_lots":  -437,
-                                                                 "pct":  "4.97%"
-                                                             },
-                                                             {
-                                                                 "broker":  "港商麥格理",
-                                                                 "net_lots":  -433,
-                                                                 "pct":  "4.93%"
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "id":  "3260",
-                         "name":  "威剛",
-                         "market":  "TPEx",
-                         "close":  313,
-                         "chg_pct":  -4.57,
-                         "buy_lots":  34.9,
-                         "sell_lots":  245.8,
-                         "net_lots":  -210.9,
-                         "buy_amt_wan":  1091.5,
-                         "sell_amt_wan":  7694.2,
-                         "net_amt_wan":  -6602.7,
-                         "net_amt_yi":  -0.66,
-                         "streak":  -7,
-                         "rank":  4,
-                         "side":  "賣超",
-                         "brokers":  {
-                                         "date":  "2026-12-29",
-                                         "top_buyers":  [
-                                                            {
-                                                                "broker":  "永豐金證券",
-                                                                "net_lots":  298,
-                                                                "pct":  "3.93%"
-                                                            },
-                                                            {
-                                                                "broker":  "國票證券",
-                                                                "net_lots":  224,
-                                                                "pct":  "2.95%"
-                                                            },
-                                                            {
-                                                                "broker":  "康和",
-                                                                "net_lots":  105,
-                                                                "pct":  "1.38%"
-                                                            }
-                                                        ],
-                                         "top_sellers":  [
-                                                             {
-                                                                 "broker":  "凱基",
-                                                                 "net_lots":  -1688,
-                                                                 "pct":  "22.24%"
-                                                             },
-                                                             {
-                                                                 "broker":  "永豐金-敦南",
-                                                                 "net_lots":  -449,
-                                                                 "pct":  "5.91%"
-                                                             },
-                                                             {
-                                                                 "broker":  "美林",
-                                                                 "net_lots":  -275,
-                                                                 "pct":  "3.62%"
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "id":  "3702",
-                         "name":  "大聯大",
-                         "market":  "TWSE",
-                         "close":  91.7,
-                         "chg_pct":  -3.78,
-                         "buy_lots":  42.3,
-                         "sell_lots":  755.6,
-                         "net_lots":  -713.4,
-                         "buy_amt_wan":  387.5,
-                         "sell_amt_wan":  6929.1,
-                         "net_amt_wan":  -6541.6,
-                         "net_amt_yi":  -0.654,
-                         "streak":  -4,
-                         "rank":  5,
-                         "side":  "賣超",
-                         "brokers":  {
-                                         "date":  "2026-12-29",
-                                         "top_buyers":  [
-                                                            {
-                                                                "broker":  "元大證券",
-                                                                "net_lots":  2428,
-                                                                "pct":  "13.34%"
-                                                            },
-                                                            {
-                                                                "broker":  "群益金鼎",
-                                                                "net_lots":  552,
-                                                                "pct":  "3.03%"
-                                                            },
-                                                            {
-                                                                "broker":  "兆豐證券",
-                                                                "net_lots":  484,
-                                                                "pct":  "2.66%"
-                                                            }
-                                                        ],
-                                         "top_sellers":  [
-                                                             {
-                                                                 "broker":  "美商高盛",
-                                                                 "net_lots":  -2655,
-                                                                 "pct":  "14.59%"
-                                                             },
-                                                             {
-                                                                 "broker":  "摩根大通",
-                                                                 "net_lots":  -1911,
-                                                                 "pct":  "10.5%"
-                                                             },
-                                                             {
-                                                                 "broker":  "新光",
-                                                                 "net_lots":  -1590,
-                                                                 "pct":  "8.74%"
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "id":  "3653",
-                         "name":  "健策",
-                         "market":  "TWSE",
-                         "close":  5515,
-                         "chg_pct":  7.71,
-                         "buy_lots":  41.2,
-                         "sell_lots":  50.5,
-                         "net_lots":  -9.3,
-                         "buy_amt_wan":  22725.1,
-                         "sell_amt_wan":  27856.3,
-                         "net_amt_wan":  -5131.2,
-                         "net_amt_yi":  -0.513,
-                         "streak":  -2,
-                         "rank":  6,
-                         "side":  "賣超",
-                         "brokers":  {
-                                         "date":  "2026-12-29",
-                                         "top_buyers":  [
-                                                            {
-                                                                "broker":  "凱基",
-                                                                "net_lots":  79,
-                                                                "pct":  "5.44%"
-                                                            },
-                                                            {
-                                                                "broker":  "富邦證券",
-                                                                "net_lots":  78,
-                                                                "pct":  "5.37%"
-                                                            },
-                                                            {
-                                                                "broker":  "(牛牛牛)亞證券",
-                                                                "net_lots":  53,
-                                                                "pct":  "3.65%"
-                                                            }
-                                                        ],
-                                         "top_sellers":  [
-                                                             {
-                                                                 "broker":  "新加坡商瑞銀",
-                                                                 "net_lots":  -121,
-                                                                 "pct":  "8.33%"
-                                                             },
-                                                             {
-                                                                 "broker":  "群益金鼎-大安",
-                                                                 "net_lots":  -47,
-                                                                 "pct":  "3.23%"
-                                                             },
-                                                             {
-                                                                 "broker":  "摩根大通",
-                                                                 "net_lots":  -46,
-                                                                 "pct":  "3.17%"
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "id":  "8299",
-                         "name":  "群聯",
-                         "market":  "TPEx",
-                         "close":  1785,
-                         "chg_pct":  8.18,
-                         "buy_lots":  181.8,
-                         "sell_lots":  208.5,
-                         "net_lots":  -26.7,
-                         "buy_amt_wan":  32455.9,
-                         "sell_amt_wan":  37224.7,
-                         "net_amt_wan":  -4768.8,
-                         "net_amt_yi":  -0.477,
-                         "streak":  -4,
-                         "rank":  7,
-                         "side":  "賣超",
-                         "brokers":  {
-                                         "date":  "2026-12-29",
-                                         "top_buyers":  [
-                                                            {
-                                                                "broker":  "富邦證券",
-                                                                "net_lots":  470,
-                                                                "pct":  "9.7%"
-                                                            },
-                                                            {
-                                                                "broker":  "群益金鼎",
-                                                                "net_lots":  469,
-                                                                "pct":  "9.68%"
-                                                            },
-                                                            {
-                                                                "broker":  "永豐金證券",
-                                                                "net_lots":  278,
-                                                                "pct":  "5.74%"
-                                                            }
-                                                        ],
-                                         "top_sellers":  [
-                                                             {
-                                                                 "broker":  "摩根大通",
-                                                                 "net_lots":  -113,
-                                                                 "pct":  "2.33%"
-                                                             },
-                                                             {
-                                                                 "broker":  "凱基-台北",
-                                                                 "net_lots":  -57,
-                                                                 "pct":  "1.18%"
-                                                             },
-                                                             {
-                                                                 "broker":  "新加坡商瑞銀",
-                                                                 "net_lots":  -51,
-                                                                 "pct":  "1.05%"
-                                                             }
-                                                         ]
-                                     }
-                     },
-                     {
-                         "id":  "5269",
-                         "name":  "祥碩",
-                         "market":  "TWSE",
-                         "close":  1210,
-                         "chg_pct":  -0.41,
-                         "buy_lots":  44.9,
-                         "sell_lots":  78.5,
-                         "net_lots":  -33.5,
-                         "buy_amt_wan":  5436.9,
-                         "sell_amt_wan":  9493.7,
-                         "net_amt_wan":  -4056.8,
-                         "net_amt_yi":  -0.406,
-                         "streak":  -6,
-                         "rank":  8,
-                         "side":  "賣超",
-                         "brokers":  {
-                                         "date":  "2026-12-29",
-                                         "top_buyers":  [
-                                                            {
-                                                                "broker":  "富邦-台北",
-                                                                "net_lots":  116,
-                                                                "pct":  "12.16%"
-                                                            },
-                                                            {
-                                                                "broker":  "永豐金證券",
-                                                                "net_lots":  34,
-                                                                "pct":  "3.56%"
-                                                            },
-                                                            {
-                                                                "broker":  "統一",
-                                                                "net_lots":  27,
-                                                                "pct":  "2.83%"
-                                                            }
-                                                        ],
-                                         "top_sellers":  [
-                                                             {
-                                                                 "broker":  "凱基",
-                                                                 "net_lots":  -143,
-                                                                 "pct":  "14.99%"
-                                                             },
-                                                             {
-                                                                 "broker":  "元大證券",
-                                                                 "net_lots":  -63,
-                                                                 "pct":  "6.6%"
-                                                             },
-                                                             {
-                                                                 "broker":  "兆豐-板橋",
-                                                                 "net_lots":  -25,
-                                                                 "pct":  "2.62%"
-                                                             }
+
                                                          ]
                                      }
                      },
@@ -1004,107 +370,181 @@ window.WARRANTS_DATA = {
                          "id":  "6669",
                          "name":  "緯穎",
                          "market":  "TWSE",
-                         "close":  1640,
-                         "chg_pct":  3.47,
-                         "buy_lots":  52.6,
-                         "sell_lots":  74.5,
-                         "net_lots":  -21.9,
-                         "buy_amt_wan":  8628,
-                         "sell_amt_wan":  12217.5,
-                         "net_amt_wan":  -3589.5,
-                         "net_amt_yi":  -0.359,
-                         "streak":  -5,
-                         "rank":  9,
+                         "close":  1650,
+                         "chg_pct":  0.61,
+                         "buy_lots":  17.3,
+                         "sell_lots":  63.4,
+                         "net_lots":  -46.1,
+                         "buy_amt_wan":  2850.5,
+                         "sell_amt_wan":  10453.2,
+                         "net_amt_wan":  -7602.7,
+                         "net_amt_yi":  -0.76,
+                         "streak":  -6,
+                         "rank":  4,
                          "side":  "賣超",
                          "brokers":  {
-                                         "date":  "2026-12-29",
+                                         "date":  null,
                                          "top_buyers":  [
-                                                            {
-                                                                "broker":  "元大證券",
-                                                                "net_lots":  418,
-                                                                "pct":  "18.18%"
-                                                            },
-                                                            {
-                                                                "broker":  "富邦證券",
-                                                                "net_lots":  84,
-                                                                "pct":  "3.65%"
-                                                            },
-                                                            {
-                                                                "broker":  "凱基-台北",
-                                                                "net_lots":  76,
-                                                                "pct":  "3.31%"
-                                                            }
+
                                                         ],
                                          "top_sellers":  [
-                                                             {
-                                                                 "broker":  "摩根大通",
-                                                                 "net_lots":  -257,
-                                                                 "pct":  "11.18%"
-                                                             },
-                                                             {
-                                                                 "broker":  "美商高盛",
-                                                                 "net_lots":  -98,
-                                                                 "pct":  "4.26%"
-                                                             },
-                                                             {
-                                                                 "broker":  "港商野村",
-                                                                 "net_lots":  -46,
-                                                                 "pct":  "2%"
-                                                             }
+
                                                          ]
                                      }
                      },
                      {
-                         "id":  "3529",
-                         "name":  "力旺",
+                         "id":  "2059",
+                         "name":  "川湖",
+                         "market":  "TWSE",
+                         "close":  6250,
+                         "chg_pct":  -3.18,
+                         "buy_lots":  4.9,
+                         "sell_lots":  16,
+                         "net_lots":  -11.1,
+                         "buy_amt_wan":  3071.2,
+                         "sell_amt_wan":  10028.1,
+                         "net_amt_wan":  -6956.9,
+                         "net_amt_yi":  -0.696,
+                         "streak":  -1,
+                         "rank":  5,
+                         "side":  "賣超",
+                         "brokers":  {
+                                         "date":  null,
+                                         "top_buyers":  [
+
+                                                        ],
+                                         "top_sellers":  [
+
+                                                         ]
+                                     }
+                     },
+                     {
+                         "id":  "3036",
+                         "name":  "文曄",
+                         "market":  "TWSE",
+                         "close":  207,
+                         "chg_pct":  -4.83,
+                         "buy_lots":  90.4,
+                         "sell_lots":  408.3,
+                         "net_lots":  -317.9,
+                         "buy_amt_wan":  1871.5,
+                         "sell_amt_wan":  8452.7,
+                         "net_amt_wan":  -6581.1,
+                         "net_amt_yi":  -0.658,
+                         "streak":  -7,
+                         "rank":  6,
+                         "side":  "賣超",
+                         "brokers":  {
+                                         "date":  null,
+                                         "top_buyers":  [
+
+                                                        ],
+                                         "top_sellers":  [
+
+                                                         ]
+                                     }
+                     },
+                     {
+                         "id":  "2395",
+                         "name":  "研華",
+                         "market":  "TWSE",
+                         "close":  805,
+                         "chg_pct":  -3.94,
+                         "buy_lots":  14.5,
+                         "sell_lots":  94.4,
+                         "net_lots":  -79.9,
+                         "buy_amt_wan":  1166.5,
+                         "sell_amt_wan":  7602.3,
+                         "net_amt_wan":  -6435.8,
+                         "net_amt_yi":  -0.644,
+                         "streak":  -1,
+                         "rank":  7,
+                         "side":  "賣超",
+                         "brokers":  {
+                                         "date":  null,
+                                         "top_buyers":  [
+
+                                                        ],
+                                         "top_sellers":  [
+
+                                                         ]
+                                     }
+                     },
+                     {
+                         "id":  "4919",
+                         "name":  "新唐",
+                         "market":  "TWSE",
+                         "close":  116,
+                         "chg_pct":  -3.73,
+                         "buy_lots":  44.2,
+                         "sell_lots":  579.6,
+                         "net_lots":  -535.4,
+                         "buy_amt_wan":  512.7,
+                         "sell_amt_wan":  6722.9,
+                         "net_amt_wan":  -6210.3,
+                         "net_amt_yi":  -0.621,
+                         "streak":  -1,
+                         "rank":  8,
+                         "side":  "賣超",
+                         "brokers":  {
+                                         "date":  null,
+                                         "top_buyers":  [
+
+                                                        ],
+                                         "top_sellers":  [
+
+                                                         ]
+                                     }
+                     },
+                     {
+                         "id":  "6223",
+                         "name":  "旺矽",
                          "market":  "TPEx",
-                         "close":  3985,
-                         "chg_pct":  4.18,
-                         "buy_lots":  30.9,
-                         "sell_lots":  39.5,
-                         "net_lots":  -8.6,
-                         "buy_amt_wan":  12300.1,
-                         "sell_amt_wan":  15741.5,
-                         "net_amt_wan":  -3441.4,
-                         "net_amt_yi":  -0.344,
+                         "close":  3060,
+                         "chg_pct":  -2.24,
+                         "buy_lots":  9.9,
+                         "sell_lots":  28.6,
+                         "net_lots":  -18.6,
+                         "buy_amt_wan":  3039.5,
+                         "sell_amt_wan":  8744,
+                         "net_amt_wan":  -5704.5,
+                         "net_amt_yi":  -0.57,
+                         "streak":  -1,
+                         "rank":  9,
+                         "side":  "賣超",
+                         "brokers":  {
+                                         "date":  null,
+                                         "top_buyers":  [
+
+                                                        ],
+                                         "top_sellers":  [
+
+                                                         ]
+                                     }
+                     },
+                     {
+                         "id":  "3037",
+                         "name":  "欣興",
+                         "market":  "TWSE",
+                         "close":  631,
+                         "chg_pct":  3.78,
+                         "buy_lots":  195.2,
+                         "sell_lots":  284,
+                         "net_lots":  -88.8,
+                         "buy_amt_wan":  12315.4,
+                         "sell_amt_wan":  17921.2,
+                         "net_amt_wan":  -5605.8,
+                         "net_amt_yi":  -0.561,
                          "streak":  -1,
                          "rank":  10,
                          "side":  "賣超",
                          "brokers":  {
-                                         "date":  "2026-12-29",
+                                         "date":  null,
                                          "top_buyers":  [
-                                                            {
-                                                                "broker":  "元大證券",
-                                                                "net_lots":  141,
-                                                                "pct":  "6.68%"
-                                                            },
-                                                            {
-                                                                "broker":  "富邦證券",
-                                                                "net_lots":  83,
-                                                                "pct":  "3.93%"
-                                                            },
-                                                            {
-                                                                "broker":  "(牛牛牛)亞證券",
-                                                                "net_lots":  61,
-                                                                "pct":  "2.89%"
-                                                            }
+
                                                         ],
                                          "top_sellers":  [
-                                                             {
-                                                                 "broker":  "美商高盛",
-                                                                 "net_lots":  -154,
-                                                                 "pct":  "7.3%"
-                                                             },
-                                                             {
-                                                                 "broker":  "台灣摩根士丹利",
-                                                                 "net_lots":  -60,
-                                                                 "pct":  "2.84%"
-                                                             },
-                                                             {
-                                                                 "broker":  "台新-台北",
-                                                                 "net_lots":  -31,
-                                                                 "pct":  "1.47%"
-                                                             }
+
                                                          ]
                                      }
                      }
@@ -1115,29 +555,29 @@ window.WARRANTS_DATA = {
                             "id":  "2330",
                             "name":  "台積電",
                             "market":  "TWSE",
-                            "close":  2140,
-                            "chg_pct":  0.94,
+                            "close":  2175,
+                            "chg_pct":  1.64,
                             "streak":  7,
-                            "today_lots":  279.1,
-                            "today_wan":  59726.1,
-                            "today_yi":  5.973,
-                            "sum3d_lots":  785.9,
-                            "sum3d_wan":  168184.7,
-                            "sum3d_yi":  16.818,
+                            "today_lots":  125.4,
+                            "today_wan":  27268.4,
+                            "today_yi":  2.727,
+                            "sum3d_lots":  511.9,
+                            "sum3d_wan":  111347.2,
+                            "sum3d_yi":  11.135,
                             "detail_3d":  [
-                                              399.3,
                                               107.5,
-                                              279.1
+                                              279.1,
+                                              125.4
                                           ],
-                            "sum5d_lots":  2104.7,
-                            "sum5d_wan":  450406.4,
-                            "sum5d_yi":  45.041,
+                            "sum5d_lots":  1647.4,
+                            "sum5d_wan":  358301.7,
+                            "sum5d_yi":  35.83,
                             "detail_5d":  [
-                                              582.7,
                                               736.1,
                                               399.3,
                                               107.5,
-                                              279.1
+                                              279.1,
+                                              125.4
                                           ]
                         },
                         {
@@ -1145,59 +585,59 @@ window.WARRANTS_DATA = {
                             "id":  "1303",
                             "name":  "南亞",
                             "market":  "TWSE",
-                            "close":  190,
-                            "chg_pct":  5.26,
-                            "streak":  6,
-                            "today_lots":  2163.9,
-                            "today_wan":  41113.5,
-                            "today_yi":  4.111,
-                            "sum3d_lots":  3237.5,
-                            "sum3d_wan":  61511.8,
-                            "sum3d_yi":  6.151,
+                            "close":  194,
+                            "chg_pct":  2.11,
+                            "streak":  7,
+                            "today_lots":  564.5,
+                            "today_wan":  10952.1,
+                            "today_yi":  1.095,
+                            "sum3d_lots":  2800.7,
+                            "sum3d_wan":  54332.7,
+                            "sum3d_yi":  5.433,
                             "detail_3d":  [
-                                              1001.3,
                                               72.2,
-                                              2163.9
+                                              2163.9,
+                                              564.5
                                           ],
-                            "sum5d_lots":  4418.4,
-                            "sum5d_wan":  83949.5,
-                            "sum5d_yi":  8.395,
+                            "sum5d_lots":  4430.3,
+                            "sum5d_wan":  85947.4,
+                            "sum5d_yi":  8.595,
                             "detail_5d":  [
-                                              552.7,
                                               628.3,
                                               1001.3,
                                               72.2,
-                                              2163.9
+                                              2163.9,
+                                              564.5
                                           ]
                         },
                         {
                             "rank":  3,
-                            "id":  "2383",
-                            "name":  "台光電",
+                            "id":  "2344",
+                            "name":  "華邦電",
                             "market":  "TWSE",
-                            "close":  3465,
-                            "chg_pct":  8.79,
-                            "streak":  3,
-                            "today_lots":  72.4,
-                            "today_wan":  25089.4,
-                            "today_yi":  2.509,
-                            "sum3d_lots":  136.7,
-                            "sum3d_wan":  47375.2,
-                            "sum3d_yi":  4.738,
+                            "close":  101.5,
+                            "chg_pct":  0,
+                            "streak":  4,
+                            "today_lots":  277.6,
+                            "today_wan":  2817.5,
+                            "today_yi":  0.282,
+                            "sum3d_lots":  3254.3,
+                            "sum3d_wan":  33031,
+                            "sum3d_yi":  3.303,
                             "detail_3d":  [
-                                              30.2,
-                                              34.1,
-                                              72.4
+                                              1034.8,
+                                              1941.9,
+                                              277.6
                                           ],
-                            "sum5d_lots":  155.6,
-                            "sum5d_wan":  53898.1,
-                            "sum5d_yi":  5.39,
+                            "sum5d_lots":  3016.1,
+                            "sum5d_wan":  30613.3,
+                            "sum5d_yi":  3.061,
                             "detail_5d":  [
-                                              28.2,
-                                              -9.3,
-                                              30.2,
-                                              34.1,
-                                              72.4
+                                              -475.7,
+                                              237.5,
+                                              1034.8,
+                                              1941.9,
+                                              277.6
                                           ]
                         },
                         {
@@ -1205,89 +645,89 @@ window.WARRANTS_DATA = {
                             "id":  "2317",
                             "name":  "鴻海",
                             "market":  "TWSE",
-                            "close":  229,
-                            "chg_pct":  2.69,
+                            "close":  225.5,
+                            "chg_pct":  -1.53,
                             "streak":  7,
-                            "today_lots":  892.6,
-                            "today_wan":  20440,
-                            "today_yi":  2.044,
-                            "sum3d_lots":  1537.4,
-                            "sum3d_wan":  35206.4,
-                            "sum3d_yi":  3.521,
+                            "today_lots":  70.8,
+                            "today_wan":  1595.9,
+                            "today_yi":  0.16,
+                            "sum3d_lots":  1174.5,
+                            "sum3d_wan":  26484.5,
+                            "sum3d_yi":  2.648,
                             "detail_3d":  [
-                                              433.7,
                                               211.1,
-                                              892.6
+                                              892.6,
+                                              70.8
                                           ],
-                            "sum5d_lots":  2153.6,
-                            "sum5d_wan":  49318.3,
-                            "sum5d_yi":  4.932,
+                            "sum5d_lots":  2049.1,
+                            "sum5d_wan":  46207.1,
+                            "sum5d_yi":  4.621,
                             "detail_5d":  [
-                                              175.3,
                                               440.9,
                                               433.7,
                                               211.1,
-                                              892.6
+                                              892.6,
+                                              70.8
                                           ]
                         },
                         {
                             "rank":  5,
-                            "id":  "2344",
-                            "name":  "華邦電",
+                            "id":  "2327",
+                            "name":  "國巨*",
                             "market":  "TWSE",
-                            "close":  101.5,
-                            "chg_pct":  5.18,
-                            "streak":  3,
-                            "today_lots":  1941.9,
-                            "today_wan":  19710.1,
-                            "today_yi":  1.971,
-                            "sum3d_lots":  3214.2,
-                            "sum3d_wan":  32624.5,
-                            "sum3d_yi":  3.262,
+                            "close":  338.5,
+                            "chg_pct":  -0.73,
+                            "streak":  4,
+                            "today_lots":  43.4,
+                            "today_wan":  1470.6,
+                            "today_yi":  0.147,
+                            "sum3d_lots":  768,
+                            "sum3d_wan":  25998,
+                            "sum3d_yi":  2.6,
                             "detail_3d":  [
-                                              237.5,
-                                              1034.8,
-                                              1941.9
+                                              213.4,
+                                              511.2,
+                                              43.4
                                           ],
-                            "sum5d_lots":  3701.4,
-                            "sum5d_wan":  37569.5,
-                            "sum5d_yi":  3.757,
+                            "sum5d_lots":  694.3,
+                            "sum5d_wan":  23500.4,
+                            "sum5d_yi":  2.35,
                             "detail_5d":  [
-                                              962.9,
-                                              -475.7,
-                                              237.5,
-                                              1034.8,
-                                              1941.9
+                                              -98.3,
+                                              24.6,
+                                              213.4,
+                                              511.2,
+                                              43.4
                                           ]
                         },
                         {
                             "rank":  6,
-                            "id":  "2049",
-                            "name":  "上銀",
+                            "id":  "3711",
+                            "name":  "日月光投控",
                             "market":  "TWSE",
-                            "close":  398,
-                            "chg_pct":  3.51,
+                            "close":  514,
+                            "chg_pct":  -1.15,
                             "streak":  3,
-                            "today_lots":  190.6,
-                            "today_wan":  7585.4,
-                            "today_yi":  0.759,
-                            "sum3d_lots":  801.4,
-                            "sum3d_wan":  31895.5,
-                            "sum3d_yi":  3.19,
+                            "today_lots":  228.8,
+                            "today_wan":  11759,
+                            "today_yi":  1.176,
+                            "sum3d_lots":  453.1,
+                            "sum3d_wan":  23290.7,
+                            "sum3d_yi":  2.329,
                             "detail_3d":  [
-                                              392.8,
-                                              218,
-                                              190.6
+                                              1.9,
+                                              222.4,
+                                              228.8
                                           ],
-                            "sum5d_lots":  736.4,
-                            "sum5d_wan":  29307,
-                            "sum5d_yi":  2.931,
+                            "sum5d_lots":  326,
+                            "sum5d_wan":  16754,
+                            "sum5d_yi":  1.675,
                             "detail_5d":  [
-                                              230.9,
-                                              -295.9,
-                                              392.8,
-                                              218,
-                                              190.6
+                                              40.2,
+                                              -167.4,
+                                              1.9,
+                                              222.4,
+                                              228.8
                                           ]
                         },
                         {
@@ -1295,119 +735,119 @@ window.WARRANTS_DATA = {
                             "id":  "2303",
                             "name":  "聯電",
                             "market":  "TWSE",
-                            "close":  84.8,
-                            "chg_pct":  3.92,
-                            "streak":  6,
-                            "today_lots":  2143.7,
-                            "today_wan":  18178.5,
-                            "today_yi":  1.818,
-                            "sum3d_lots":  3049.4,
-                            "sum3d_wan":  25858.6,
-                            "sum3d_yi":  2.586,
+                            "close":  84,
+                            "chg_pct":  -0.94,
+                            "streak":  7,
+                            "today_lots":  80.9,
+                            "today_wan":  679.9,
+                            "today_yi":  0.068,
+                            "sum3d_lots":  2703.8,
+                            "sum3d_wan":  22712,
+                            "sum3d_yi":  2.271,
                             "detail_3d":  [
-                                              426.5,
                                               479.2,
-                                              2143.7
+                                              2143.7,
+                                              80.9
                                           ],
-                            "sum5d_lots":  3560.1,
-                            "sum5d_wan":  30189.8,
-                            "sum5d_yi":  3.019,
+                            "sum5d_lots":  3573.3,
+                            "sum5d_wan":  30015.7,
+                            "sum5d_yi":  3.002,
                             "detail_5d":  [
-                                              67.8,
                                               443,
                                               426.5,
                                               479.2,
-                                              2143.7
+                                              2143.7,
+                                              80.9
                                           ]
                         },
                         {
                             "rank":  8,
-                            "id":  "2327",
-                            "name":  "國巨*",
+                            "id":  "6285",
+                            "name":  "啟碁",
                             "market":  "TWSE",
-                            "close":  341,
-                            "chg_pct":  4.28,
+                            "close":  271.5,
+                            "chg_pct":  2.45,
                             "streak":  3,
-                            "today_lots":  511.2,
-                            "today_wan":  17430.8,
-                            "today_yi":  1.743,
-                            "sum3d_lots":  749.2,
-                            "sum3d_wan":  25546.2,
-                            "sum3d_yi":  2.555,
+                            "today_lots":  256.7,
+                            "today_wan":  6968.3,
+                            "today_yi":  0.697,
+                            "sum3d_lots":  686.8,
+                            "sum3d_wan":  18646.2,
+                            "sum3d_yi":  1.865,
                             "detail_3d":  [
-                                              24.6,
-                                              213.4,
-                                              511.2
+                                              236.9,
+                                              193.2,
+                                              256.7
                                           ],
-                            "sum5d_lots":  520.8,
-                            "sum5d_wan":  17758,
-                            "sum5d_yi":  1.776,
+                            "sum5d_lots":  -498.9,
+                            "sum5d_wan":  -13544.1,
+                            "sum5d_yi":  -1.354,
                             "detail_5d":  [
-                                              -130,
-                                              -98.3,
-                                              24.6,
-                                              213.4,
-                                              511.2
+                                              -659.1,
+                                              -526.5,
+                                              236.9,
+                                              193.2,
+                                              256.7
                                           ]
                         },
                         {
                             "rank":  9,
-                            "id":  "2379",
-                            "name":  "瑞昱",
+                            "id":  "2368",
+                            "name":  "金像電",
                             "market":  "TWSE",
-                            "close":  910,
-                            "chg_pct":  2.25,
-                            "streak":  3,
-                            "today_lots":  124,
-                            "today_wan":  11287.5,
-                            "today_yi":  1.129,
-                            "sum3d_lots":  237,
-                            "sum3d_wan":  21568,
-                            "sum3d_yi":  2.157,
+                            "close":  622,
+                            "chg_pct":  -2.66,
+                            "streak":  5,
+                            "today_lots":  23.7,
+                            "today_wan":  1473.2,
+                            "today_yi":  0.147,
+                            "sum3d_lots":  299.4,
+                            "sum3d_wan":  18623.8,
+                            "sum3d_yi":  1.862,
                             "detail_3d":  [
-                                              95.8,
-                                              17.1,
-                                              124
+                                              224.9,
+                                              50.8,
+                                              23.7
                                           ],
-                            "sum5d_lots":  235.1,
-                            "sum5d_wan":  21398.2,
-                            "sum5d_yi":  2.14,
+                            "sum5d_lots":  535.6,
+                            "sum5d_wan":  33317.4,
+                            "sum5d_yi":  3.332,
                             "detail_5d":  [
-                                              -1.6,
-                                              -0.2,
-                                              95.8,
-                                              17.1,
-                                              124
+                                              232.1,
+                                              4.1,
+                                              224.9,
+                                              50.8,
+                                              23.7
                                           ]
                         },
                         {
                             "rank":  10,
-                            "id":  "2368",
-                            "name":  "金像電",
+                            "id":  "2603",
+                            "name":  "長榮",
                             "market":  "TWSE",
-                            "close":  639,
-                            "chg_pct":  5.97,
-                            "streak":  4,
-                            "today_lots":  50.8,
-                            "today_wan":  3248,
-                            "today_yi":  0.325,
-                            "sum3d_lots":  279.8,
-                            "sum3d_wan":  17880.5,
-                            "sum3d_yi":  1.788,
+                            "close":  269.5,
+                            "chg_pct":  3.26,
+                            "streak":  5,
+                            "today_lots":  365.5,
+                            "today_wan":  9848.9,
+                            "today_yi":  0.985,
+                            "sum3d_lots":  597.7,
+                            "sum3d_wan":  16106.9,
+                            "sum3d_yi":  1.611,
                             "detail_3d":  [
-                                              4.1,
-                                              224.9,
-                                              50.8
+                                              108.8,
+                                              123.4,
+                                              365.5
                                           ],
-                            "sum5d_lots":  353.8,
-                            "sum5d_wan":  22606.7,
-                            "sum5d_yi":  2.261,
+                            "sum5d_lots":  833.7,
+                            "sum5d_wan":  22468.4,
+                            "sum5d_yi":  2.247,
                             "detail_5d":  [
-                                              -158.2,
-                                              232.1,
-                                              4.1,
-                                              224.9,
-                                              50.8
+                                              151.6,
+                                              84.5,
+                                              108.8,
+                                              123.4,
+                                              365.5
                                           ]
                         }
                     ],
@@ -1417,239 +857,239 @@ window.WARRANTS_DATA = {
                              "id":  "3036",
                              "name":  "文曄",
                              "market":  "TWSE",
-                             "close":  217.5,
-                             "chg_pct":  -2.9,
+                             "close":  207,
+                             "chg_pct":  -4.83,
                              "streak":  -7,
-                             "today_lots":  -924.2,
-                             "today_wan":  -20101.9,
-                             "today_yi":  -2.01,
-                             "sum3d_lots":  -2889.4,
-                             "sum3d_wan":  -62845.5,
-                             "sum3d_yi":  -6.285,
+                             "today_lots":  -317.9,
+                             "today_wan":  -6581.1,
+                             "today_yi":  -0.658,
+                             "sum3d_lots":  -2685.3,
+                             "sum3d_wan":  -55586.4,
+                             "sum3d_yi":  -5.559,
                              "detail_3d":  [
-                                               -522,
                                                -1443.2,
-                                               -924.2
+                                               -924.2,
+                                               -317.9
                                            ],
-                             "sum5d_lots":  -3349.2,
-                             "sum5d_wan":  -72845.3,
-                             "sum5d_yi":  -7.285,
+                             "sum5d_lots":  -3530.1,
+                             "sum5d_wan":  -73073.7,
+                             "sum5d_yi":  -7.307,
                              "detail_5d":  [
-                                               -137,
                                                -322.8,
                                                -522,
                                                -1443.2,
-                                               -924.2
+                                               -924.2,
+                                               -317.9
                                            ]
                          },
                          {
                              "rank":  2,
-                             "id":  "6669",
-                             "name":  "緯穎",
+                             "id":  "6949",
+                             "name":  "沛爾*-創",
                              "market":  "TWSE",
-                             "close":  1640,
-                             "chg_pct":  3.47,
-                             "streak":  -5,
-                             "today_lots":  -21.9,
-                             "today_wan":  -3589.5,
-                             "today_yi":  -0.359,
-                             "sum3d_lots":  -241.8,
-                             "sum3d_wan":  -39652.4,
-                             "sum3d_yi":  -3.965,
+                             "close":  37.15,
+                             "chg_pct":  0.54,
+                             "streak":  -7,
+                             "today_lots":  -269.2,
+                             "today_wan":  -1000.1,
+                             "today_yi":  -0.1,
+                             "sum3d_lots":  -9825.6,
+                             "sum3d_wan":  -36502.1,
+                             "sum3d_yi":  -3.65,
                              "detail_3d":  [
-                                               -101.6,
-                                               -118.3,
-                                               -21.9
+                                               -4962.6,
+                                               -4593.8,
+                                               -269.2
                                            ],
-                             "sum5d_lots":  -325.4,
-                             "sum5d_wan":  -53372.8,
-                             "sum5d_yi":  -5.337,
+                             "sum5d_lots":  -10908.6,
+                             "sum5d_wan":  -40525.5,
+                             "sum5d_yi":  -4.053,
                              "detail_5d":  [
-                                               -54.3,
-                                               -29.4,
-                                               -101.6,
-                                               -118.3,
-                                               -21.9
+                                               -5,
+                                               -1078,
+                                               -4962.6,
+                                               -4593.8,
+                                               -269.2
                                            ]
                          },
                          {
                              "rank":  3,
-                             "id":  "6949",
-                             "name":  "沛爾*-創",
+                             "id":  "6669",
+                             "name":  "緯穎",
                              "market":  "TWSE",
-                             "close":  36.95,
-                             "chg_pct":  1.65,
-                             "streak":  -7,
-                             "today_lots":  -4593.8,
-                             "today_wan":  -16974.1,
-                             "today_yi":  -1.697,
-                             "sum3d_lots":  -10634.4,
-                             "sum3d_wan":  -39294.1,
-                             "sum3d_yi":  -3.929,
+                             "close":  1650,
+                             "chg_pct":  0.61,
+                             "streak":  -6,
+                             "today_lots":  -46.1,
+                             "today_wan":  -7602.7,
+                             "today_yi":  -0.76,
+                             "sum3d_lots":  -186.3,
+                             "sum3d_wan":  -30731.7,
+                             "sum3d_yi":  -3.073,
                              "detail_3d":  [
-                                               -1078,
-                                               -4962.6,
-                                               -4593.8
+                                               -118.3,
+                                               -21.9,
+                                               -46.1
                                            ],
-                             "sum5d_lots":  -10814,
-                             "sum5d_wan":  -39957.8,
-                             "sum5d_yi":  -3.996,
+                             "sum5d_lots":  -317.3,
+                             "sum5d_wan":  -52347.1,
+                             "sum5d_yi":  -5.235,
                              "detail_5d":  [
-                                               -174.6,
-                                               -5,
-                                               -1078,
-                                               -4962.6,
-                                               -4593.8
+                                               -29.4,
+                                               -101.6,
+                                               -118.3,
+                                               -21.9,
+                                               -46.1
                                            ]
                          },
                          {
                              "rank":  4,
-                             "id":  "5269",
-                             "name":  "祥碩",
+                             "id":  "3653",
+                             "name":  "健策",
                              "market":  "TWSE",
-                             "close":  1210,
-                             "chg_pct":  -0.41,
-                             "streak":  -6,
-                             "today_lots":  -33.5,
-                             "today_wan":  -4056.8,
-                             "today_yi":  -0.406,
-                             "sum3d_lots":  -251,
-                             "sum3d_wan":  -30367.1,
-                             "sum3d_yi":  -3.037,
+                             "close":  5570,
+                             "chg_pct":  1,
+                             "streak":  -3,
+                             "today_lots":  -8.3,
+                             "today_wan":  -4613.1,
+                             "today_yi":  -0.461,
+                             "sum3d_lots":  -34.8,
+                             "sum3d_wan":  -19359.1,
+                             "sum3d_yi":  -1.936,
                              "detail_3d":  [
-                                               -148.3,
-                                               -69.1,
-                                               -33.5
+                                               -17.2,
+                                               -9.3,
+                                               -8.3
                                            ],
-                             "sum5d_lots":  -392.4,
-                             "sum5d_wan":  -47477.1,
-                             "sum5d_yi":  -4.748,
+                             "sum5d_lots":  -40.1,
+                             "sum5d_wan":  -22331.8,
+                             "sum5d_yi":  -2.233,
                              "detail_5d":  [
-                                               -46.9,
-                                               -94.5,
-                                               -148.3,
-                                               -69.1,
-                                               -33.5
+                                               -19.8,
+                                               14.5,
+                                               -17.2,
+                                               -9.3,
+                                               -8.3
                                            ]
                          },
                          {
                              "rank":  5,
-                             "id":  "8299",
-                             "name":  "群聯",
-                             "market":  "TPEx",
-                             "close":  1785,
-                             "chg_pct":  8.18,
-                             "streak":  -4,
-                             "today_lots":  -26.7,
-                             "today_wan":  -4768.8,
-                             "today_yi":  -0.477,
-                             "sum3d_lots":  -164.5,
-                             "sum3d_wan":  -29363.6,
-                             "sum3d_yi":  -2.936,
+                             "id":  "3702",
+                             "name":  "大聯大",
+                             "market":  "TWSE",
+                             "close":  88.6,
+                             "chg_pct":  -3.38,
+                             "streak":  -5,
+                             "today_lots":  -13.8,
+                             "today_wan":  -122.1,
+                             "today_yi":  -0.012,
+                             "sum3d_lots":  -1849.1,
+                             "sum3d_wan":  -16383.5,
+                             "sum3d_yi":  -1.638,
                              "detail_3d":  [
-                                               -49.4,
-                                               -88.4,
-                                               -26.7
+                                               -1122,
+                                               -713.4,
+                                               -13.8
                                            ],
-                             "sum5d_lots":  -243.6,
-                             "sum5d_wan":  -43490.1,
-                             "sum5d_yi":  -4.349,
+                             "sum5d_lots":  -2351.6,
+                             "sum5d_wan":  -20835.1,
+                             "sum5d_yi":  -2.084,
                              "detail_5d":  [
-                                               34.1,
-                                               -113.2,
-                                               -49.4,
-                                               -88.4,
-                                               -26.7
+                                               -195.2,
+                                               -307.3,
+                                               -1122,
+                                               -713.4,
+                                               -13.8
                                            ]
                          },
                          {
                              "rank":  6,
-                             "id":  "3260",
-                             "name":  "威剛",
-                             "market":  "TPEx",
-                             "close":  313,
-                             "chg_pct":  -4.57,
+                             "id":  "5269",
+                             "name":  "祥碩",
+                             "market":  "TWSE",
+                             "close":  1180,
+                             "chg_pct":  -2.48,
                              "streak":  -7,
-                             "today_lots":  -210.9,
-                             "today_wan":  -6602.7,
-                             "today_yi":  -0.66,
-                             "sum3d_lots":  -783,
-                             "sum3d_wan":  -24508.7,
-                             "sum3d_yi":  -2.451,
+                             "today_lots":  -23.1,
+                             "today_wan":  -2729.2,
+                             "today_yi":  -0.273,
+                             "sum3d_lots":  -125.8,
+                             "sum3d_wan":  -14840.5,
+                             "sum3d_yi":  -1.484,
                              "detail_3d":  [
-                                               -412.8,
-                                               -159.3,
-                                               -210.9
+                                               -69.1,
+                                               -33.5,
+                                               -23.1
                                            ],
-                             "sum5d_lots":  -1538.8,
-                             "sum5d_wan":  -48165.6,
-                             "sum5d_yi":  -4.817,
+                             "sum5d_lots":  -368.6,
+                             "sum5d_wan":  -43495,
+                             "sum5d_yi":  -4.35,
                              "detail_5d":  [
-                                               -573.9,
-                                               -181.9,
-                                               -412.8,
-                                               -159.3,
-                                               -210.9
+                                               -94.5,
+                                               -148.3,
+                                               -69.1,
+                                               -33.5,
+                                               -23.1
                                            ]
                          },
                          {
                              "rank":  7,
-                             "id":  "3702",
-                             "name":  "大聯大",
-                             "market":  "TWSE",
-                             "close":  91.7,
-                             "chg_pct":  -3.78,
-                             "streak":  -4,
-                             "today_lots":  -713.4,
-                             "today_wan":  -6541.6,
-                             "today_yi":  -0.654,
-                             "sum3d_lots":  -2142.7,
-                             "sum3d_wan":  -19648.2,
-                             "sum3d_yi":  -1.965,
+                             "id":  "3260",
+                             "name":  "威剛",
+                             "market":  "TPEx",
+                             "close":  302,
+                             "chg_pct":  -3.51,
+                             "streak":  -7,
+                             "today_lots":  -72.5,
+                             "today_wan":  -2190.8,
+                             "today_yi":  -0.219,
+                             "sum3d_lots":  -442.8,
+                             "sum3d_wan":  -13373,
+                             "sum3d_yi":  -1.337,
                              "detail_3d":  [
-                                               -307.3,
-                                               -1122,
-                                               -713.4
+                                               -159.3,
+                                               -210.9,
+                                               -72.5
                                            ],
-                             "sum5d_lots":  -2326.7,
-                             "sum5d_wan":  -21335.5,
-                             "sum5d_yi":  -2.134,
+                             "sum5d_lots":  -1037.4,
+                             "sum5d_wan":  -31330.8,
+                             "sum5d_yi":  -3.133,
                              "detail_5d":  [
-                                               11.2,
-                                               -195.2,
-                                               -307.3,
-                                               -1122,
-                                               -713.4
+                                               -181.9,
+                                               -412.8,
+                                               -159.3,
+                                               -210.9,
+                                               -72.5
                                            ]
                          },
                          {
                              "rank":  8,
-                             "id":  "2548",
-                             "name":  "華固",
+                             "id":  "2316",
+                             "name":  "楠梓電",
                              "market":  "TWSE",
-                             "close":  110,
-                             "chg_pct":  0,
-                             "streak":  -6,
-                             "today_lots":  -131.2,
-                             "today_wan":  -1442.7,
-                             "today_yi":  -0.144,
-                             "sum3d_lots":  -513,
-                             "sum3d_wan":  -5642.7,
-                             "sum3d_yi":  -0.564,
+                             "close":  142.5,
+                             "chg_pct":  -7.47,
+                             "streak":  -3,
+                             "today_lots":  -169,
+                             "today_wan":  -2407.7,
+                             "today_yi":  -0.241,
+                             "sum3d_lots":  -217.1,
+                             "sum3d_wan":  -3093.3,
+                             "sum3d_yi":  -0.309,
                              "detail_3d":  [
-                                               -223.1,
-                                               -158.8,
-                                               -131.2
+                                               -6.1,
+                                               -42,
+                                               -169
                                            ],
-                             "sum5d_lots":  -620.9,
-                             "sum5d_wan":  -6830.1,
-                             "sum5d_yi":  -0.683,
+                             "sum5d_lots":  -137.1,
+                             "sum5d_wan":  -1953.8,
+                             "sum5d_yi":  -0.195,
                              "detail_5d":  [
-                                               -19.7,
-                                               -88.2,
-                                               -223.1,
-                                               -158.8,
-                                               -131.2
+                                               46.8,
+                                               33.2,
+                                               -6.1,
+                                               -42,
+                                               -169
                                            ]
                          },
                          {
@@ -1657,29 +1097,29 @@ window.WARRANTS_DATA = {
                              "id":  "4916",
                              "name":  "事欣科",
                              "market":  "TWSE",
-                             "close":  94.9,
-                             "chg_pct":  0.85,
-                             "streak":  -4,
-                             "today_lots":  0,
-                             "today_wan":  -0.2,
-                             "today_yi":  0,
-                             "sum3d_lots":  -282.8,
-                             "sum3d_wan":  -2683.5,
-                             "sum3d_yi":  -0.268,
+                             "close":  94.7,
+                             "chg_pct":  -0.21,
+                             "streak":  -5,
+                             "today_lots":  -10.9,
+                             "today_wan":  -103.1,
+                             "today_yi":  -0.01,
+                             "sum3d_lots":  -236.4,
+                             "sum3d_wan":  -2238.8,
+                             "sum3d_yi":  -0.224,
                              "detail_3d":  [
-                                               -57.3,
                                                -225.5,
-                                               0
+                                               0,
+                                               -10.9
                                            ],
-                             "sum5d_lots":  -268.8,
-                             "sum5d_wan":  -2550.9,
-                             "sum5d_yi":  -0.255,
+                             "sum5d_lots":  -350.1,
+                             "sum5d_wan":  -3315.2,
+                             "sum5d_yi":  -0.332,
                              "detail_5d":  [
-                                               70.4,
                                                -56.4,
                                                -57.3,
                                                -225.5,
-                                               0
+                                               0,
+                                               -10.9
                                            ]
                          },
                          {
@@ -1687,29 +1127,29 @@ window.WARRANTS_DATA = {
                              "id":  "7750",
                              "name":  "新代",
                              "market":  "TWSE",
-                             "close":  1605,
-                             "chg_pct":  4.56,
-                             "streak":  -4,
-                             "today_lots":  -1.3,
-                             "today_wan":  -208.3,
-                             "today_yi":  -0.021,
-                             "sum3d_lots":  -11,
-                             "sum3d_wan":  -1764.7,
-                             "sum3d_yi":  -0.176,
+                             "close":  1555,
+                             "chg_pct":  -3.12,
+                             "streak":  -5,
+                             "today_lots":  -6.4,
+                             "today_wan":  -993.2,
+                             "today_yi":  -0.099,
+                             "sum3d_lots":  -11.9,
+                             "sum3d_wan":  -1857,
+                             "sum3d_yi":  -0.186,
                              "detail_3d":  [
-                                               -5.4,
                                                -4.3,
-                                               -1.3
+                                               -1.3,
+                                               -6.4
                                            ],
-                             "sum5d_lots":  -5.8,
-                             "sum5d_wan":  -923,
-                             "sum5d_yi":  -0.092,
+                             "sum5d_lots":  -23,
+                             "sum5d_wan":  -3577,
+                             "sum5d_yi":  -0.358,
                              "detail_5d":  [
-                                               10.9,
                                                -5.6,
                                                -5.4,
                                                -4.3,
-                                               -1.3
+                                               -1.3,
+                                               -6.4
                                            ]
                          }
                      ],
@@ -1719,29 +1159,29 @@ window.WARRANTS_DATA = {
                             "id":  "2330",
                             "name":  "台積電",
                             "market":  "TWSE",
-                            "close":  2140,
-                            "chg_pct":  0.94,
+                            "close":  2175,
+                            "chg_pct":  1.64,
                             "streak":  7,
-                            "today_lots":  279.1,
-                            "today_wan":  59726.1,
-                            "today_yi":  5.973,
-                            "sum3d_lots":  785.9,
-                            "sum3d_wan":  168184.7,
-                            "sum3d_yi":  16.818,
+                            "today_lots":  125.4,
+                            "today_wan":  27268.4,
+                            "today_yi":  2.727,
+                            "sum3d_lots":  511.9,
+                            "sum3d_wan":  111347.2,
+                            "sum3d_yi":  11.135,
                             "detail_3d":  [
-                                              399.3,
                                               107.5,
-                                              279.1
+                                              279.1,
+                                              125.4
                                           ],
-                            "sum5d_lots":  2104.7,
-                            "sum5d_wan":  450406.4,
-                            "sum5d_yi":  45.041,
+                            "sum5d_lots":  1647.4,
+                            "sum5d_wan":  358301.7,
+                            "sum5d_yi":  35.83,
                             "detail_5d":  [
-                                              582.7,
                                               736.1,
                                               399.3,
                                               107.5,
-                                              279.1
+                                              279.1,
+                                              125.4
                                           ]
                         },
                         {
@@ -1749,29 +1189,29 @@ window.WARRANTS_DATA = {
                             "id":  "1303",
                             "name":  "南亞",
                             "market":  "TWSE",
-                            "close":  190,
-                            "chg_pct":  5.26,
-                            "streak":  6,
-                            "today_lots":  2163.9,
-                            "today_wan":  41113.5,
-                            "today_yi":  4.111,
-                            "sum3d_lots":  3237.5,
-                            "sum3d_wan":  61511.8,
-                            "sum3d_yi":  6.151,
+                            "close":  194,
+                            "chg_pct":  2.11,
+                            "streak":  7,
+                            "today_lots":  564.5,
+                            "today_wan":  10952.1,
+                            "today_yi":  1.095,
+                            "sum3d_lots":  2800.7,
+                            "sum3d_wan":  54332.7,
+                            "sum3d_yi":  5.433,
                             "detail_3d":  [
-                                              1001.3,
                                               72.2,
-                                              2163.9
+                                              2163.9,
+                                              564.5
                                           ],
-                            "sum5d_lots":  4418.4,
-                            "sum5d_wan":  83949.5,
-                            "sum5d_yi":  8.395,
+                            "sum5d_lots":  4430.3,
+                            "sum5d_wan":  85947.4,
+                            "sum5d_yi":  8.595,
                             "detail_5d":  [
-                                              552.7,
                                               628.3,
                                               1001.3,
                                               72.2,
-                                              2163.9
+                                              2163.9,
+                                              564.5
                                           ]
                         },
                         {
@@ -1779,179 +1219,179 @@ window.WARRANTS_DATA = {
                             "id":  "2317",
                             "name":  "鴻海",
                             "market":  "TWSE",
-                            "close":  229,
-                            "chg_pct":  2.69,
+                            "close":  225.5,
+                            "chg_pct":  -1.53,
                             "streak":  7,
-                            "today_lots":  892.6,
-                            "today_wan":  20440,
-                            "today_yi":  2.044,
-                            "sum3d_lots":  1537.4,
-                            "sum3d_wan":  35206.4,
-                            "sum3d_yi":  3.521,
+                            "today_lots":  70.8,
+                            "today_wan":  1595.9,
+                            "today_yi":  0.16,
+                            "sum3d_lots":  1174.5,
+                            "sum3d_wan":  26484.5,
+                            "sum3d_yi":  2.648,
                             "detail_3d":  [
-                                              433.7,
                                               211.1,
-                                              892.6
+                                              892.6,
+                                              70.8
                                           ],
-                            "sum5d_lots":  2153.6,
-                            "sum5d_wan":  49318.3,
-                            "sum5d_yi":  4.932,
+                            "sum5d_lots":  2049.1,
+                            "sum5d_wan":  46207.1,
+                            "sum5d_yi":  4.621,
                             "detail_5d":  [
-                                              175.3,
                                               440.9,
                                               433.7,
                                               211.1,
-                                              892.6
+                                              892.6,
+                                              70.8
                                           ]
                         },
                         {
                             "rank":  4,
-                            "id":  "2303",
-                            "name":  "聯電",
+                            "id":  "2368",
+                            "name":  "金像電",
                             "market":  "TWSE",
-                            "close":  84.8,
-                            "chg_pct":  3.92,
-                            "streak":  6,
-                            "today_lots":  2143.7,
-                            "today_wan":  18178.5,
-                            "today_yi":  1.818,
-                            "sum3d_lots":  3049.4,
-                            "sum3d_wan":  25858.6,
-                            "sum3d_yi":  2.586,
+                            "close":  622,
+                            "chg_pct":  -2.66,
+                            "streak":  5,
+                            "today_lots":  23.7,
+                            "today_wan":  1473.2,
+                            "today_yi":  0.147,
+                            "sum3d_lots":  299.4,
+                            "sum3d_wan":  18623.8,
+                            "sum3d_yi":  1.862,
                             "detail_3d":  [
-                                              426.5,
-                                              479.2,
-                                              2143.7
+                                              224.9,
+                                              50.8,
+                                              23.7
                                           ],
-                            "sum5d_lots":  3560.1,
-                            "sum5d_wan":  30189.8,
-                            "sum5d_yi":  3.019,
+                            "sum5d_lots":  535.6,
+                            "sum5d_wan":  33317.4,
+                            "sum5d_yi":  3.332,
                             "detail_5d":  [
-                                              67.8,
-                                              443,
-                                              426.5,
-                                              479.2,
-                                              2143.7
+                                              232.1,
+                                              4.1,
+                                              224.9,
+                                              50.8,
+                                              23.7
                                           ]
                         },
                         {
                             "rank":  5,
-                            "id":  "3231",
-                            "name":  "緯創",
+                            "id":  "2303",
+                            "name":  "聯電",
                             "market":  "TWSE",
-                            "close":  151,
-                            "chg_pct":  3.07,
+                            "close":  84,
+                            "chg_pct":  -0.94,
                             "streak":  7,
-                            "today_lots":  420.7,
-                            "today_wan":  6352.4,
-                            "today_yi":  0.635,
-                            "sum3d_lots":  679,
-                            "sum3d_wan":  10253.4,
-                            "sum3d_yi":  1.025,
+                            "today_lots":  80.9,
+                            "today_wan":  679.9,
+                            "today_yi":  0.068,
+                            "sum3d_lots":  2703.8,
+                            "sum3d_wan":  22712,
+                            "sum3d_yi":  2.271,
                             "detail_3d":  [
-                                              76,
-                                              182.3,
-                                              420.7
+                                              479.2,
+                                              2143.7,
+                                              80.9
                                           ],
-                            "sum5d_lots":  949,
-                            "sum5d_wan":  14330,
-                            "sum5d_yi":  1.433,
+                            "sum5d_lots":  3573.3,
+                            "sum5d_wan":  30015.7,
+                            "sum5d_yi":  3.002,
                             "detail_5d":  [
-                                              7.8,
-                                              262.2,
-                                              76,
-                                              182.3,
-                                              420.7
+                                              443,
+                                              426.5,
+                                              479.2,
+                                              2143.7,
+                                              80.9
                                           ]
                         },
                         {
                             "rank":  6,
-                            "id":  "2885",
-                            "name":  "元大金",
+                            "id":  "2603",
+                            "name":  "長榮",
                             "market":  "TWSE",
-                            "close":  58.8,
-                            "chg_pct":  2.44,
-                            "streak":  7,
-                            "today_lots":  282.2,
-                            "today_wan":  1659.2,
-                            "today_yi":  0.166,
-                            "sum3d_lots":  898.3,
-                            "sum3d_wan":  5282.2,
-                            "sum3d_yi":  0.528,
+                            "close":  269.5,
+                            "chg_pct":  3.26,
+                            "streak":  5,
+                            "today_lots":  365.5,
+                            "today_wan":  9848.9,
+                            "today_yi":  0.985,
+                            "sum3d_lots":  597.7,
+                            "sum3d_wan":  16106.9,
+                            "sum3d_yi":  1.611,
                             "detail_3d":  [
-                                              234.6,
-                                              381.5,
-                                              282.2
+                                              108.8,
+                                              123.4,
+                                              365.5
                                           ],
-                            "sum5d_lots":  2357.2,
-                            "sum5d_wan":  13860.2,
-                            "sum5d_yi":  1.386,
+                            "sum5d_lots":  833.7,
+                            "sum5d_wan":  22468.4,
+                            "sum5d_yi":  2.247,
                             "detail_5d":  [
-                                              505.3,
-                                              953.6,
-                                              234.6,
-                                              381.5,
-                                              282.2
+                                              151.6,
+                                              84.5,
+                                              108.8,
+                                              123.4,
+                                              365.5
                                           ]
                         },
                         {
                             "rank":  7,
-                            "id":  "2357",
-                            "name":  "華碩",
+                            "id":  "3231",
+                            "name":  "緯創",
                             "market":  "TWSE",
-                            "close":  808,
-                            "chg_pct":  3.72,
+                            "close":  149.5,
+                            "chg_pct":  -0.99,
                             "streak":  7,
-                            "today_lots":  32.7,
-                            "today_wan":  2644.7,
-                            "today_yi":  0.264,
-                            "sum3d_lots":  106.1,
-                            "sum3d_wan":  8575.5,
-                            "sum3d_yi":  0.858,
+                            "today_lots":  96.6,
+                            "today_wan":  1444.2,
+                            "today_yi":  0.144,
+                            "sum3d_lots":  699.6,
+                            "sum3d_wan":  10459.1,
+                            "sum3d_yi":  1.046,
                             "detail_3d":  [
-                                              32.5,
-                                              40.9,
-                                              32.7
+                                              182.3,
+                                              420.7,
+                                              96.6
                                           ],
-                            "sum5d_lots":  169.1,
-                            "sum5d_wan":  13665.1,
-                            "sum5d_yi":  1.367,
+                            "sum5d_lots":  1037.9,
+                            "sum5d_wan":  15515.9,
+                            "sum5d_yi":  1.552,
                             "detail_5d":  [
-                                              27.7,
-                                              35.3,
-                                              32.5,
-                                              40.9,
-                                              32.7
+                                              262.2,
+                                              76,
+                                              182.3,
+                                              420.7,
+                                              96.6
                                           ]
                         },
                         {
                             "rank":  8,
-                            "id":  "2891",
-                            "name":  "中信金",
+                            "id":  "2886",
+                            "name":  "兆豐金",
                             "market":  "TWSE",
-                            "close":  57.4,
-                            "chg_pct":  3.05,
+                            "close":  43.15,
+                            "chg_pct":  1.29,
                             "streak":  7,
-                            "today_lots":  170.3,
-                            "today_wan":  977.4,
-                            "today_yi":  0.098,
-                            "sum3d_lots":  904.6,
-                            "sum3d_wan":  5192.3,
-                            "sum3d_yi":  0.519,
+                            "today_lots":  1712,
+                            "today_wan":  7387.2,
+                            "today_yi":  0.739,
+                            "sum3d_lots":  1909.2,
+                            "sum3d_wan":  8238.1,
+                            "sum3d_yi":  0.824,
                             "detail_3d":  [
-                                              385,
-                                              349.3,
-                                              170.3
+                                              193.2,
+                                              4,
+                                              1712
                                           ],
-                            "sum5d_lots":  2360.5,
-                            "sum5d_wan":  13549.4,
-                            "sum5d_yi":  1.355,
+                            "sum5d_lots":  3370.8,
+                            "sum5d_wan":  14545.1,
+                            "sum5d_yi":  1.455,
                             "detail_5d":  [
-                                              475.6,
-                                              980.4,
-                                              385,
-                                              349.3,
-                                              170.3
+                                              802.9,
+                                              658.7,
+                                              193.2,
+                                              4,
+                                              1712
                                           ]
                         },
                         {
@@ -1959,59 +1399,59 @@ window.WARRANTS_DATA = {
                             "id":  "2881",
                             "name":  "富邦金",
                             "market":  "TWSE",
-                            "close":  126.5,
-                            "chg_pct":  3.27,
-                            "streak":  6,
-                            "today_lots":  172.1,
-                            "today_wan":  2176.7,
-                            "today_yi":  0.218,
-                            "sum3d_lots":  774.5,
-                            "sum3d_wan":  9797.4,
-                            "sum3d_yi":  0.98,
+                            "close":  128,
+                            "chg_pct":  1.19,
+                            "streak":  7,
+                            "today_lots":  97.8,
+                            "today_wan":  1252.3,
+                            "today_yi":  0.125,
+                            "sum3d_lots":  382.9,
+                            "sum3d_wan":  4901,
+                            "sum3d_yi":  0.49,
                             "detail_3d":  [
-                                              489.4,
                                               113,
-                                              172.1
+                                              172.1,
+                                              97.8
                                           ],
-                            "sum5d_lots":  1070.6,
-                            "sum5d_wan":  13543.7,
-                            "sum5d_yi":  1.354,
+                            "sum5d_lots":  1100.7,
+                            "sum5d_wan":  14088.6,
+                            "sum5d_yi":  1.409,
                             "detail_5d":  [
-                                              67.8,
                                               228.3,
                                               489.4,
                                               113,
-                                              172.1
+                                              172.1,
+                                              97.8
                                           ]
                         },
                         {
                             "rank":  10,
-                            "id":  "2884",
-                            "name":  "玉山金",
-                            "market":  "TWSE",
-                            "close":  36.2,
-                            "chg_pct":  0,
-                            "streak":  7,
-                            "today_lots":  506.4,
-                            "today_wan":  1833.3,
-                            "today_yi":  0.183,
-                            "sum3d_lots":  1170,
-                            "sum3d_wan":  4235.5,
-                            "sum3d_yi":  0.424,
+                            "id":  "5274",
+                            "name":  "信驊",
+                            "market":  "TPEx",
+                            "close":  9725,
+                            "chg_pct":  -2.7,
+                            "streak":  5,
+                            "today_lots":  3.1,
+                            "today_wan":  3046.8,
+                            "today_yi":  0.305,
+                            "sum3d_lots":  5.1,
+                            "sum3d_wan":  4980.2,
+                            "sum3d_yi":  0.498,
                             "detail_3d":  [
-                                              308.7,
-                                              354.9,
-                                              506.4
+                                              1.3,
+                                              0.7,
+                                              3.1
                                           ],
-                            "sum5d_lots":  2967.7,
-                            "sum5d_wan":  10743.1,
-                            "sum5d_yi":  1.074,
+                            "sum5d_lots":  13,
+                            "sum5d_wan":  12619.2,
+                            "sum5d_yi":  1.262,
                             "detail_5d":  [
-                                              930.8,
-                                              866.9,
-                                              308.7,
-                                              354.9,
-                                              506.4
+                                              0.8,
+                                              7.1,
+                                              1.3,
+                                              0.7,
+                                              3.1
                                           ]
                         }
                     ],
@@ -2021,29 +1461,29 @@ window.WARRANTS_DATA = {
                              "id":  "3036",
                              "name":  "文曄",
                              "market":  "TWSE",
-                             "close":  217.5,
-                             "chg_pct":  -2.9,
+                             "close":  207,
+                             "chg_pct":  -4.83,
                              "streak":  -7,
-                             "today_lots":  -924.2,
-                             "today_wan":  -20101.9,
-                             "today_yi":  -2.01,
-                             "sum3d_lots":  -2889.4,
-                             "sum3d_wan":  -62845.5,
-                             "sum3d_yi":  -6.285,
+                             "today_lots":  -317.9,
+                             "today_wan":  -6581.1,
+                             "today_yi":  -0.658,
+                             "sum3d_lots":  -2685.3,
+                             "sum3d_wan":  -55586.4,
+                             "sum3d_yi":  -5.559,
                              "detail_3d":  [
-                                               -522,
                                                -1443.2,
-                                               -924.2
+                                               -924.2,
+                                               -317.9
                                            ],
-                             "sum5d_lots":  -3349.2,
-                             "sum5d_wan":  -72845.3,
-                             "sum5d_yi":  -7.285,
+                             "sum5d_lots":  -3530.1,
+                             "sum5d_wan":  -73073.7,
+                             "sum5d_yi":  -7.307,
                              "detail_5d":  [
-                                               -137,
                                                -322.8,
                                                -522,
                                                -1443.2,
-                                               -924.2
+                                               -924.2,
+                                               -317.9
                                            ]
                          },
                          {
@@ -2051,269 +1491,269 @@ window.WARRANTS_DATA = {
                              "id":  "6669",
                              "name":  "緯穎",
                              "market":  "TWSE",
-                             "close":  1640,
-                             "chg_pct":  3.47,
-                             "streak":  -5,
-                             "today_lots":  -21.9,
-                             "today_wan":  -3589.5,
-                             "today_yi":  -0.359,
-                             "sum3d_lots":  -241.8,
-                             "sum3d_wan":  -39652.4,
-                             "sum3d_yi":  -3.965,
+                             "close":  1650,
+                             "chg_pct":  0.61,
+                             "streak":  -6,
+                             "today_lots":  -46.1,
+                             "today_wan":  -7602.7,
+                             "today_yi":  -0.76,
+                             "sum3d_lots":  -186.3,
+                             "sum3d_wan":  -30731.7,
+                             "sum3d_yi":  -3.073,
                              "detail_3d":  [
-                                               -101.6,
                                                -118.3,
-                                               -21.9
+                                               -21.9,
+                                               -46.1
                                            ],
-                             "sum5d_lots":  -325.4,
-                             "sum5d_wan":  -53372.8,
-                             "sum5d_yi":  -5.337,
+                             "sum5d_lots":  -317.3,
+                             "sum5d_wan":  -52347.1,
+                             "sum5d_yi":  -5.235,
                              "detail_5d":  [
-                                               -54.3,
                                                -29.4,
                                                -101.6,
                                                -118.3,
-                                               -21.9
+                                               -21.9,
+                                               -46.1
                                            ]
                          },
                          {
                              "rank":  3,
-                             "id":  "3260",
-                             "name":  "威剛",
-                             "market":  "TPEx",
-                             "close":  313,
-                             "chg_pct":  -4.57,
+                             "id":  "5269",
+                             "name":  "祥碩",
+                             "market":  "TWSE",
+                             "close":  1180,
+                             "chg_pct":  -2.48,
                              "streak":  -7,
-                             "today_lots":  -210.9,
-                             "today_wan":  -6602.7,
-                             "today_yi":  -0.66,
-                             "sum3d_lots":  -783,
-                             "sum3d_wan":  -24508.7,
-                             "sum3d_yi":  -2.451,
+                             "today_lots":  -23.1,
+                             "today_wan":  -2729.2,
+                             "today_yi":  -0.273,
+                             "sum3d_lots":  -125.8,
+                             "sum3d_wan":  -14840.5,
+                             "sum3d_yi":  -1.484,
                              "detail_3d":  [
-                                               -412.8,
-                                               -159.3,
-                                               -210.9
+                                               -69.1,
+                                               -33.5,
+                                               -23.1
                                            ],
-                             "sum5d_lots":  -1538.8,
-                             "sum5d_wan":  -48165.6,
-                             "sum5d_yi":  -4.817,
+                             "sum5d_lots":  -368.6,
+                             "sum5d_wan":  -43495,
+                             "sum5d_yi":  -4.35,
                              "detail_5d":  [
-                                               -573.9,
-                                               -181.9,
-                                               -412.8,
-                                               -159.3,
-                                               -210.9
+                                               -94.5,
+                                               -148.3,
+                                               -69.1,
+                                               -33.5,
+                                               -23.1
                                            ]
                          },
                          {
                              "rank":  4,
-                             "id":  "5269",
-                             "name":  "祥碩",
+                             "id":  "6949",
+                             "name":  "沛爾*-創",
                              "market":  "TWSE",
-                             "close":  1210,
-                             "chg_pct":  -0.41,
-                             "streak":  -6,
-                             "today_lots":  -33.5,
-                             "today_wan":  -4056.8,
-                             "today_yi":  -0.406,
-                             "sum3d_lots":  -251,
-                             "sum3d_wan":  -30367.1,
-                             "sum3d_yi":  -3.037,
+                             "close":  37.15,
+                             "chg_pct":  0.54,
+                             "streak":  -7,
+                             "today_lots":  -269.2,
+                             "today_wan":  -1000.1,
+                             "today_yi":  -0.1,
+                             "sum3d_lots":  -9825.6,
+                             "sum3d_wan":  -36502.1,
+                             "sum3d_yi":  -3.65,
                              "detail_3d":  [
-                                               -148.3,
-                                               -69.1,
-                                               -33.5
+                                               -4962.6,
+                                               -4593.8,
+                                               -269.2
                                            ],
-                             "sum5d_lots":  -392.4,
-                             "sum5d_wan":  -47477.1,
-                             "sum5d_yi":  -4.748,
+                             "sum5d_lots":  -10908.6,
+                             "sum5d_wan":  -40525.5,
+                             "sum5d_yi":  -4.053,
                              "detail_5d":  [
-                                               -46.9,
-                                               -94.5,
-                                               -148.3,
-                                               -69.1,
-                                               -33.5
+                                               -5,
+                                               -1078,
+                                               -4962.6,
+                                               -4593.8,
+                                               -269.2
                                            ]
                          },
                          {
                              "rank":  5,
-                             "id":  "6949",
-                             "name":  "沛爾*-創",
-                             "market":  "TWSE",
-                             "close":  36.95,
-                             "chg_pct":  1.65,
+                             "id":  "3260",
+                             "name":  "威剛",
+                             "market":  "TPEx",
+                             "close":  302,
+                             "chg_pct":  -3.51,
                              "streak":  -7,
-                             "today_lots":  -4593.8,
-                             "today_wan":  -16974.1,
-                             "today_yi":  -1.697,
-                             "sum3d_lots":  -10634.4,
-                             "sum3d_wan":  -39294.1,
-                             "sum3d_yi":  -3.929,
+                             "today_lots":  -72.5,
+                             "today_wan":  -2190.8,
+                             "today_yi":  -0.219,
+                             "sum3d_lots":  -442.8,
+                             "sum3d_wan":  -13373,
+                             "sum3d_yi":  -1.337,
                              "detail_3d":  [
-                                               -1078,
-                                               -4962.6,
-                                               -4593.8
+                                               -159.3,
+                                               -210.9,
+                                               -72.5
                                            ],
-                             "sum5d_lots":  -10814,
-                             "sum5d_wan":  -39957.8,
-                             "sum5d_yi":  -3.996,
+                             "sum5d_lots":  -1037.4,
+                             "sum5d_wan":  -31330.8,
+                             "sum5d_yi":  -3.133,
                              "detail_5d":  [
-                                               -174.6,
-                                               -5,
-                                               -1078,
-                                               -4962.6,
-                                               -4593.8
+                                               -181.9,
+                                               -412.8,
+                                               -159.3,
+                                               -210.9,
+                                               -72.5
                                            ]
                          },
                          {
                              "rank":  6,
-                             "id":  "2548",
-                             "name":  "華固",
+                             "id":  "3702",
+                             "name":  "大聯大",
                              "market":  "TWSE",
-                             "close":  110,
-                             "chg_pct":  0,
-                             "streak":  -6,
-                             "today_lots":  -131.2,
-                             "today_wan":  -1442.7,
-                             "today_yi":  -0.144,
-                             "sum3d_lots":  -513,
-                             "sum3d_wan":  -5642.7,
-                             "sum3d_yi":  -0.564,
+                             "close":  88.6,
+                             "chg_pct":  -3.38,
+                             "streak":  -5,
+                             "today_lots":  -13.8,
+                             "today_wan":  -122.1,
+                             "today_yi":  -0.012,
+                             "sum3d_lots":  -1849.1,
+                             "sum3d_wan":  -16383.5,
+                             "sum3d_yi":  -1.638,
                              "detail_3d":  [
-                                               -223.1,
-                                               -158.8,
-                                               -131.2
+                                               -1122,
+                                               -713.4,
+                                               -13.8
                                            ],
-                             "sum5d_lots":  -620.9,
-                             "sum5d_wan":  -6830.1,
-                             "sum5d_yi":  -0.683,
+                             "sum5d_lots":  -2351.6,
+                             "sum5d_wan":  -20835.1,
+                             "sum5d_yi":  -2.084,
                              "detail_5d":  [
-                                               -19.7,
-                                               -88.2,
-                                               -223.1,
-                                               -158.8,
-                                               -131.2
+                                               -195.2,
+                                               -307.3,
+                                               -1122,
+                                               -713.4,
+                                               -13.8
                                            ]
                          },
                          {
                              "rank":  7,
-                             "id":  "5536",
-                             "name":  "聖暉*",
-                             "market":  "TPEx",
-                             "close":  783,
-                             "chg_pct":  5.81,
-                             "streak":  -6,
-                             "today_lots":  -0.2,
-                             "today_wan":  -13.9,
-                             "today_yi":  -0.001,
-                             "sum3d_lots":  -9.9,
-                             "sum3d_wan":  -778.5,
-                             "sum3d_yi":  -0.078,
+                             "id":  "7750",
+                             "name":  "新代",
+                             "market":  "TWSE",
+                             "close":  1555,
+                             "chg_pct":  -3.12,
+                             "streak":  -5,
+                             "today_lots":  -6.4,
+                             "today_wan":  -993.2,
+                             "today_yi":  -0.099,
+                             "sum3d_lots":  -11.9,
+                             "sum3d_wan":  -1857,
+                             "sum3d_yi":  -0.186,
                              "detail_3d":  [
-                                               -0.5,
-                                               -9.3,
-                                               -0.2
+                                               -4.3,
+                                               -1.3,
+                                               -6.4
                                            ],
-                             "sum5d_lots":  -16.4,
-                             "sum5d_wan":  -1280.4,
-                             "sum5d_yi":  -0.128,
+                             "sum5d_lots":  -23,
+                             "sum5d_wan":  -3577,
+                             "sum5d_yi":  -0.358,
                              "detail_5d":  [
-                                               -5.9,
-                                               -0.5,
-                                               -0.5,
-                                               -9.3,
-                                               -0.2
+                                               -5.6,
+                                               -5.4,
+                                               -4.3,
+                                               -1.3,
+                                               -6.4
                                            ]
                          },
                          {
                              "rank":  8,
-                             "id":  "2465",
-                             "name":  "麗臺",
+                             "id":  "4916",
+                             "name":  "事欣科",
                              "market":  "TWSE",
-                             "close":  94.2,
-                             "chg_pct":  4.09,
+                             "close":  94.7,
+                             "chg_pct":  -0.21,
                              "streak":  -5,
-                             "today_lots":  -3.5,
-                             "today_wan":  -33.1,
-                             "today_yi":  -0.003,
-                             "sum3d_lots":  -49.6,
-                             "sum3d_wan":  -467.3,
-                             "sum3d_yi":  -0.047,
+                             "today_lots":  -10.9,
+                             "today_wan":  -103.1,
+                             "today_yi":  -0.01,
+                             "sum3d_lots":  -236.4,
+                             "sum3d_wan":  -2238.8,
+                             "sum3d_yi":  -0.224,
                              "detail_3d":  [
-                                               -4,
-                                               -42.1,
-                                               -3.5
+                                               -225.5,
+                                               0,
+                                               -10.9
                                            ],
-                             "sum5d_lots":  -117.6,
-                             "sum5d_wan":  -1107.3,
-                             "sum5d_yi":  -0.111,
+                             "sum5d_lots":  -350.1,
+                             "sum5d_wan":  -3315.2,
+                             "sum5d_yi":  -0.332,
                              "detail_5d":  [
-                                               -47.3,
-                                               -20.6,
-                                               -4,
-                                               -42.1,
-                                               -3.5
+                                               -56.4,
+                                               -57.3,
+                                               -225.5,
+                                               0,
+                                               -10.9
                                            ]
                          },
                          {
                              "rank":  9,
-                             "id":  "3055",
-                             "name":  "蔚華科",
-                             "market":  "TWSE",
-                             "close":  95.4,
-                             "chg_pct":  2.03,
-                             "streak":  -6,
-                             "today_lots":  -1.8,
-                             "today_wan":  -17.4,
-                             "today_yi":  -0.002,
-                             "sum3d_lots":  -54.9,
-                             "sum3d_wan":  -523.9,
-                             "sum3d_yi":  -0.052,
+                             "id":  "5536",
+                             "name":  "聖暉*",
+                             "market":  "TPEx",
+                             "close":  785,
+                             "chg_pct":  0.26,
+                             "streak":  -7,
+                             "today_lots":  -2,
+                             "today_wan":  -154.8,
+                             "today_yi":  -0.015,
+                             "sum3d_lots":  -11.5,
+                             "sum3d_wan":  -899.1,
+                             "sum3d_yi":  -0.09,
                              "detail_3d":  [
-                                               -32.2,
-                                               -20.9,
-                                               -1.8
+                                               -9.3,
+                                               -0.2,
+                                               -2
                                            ],
-                             "sum5d_lots":  -89.8,
-                             "sum5d_wan":  -857,
-                             "sum5d_yi":  -0.086,
+                             "sum5d_lots":  -12.4,
+                             "sum5d_wan":  -977.2,
+                             "sum5d_yi":  -0.098,
                              "detail_5d":  [
-                                               -6.3,
-                                               -28.6,
-                                               -32.2,
-                                               -20.9,
-                                               -1.8
+                                               -0.5,
+                                               -0.5,
+                                               -9.3,
+                                               -0.2,
+                                               -2
                                            ]
                          },
                          {
                              "rank":  10,
-                             "id":  "2476",
-                             "name":  "鉅祥",
+                             "id":  "3055",
+                             "name":  "蔚華科",
                              "market":  "TWSE",
-                             "close":  85.4,
-                             "chg_pct":  1.43,
+                             "close":  93.7,
+                             "chg_pct":  -1.78,
                              "streak":  -7,
-                             "today_lots":  -10.9,
-                             "today_wan":  -92.9,
-                             "today_yi":  -0.009,
-                             "sum3d_lots":  -28.1,
-                             "sum3d_wan":  -239.9,
-                             "sum3d_yi":  -0.024,
+                             "today_lots":  -8.3,
+                             "today_wan":  -78,
+                             "today_yi":  -0.008,
+                             "sum3d_lots":  -31.1,
+                             "sum3d_wan":  -291.2,
+                             "sum3d_yi":  -0.029,
                              "detail_3d":  [
-                                               -5.6,
-                                               -11.6,
-                                               -10.9
+                                               -20.9,
+                                               -1.8,
+                                               -8.3
                                            ],
-                             "sum5d_lots":  -89.9,
-                             "sum5d_wan":  -768.1,
-                             "sum5d_yi":  -0.077,
+                             "sum5d_lots":  -91.9,
+                             "sum5d_wan":  -860.9,
+                             "sum5d_yi":  -0.086,
                              "detail_5d":  [
-                                               -1.3,
-                                               -60.5,
-                                               -5.6,
-                                               -11.6,
-                                               -10.9
+                                               -28.6,
+                                               -32.2,
+                                               -20.9,
+                                               -1.8,
+                                               -8.3
                                            ]
                          }
                      ]
